@@ -16,10 +16,10 @@ export default function GiftPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#120a1f] to-[#250d2c] text-white">
-          <div className="w-14 h-14 rounded-full border-4 border-rose-500 border-t-transparent animate-spin mb-4" />
-          <p className="text-sm font-serif italic text-rose-200">
-            အမှတ်တရ လက်ဆောင်လေးကို ဖွင့်လှစ်နေပါသည်... ✨
+        <div className="min-h-screen flex flex-col items-center justify-center p-4 linen-table text-[#1A110E]">
+          <div className="w-12 h-12 rounded-full border-4 border-[#7A1E2E] border-t-transparent animate-spin mb-4" />
+          <p className="text-sm text-[#5C4938] font-medium">
+            မေတ္တာစာလွှာလေးကို ဖွင့်လှစ်နေပါသည်... ✨
           </p>
         </div>
       }

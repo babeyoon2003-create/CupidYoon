@@ -1,12 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
-import { Gift, AgentUser } from "@/types/database";
+import { Gift } from "@/types/database";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
 export const isSupabaseConfigured = Boolean(
-  supabaseUrl && 
-  supabaseAnonKey && 
+  supabaseUrl &&
+  supabaseAnonKey &&
   !supabaseUrl.includes("placeholder")
 );
 
@@ -14,39 +14,59 @@ export const supabase = isSupabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey)
   : null;
 
-// Built-in Demo Gifts for initial preview
+// Pure 2luv-style Burmese Demo Gift
 export const INITIAL_DEMO_GIFTS: Gift[] = [
   {
-    id: "demo-koko-2026",
-    slug: "koko",
-    title: "Happy Birthday ကိုကို ✨",
-    recipient_name: "ကိုကို",
-    sender_name: "ယွန်း",
-    event_type: "birthday",
+    id: "demo-bloom-2026",
+    slug: "may",
+    title: "မေ့ အတွက် အထူးမေတ္တာစာလွှာ ✨",
+    recipient_name: "မေ",
+    sender_name: "ခန့်",
+    event_type: "anniversary",
     passcode: "2024",
     teaser_enabled: true,
-    teaser_headline: "ကိုကို့အတွက် bae ရဲ့ အထူးမွေးနေ့လက်ဆောင်",
-    teaser_note: "ဒီလင့်ခ်လေးထဲမှာ ကိုကို့အတွက် ရင်ခုန်စရာ အမှတ်တရလက်ဆောင်တွေ စီစဉ်ထားတယ် 🤍",
-    love_start_date: "2022-11-23T00:00:00.000Z",
-    letter_content: "ကိုကို... မွေးနေ့မှာ ပျော်ရွှင်ပါစေနော်။ bae ကို အမြဲဂရုစိုက်ပေးပြီး ချစ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အကုန်ပြည့်ပါစေ။ ချစ်တဲ့ bae 💖",
-    scratch_secret: "ကိုကို့ကို တစ်သက်လုံး အနားမှာထားပြီး အချစ်ဆုံး ချစ်သွားမယ် 💍",
-    bottle_message: "ဘဝတစ်လျှောက်လုံး အတူတူ လျှောက်လှမ်းသွားရအောင်နော် 🌊⛵",
-    lantern_wishes: [
-      "ကိုကို့ရဲ့ အပြုံးလေးတွေ အမြဲတမ်း တောက်ပနေပါစေ ✨",
-      "ကျန်းမာရေး အမြဲကောင်းမွန်ပါစေ 🌿",
-      "နှစ်ယောက်အတူ အမြဲပျော်ရွှင်ရပါစေ 🤍"
-    ],
+    teaser_headline: "မေ့ အတွက် ခန့် ရေးသားထားသော အမှတ်တရ စာလွှာ",
+    teaser_note: "ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို နှိပ်ပြီး အဆင့် ၈ ဆင့်ကို ဖွင့်ကြည့်ပါ 💌",
+    love_start_date: "2021-05-18T00:00:00.000Z",
+    letter_content:
+      "မေ...\n\nဒီစာလေးကို အထူးအမှတ်တရအနေနဲ့ စကားလုံးတစ်လုံးချင်းစီကို ဖြည်းဖြည်းချင်း ဂရုတစိုက် ရေးသားပေးထားတာပါ။\n\nမေ့ရဲ့ အနားမှာ ရှိနေခွင့်ရတဲ့ နေ့ရက်တိုင်းဟာ ကိုယ့်ဘဝအတွက် အလှပဆုံး လက်ဆောင်ပါပဲ။ အခက်အခဲတွေ ကြုံလာတိုင်းလည်း လက်တွဲမဖြုတ်ဘဲ အတူတူ ကျော်ဖြတ်ခဲ့ကြတဲ့ အချိန်တွေအတွက် ကျေးဇူးအများကြီး တင်ပါတယ်။\n\nနောင်နှစ်ပေါင်းများစွာတိုင်အောင် အတူတူ ရှိနေသွားကြရအောင်နော် 🤍",
     reasons_list: [
-      "bae စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ နွေးနွေးထွေးထွေး ဖက်ထားပေးတတ်လို့ 🌹",
-      "ဘယ်လောက်ပဲ အလုပ်များများ bae အတွက် အချိန်ပေးပြီး ဂရုစိုက်ပေးတတ်လို့ ✨",
-      "ကိုကို့ရဲ့ ချစ်စရာကောင်းတဲ့ အပြုံးလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊",
-      "bae ရဲ့ ကလေးဆန်တဲ့ အကျင့်လေးတွေကိုပါ အမြဲသည်းခံ ချစ်ပေးတတ်လို့ 🤍",
-      "အနာဂတ်တိုင်းမှာ bae နဲ့အတူ ရှိနေပေးမယ့် တစ်ဦးတည်းသောသူ ဖြစ်နေလို့ 💍"
+      "စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ နွေးနွေးထွေးထွေး အားပေးတတ်လို့ 🌹",
+      "သေးငယ်တဲ့ အမှတ်တရလေးတွေကအစ အမြဲတန်ဖိုးထား မှတ်မိပေးတတ်လို့ ✨",
+      "မေ့ရဲ့ ချစ်စရာကောင်းတဲ့ ရယ်မောသံလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊",
+      "ဘယ်လောက်ပဲ အလုပ်များများ အချိန်ပေးပြီး ဂရုစိုက်ပေးတတ်လို့ 🤍",
+      "အနာဂတ်တိုင်းမှာ အတူတူ လျှောက်လှမ်းချင်တဲ့ တစ်ဦးတည်းသောသူ ဖြစ်နေလို့ 💍"
     ],
     our_story: [
-      "အစကတော့ နှစ်ယောက်သား မသိကျွမ်းတဲ့ လူစိမ်းတွေ ဖြစ်ခဲ့ကြပေမယ့်... တိုက်ဆိုင်မှုလေးတွေကနေတစ်ဆင့် စကားစမြည် ပြောဖြစ်ခဲ့ကြတယ်။",
-      "ညဉ့်နက်တဲ့အထိ မအိပ်ဘဲ စကားတွေ ပြောဖြစ်ခဲ့တဲ့ ညတွေ၊ ရယ်မောခဲ့ရတဲ့ အချိန်လေးတွေဟာ ဘဝမှာ အလှပဆုံး အစပြုမှုလေးပါပဲ။",
-      "ဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းအတွက် ကျေးဇူးအများကြီး တင်ပါတယ် ကိုကို 🤍"
+      "အစကတော့ နှစ်ယောက်သား မသိကျွမ်းတဲ့ လူစိမ်းတွေ ဖြစ်ခဲ့ကြပေမယ့်... မိုးရွာတဲ့ ညနေခင်းတစ်ခုရဲ့ တိုက်ဆိုင်မှုလေးကနေ စတင်စကားပြောဖြစ်ခဲ့ကြတယ်။",
+      "ညဉ့်နက်တဲ့အထိ မအိပ်ဘဲ စကားတွေ အများကြီး ပြောဖြစ်ခဲ့တဲ့ ညတွေ၊ အတူရယ်မောခဲ့ရတဲ့ အချိန်လေးတွေဟာ ဘဝမှာ အလှပဆုံး အစပြုမှုလေးပါပဲ။",
+      "ဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းဟာ ရတနာလေးတွေလို တန်ဖိုးရှိနေဆဲပါ 🤍"
+    ],
+    places: [
+      {
+        id: "pl-1",
+        name: "ပထမဆုံး ဆုံတွေ့ခဲ့တဲ့ ကော်ဖီဆိုင်",
+        date: "မေ ၁၈၊ ၂၀၂၁",
+        note: "မိုးဖွဲဖွဲလေးရွာနေတဲ့ ညနေခင်းမှာ စကားတွေ အကြာကြီး ပြောဖြစ်ခဲ့ကြတဲ့ နေရာလေး ☕",
+        x: 28,
+        y: 38,
+      },
+      {
+        id: "pl-2",
+        name: "အင်းလျားကန်ဘောင် ညနေခင်း",
+        date: "ဩဂုတ် ၁၂၊ ၂၀၂၂",
+        note: "နေဝင်ချိန်ကို အတူကြည့်ရင်း လက်ချင်းဆက်တွဲခဲ့ကြတဲ့ အမှတ်တရ 🌅",
+        x: 56,
+        y: 58,
+      },
+      {
+        id: "pl-3",
+        name: "ပုဂံ ရှေးဟောင်းမြေ",
+        date: "ဒီဇင်ဘာ ၂၄၊ ၂၀၂၄",
+        note: "နှစ်ယောက်အတူ ပထမဆုံး ခရီးထွက်ပြီး ဘုရားဖူးခဲ့ကြတဲ့ နေ့ရက်လေး ✨",
+        x: 74,
+        y: 32,
+      },
     ],
     our_dreams: [
       "နှစ်ယောက်အတူတူ ခရီးတွေ အများကြီး ထွက်ကြမယ် ✈️",
@@ -56,45 +76,28 @@ export const INITIAL_DEMO_GIFTS: Gift[] = [
     background_music_url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
     video_url: "",
     photos: [
-      { id: "p1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80", caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰", date: "Nov 23, 2022" },
-      { id: "p2", url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop&q=80", caption: "ကိုကို့ရဲ့ ချစ်စရာ အပြုံးလေးတွေ 😊", date: "Feb 14, 2023" },
-      { id: "p3", url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop&q=80", caption: "အမှတ်တရ နေ့ရက်တိုင်းမှာ အမြဲတူတူ 🌸", date: "Aug 08, 2024" },
-      { id: "p4", url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&auto=format&fit=crop&q=80", caption: "တစ်သက်လုံး လက်တွဲသွားမယ့် လူသား 🌿", date: "Nov 23, 2026" }
-    ],
-    quiz_questions: [
-      {
-        question: "ငါတို့ နှစ်ယောက် အစောဆုံး စတင်စကားပြောဖြစ်တဲ့လက ဘယ်လလဲ?",
-        options: ["နိုဝင်ဘာ", "ဒီဇင်ဘာ", "မတ်လ", "အောက်တိုဘာ"],
-        answerIndex: 0,
-        hint: "နွေးထွေးတဲ့ ဆောင်းဦးရာသီလေးပေါ့"
-      },
-      {
-        question: "bae ရဲ့ အကြိုက်ဆုံး အရောင်က ဘာလဲ?",
-        options: ["အပြာရောင်", "ပန်းရောင်နု", "အနက်ရောင်", "အဖြူရောင်"],
-        answerIndex: 1,
-        hint: "ချစ်စရာကောင်းတဲ့ အရောင်လေးပါ"
-      }
+      { id: "p1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80", caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰", date: "မေ ၁၈၊ ၂၀၂၁" },
+      { id: "p2", url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop&q=80", caption: "မေ့ရဲ့ ချစ်စရာ အပြုံးလေးတွေ 😊", date: "ဖေဖော်ဝါရီ ၁၄၊ ၂၀၂၂" },
+      { id: "p3", url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop&q=80", caption: "အမှတ်တရ နေ့ရက်တိုင်းမှာ အမြဲတူတူ 🌸", date: "ဩဂုတ် ၀၈၊ ၂၀၂၄" },
+      { id: "p4", url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&auto=format&fit=crop&q=80", caption: "တစ်သက်လုံး လက်တွဲသွားမယ့် လူသား 🌿", date: "နိုဝင်ဘာ ၂၃၊ ၂၀၂၆" }
     ],
     tools_config: {
-      loveCounter: true,
-      cake: true,
-      scratch: true,
-      cassette: true,
-      quiz: true,
-      bottle: true,
       letter: true,
-      memories: true,
-      video: false,
-      skyLanterns: true,
       reasons: true,
       ourStory: true,
-      ourDreams: true
+      memories: true,
+      loveCounter: true,
+      ourPlaces: true,
+      ourDreams: true,
+      ourSong: true,
+      video: false,
     },
     theme_config: {
-      preset: "classic-bloom"
+      preset: "classic-bloom",
+      flowerType: "roses",
     },
     is_active: true,
-    views_count: 14,
+    views_count: 28,
     expires_at: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
     created_at: new Date().toISOString(),
     created_by: "yoon"
@@ -105,9 +108,9 @@ export const INITIAL_DEMO_GIFTS: Gift[] = [
 export function getLocalGifts(): Gift[] {
   if (typeof window === "undefined") return INITIAL_DEMO_GIFTS;
   try {
-    const raw = localStorage.getItem("cupidyoon_gifts");
+    const raw = localStorage.getItem("cupidyoon_gifts_v2");
     if (!raw) {
-      localStorage.setItem("cupidyoon_gifts", JSON.stringify(INITIAL_DEMO_GIFTS));
+      localStorage.setItem("cupidyoon_gifts_v2", JSON.stringify(INITIAL_DEMO_GIFTS));
       return INITIAL_DEMO_GIFTS;
     }
     const parsed = JSON.parse(raw);
@@ -121,7 +124,7 @@ export function getLocalGifts(): Gift[] {
 function saveLocalGifts(gifts: Gift[]) {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem("cupidyoon_gifts", JSON.stringify(gifts));
+    localStorage.setItem("cupidyoon_gifts_v2", JSON.stringify(gifts));
   } catch (e) {
     console.error("Local storage error:", e);
   }
@@ -130,9 +133,7 @@ function saveLocalGifts(gifts: Gift[]) {
 // API functions for Gifts with Strict Timeout
 export async function fetchGiftBySlug(slug: string): Promise<Gift | null> {
   const normalizedSlug = slug.toLowerCase().trim();
-  const demoGift = INITIAL_DEMO_GIFTS.find(
-    (g) => g.slug.toLowerCase() === normalizedSlug
-  );
+  const demoGift = INITIAL_DEMO_GIFTS[0];
 
   // If Supabase is configured, try fetching with 2s strict timeout
   if (isSupabaseConfigured && supabase) {
@@ -156,7 +157,7 @@ export async function fetchGiftBySlug(slug: string): Promise<Gift | null> {
     }
   }
 
-  // Fallback to local storage or built-in demo
+  // Fallback to local storage
   try {
     const local = getLocalGifts().find(
       (g) => g.slug.toLowerCase() === normalizedSlug
@@ -164,7 +165,12 @@ export async function fetchGiftBySlug(slug: string): Promise<Gift | null> {
     if (local) return local;
   } catch {}
 
-  return demoGift || null;
+  // Alias demo slugs ('may', 'demo', 'koko') to the built-in 2luv demo gift
+  if (normalizedSlug === "may" || normalizedSlug === "demo" || normalizedSlug === "koko") {
+    return demoGift;
+  }
+
+  return null;
 }
 
 export async function fetchAllGifts(): Promise<Gift[]> {
@@ -189,7 +195,6 @@ export async function fetchAllGifts(): Promise<Gift[]> {
 }
 
 export async function saveGift(gift: Gift): Promise<{ success: boolean; error?: string }> {
-  // Always keep in local for offline/immediate preview
   const localGifts = getLocalGifts();
   const existingIdx = localGifts.findIndex((g) => g.id === gift.id || g.slug === gift.slug);
   if (existingIdx >= 0) {
@@ -199,7 +204,6 @@ export async function saveGift(gift: Gift): Promise<{ success: boolean; error?: 
   }
   saveLocalGifts(localGifts);
 
-  // If Supabase is connected, sync to Cloud
   if (isSupabaseConfigured && supabase) {
     try {
       const { error } = await supabase.from("gifts").upsert(gift, { onConflict: "slug" });
@@ -228,7 +232,7 @@ export async function deleteGiftById(id: string): Promise<boolean> {
 
 // Upload Media file to Supabase Storage with local data URL fallback
 export async function uploadMediaFile(
-  file: File, 
+  file: File,
   folder: "photos" | "music" | "videos" = "photos"
 ): Promise<string> {
   if (isSupabaseConfigured && supabase) {
@@ -250,7 +254,6 @@ export async function uploadMediaFile(
     }
   }
 
-  // Fallback: convert file to Base64 data URL for local preview
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onloadend = () => resolve(reader.result as string);

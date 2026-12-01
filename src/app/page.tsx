@@ -3,6 +3,7 @@ import { ArrowRight, Check, Sparkles } from "lucide-react";
 import {
   InlineEnvelopeDemo,
   InteractiveTabletopShowcase,
+  FaqAccordion,
 } from "@/components/landing/LandingShowcase";
 
 export default function Home() {
@@ -32,14 +33,17 @@ export default function Home() {
             <a href="#howitworks" className="hover:text-[#7A1E2E] transition">
               ဖွင့်ကြည့်ပုံ
             </a>
-            <Link href="/koko" className="hover:text-[#7A1E2E] transition">
-              နမူနာကြည့်ရန်
-            </Link>
+            <a href="#occasions" className="hover:text-[#7A1E2E] transition">
+              အချိန်အခါများ
+            </a>
+            <a href="#faq" className="hover:text-[#7A1E2E] transition">
+              မေးခွန်းများ
+            </a>
           </nav>
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/koko"
+              href="/may"
               className="hidden sm:inline-flex px-4 py-2 rounded-full border border-[#D8C9B8] hover:border-[#7A1E2E] text-xs font-semibold text-[#5C4938] hover:text-[#7A1E2E] transition"
             >
               နမူနာ ကြည့်မည်
@@ -67,14 +71,14 @@ export default function Home() {
               <span>အွန်လိုင်း မေတ္တာစာလွှာ · ဒစ်ဂျစ်တယ် လက်ဆောင်</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1A110E] leading-[1.28] mb-5">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1A110E] leading-[1.3] mb-5">
               လက်ဆောင်တစ်ခုလို ဖွင့်ကြည့်ရမယ့်{" "}
               <span className="text-[#7A1E2E]">ဒစ်ဂျစ်တယ် မေတ္တာစာလွှာ</span>
             </h1>
 
             <p className="text-sm md:text-base text-[#5C4938] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
               ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖုန်းပေါ်မှာ ဖွင့်ပြီး စာလွှာ၊ နှင်းဆီပန်းစည်း၊
-              အမှတ်တရ စာအုပ်၊ ဓာတ်ပုံများ၊ မွေးနေ့ကိတ်နှင့် သီချင်းများကို အဆင့်ဆင့်
+              အမှတ်တရ ပုံပြင်စာအုပ်၊ ဓာတ်ပုံများ၊ မြေပုံနှင့် သီချင်းတို့ကို အဆင့် (၈) ဆင့်ဖြင့်
               ဖွင့်ဖောက်ကြည့်ရှုနိုင်သော CupidYoon ဒစ်ဂျစ်တယ် လက်ဆောင်။
             </p>
 
@@ -83,14 +87,14 @@ export default function Home() {
                 href="/admin"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold tracking-wide shadow-[0_14px_30px_-8px_rgba(122,30,46,0.5)] inline-flex items-center justify-center gap-2 transition active:scale-95"
               >
-                <span>လက်ဆောင် ဖန်တီးမည်</span>
+                <span>စာလွှာ ဖန်တီးမည်</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/koko"
+                href="/may"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E]/5 text-xs font-semibold inline-flex items-center justify-center gap-2 transition"
               >
-                <span>နမူနာ လက်ဆောင် ဖွင့်ကြည့်မည် ✨</span>
+                <span>နမူနာ စာလွှာ ဖွင့်ကြည့်မည် ✨</span>
               </Link>
             </div>
 
@@ -102,7 +106,7 @@ export default function Home() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
-                Passcode နှင့် ၁၀ ရက် သက်တမ်းစနစ်
+                လင့်ခ် နှင့် QR ကုဒ် စနစ်
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
@@ -122,9 +126,9 @@ export default function Home() {
       <section id="whatis" className="bg-[#1A110E] text-[#FAF7F2] py-20 px-5 relative overflow-hidden">
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#C9A461]/40 to-transparent" />
 
-        <div className="max-w-5xl mx-auto text-center mb-12">
+        <div className="max-w-5xl mx-auto text-center mb-10">
           <div className="text-[11px] text-[#E8D5B5] font-semibold mb-2">
-            လက်ဆောင်ထဲတွင် ပါဝင်သောအရာများ
+            လက်ဆောင်ထဲတွင် ပါဝင်သော အဆင့် (၈) ဆင့်
           </div>
           <h2 className="text-2xl md:text-4xl font-bold mb-3 leading-snug">
             ဒီစားပွဲပေါ်က အရာအားလုံးကို{" "}
@@ -139,12 +143,63 @@ export default function Home() {
 
         <div className="text-center mt-12">
           <Link
-            href="/koko"
+            href="/may"
             className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#E8D5B5] hover:bg-[#DFC69C] text-[#1A110E] text-xs font-bold shadow-lg transition active:scale-95"
           >
             <span>နမူနာ စားပွဲခုံကို အပြည့်အစုံ စမ်းကြည့်မည်</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+      </section>
+
+      {/* ================= OCCASIONS SECTION ================= */}
+      <section id="occasions" className="bg-[#FAF7F2] py-16 px-5 border-b border-[#E6DAC8]">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="text-[11px] text-[#7A1E2E] font-semibold mb-2">
+            မည်သည့် အချိန်အခါမျိုးအတွက်မဆို
+          </div>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1A110E] mb-8">
+            အထူးနေ့ရက်တိုင်းအတွက် သင့်တော်သော လက်ဆောင်များ
+          </h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              "💌 အချစ်မေတ္တာစာလွှာ",
+              "🎂 မွေးနေ့အမှတ်တရ",
+              "💍 ချစ်သူသက်တမ်းပြည့်",
+              "💖 ဗယ်လင်တိုင်းဒေး",
+              "💐 လက်ထပ်ခွင့်တောင်းခြင်း",
+              "🥺 တောင်းပန်စာ",
+              "🎓 ဘွဲ့နှင်းသဘင်ဂုဏ်ပြု",
+              "🤝 သူငယ်ချင်းအမှတ်တရ",
+            ].map((occ) => (
+              <span
+                key={occ}
+                className="px-4 py-2.5 rounded-full cotton-paper border border-[#DFD3C3] text-xs font-semibold text-[#5C4938]"
+              >
+                {occ}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= FAQ SECTION ================= */}
+      <section id="faq" className="linen-table py-18 px-5">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="md:col-span-5">
+            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-2">
+              မေးလေ့ရှိသော မေးခွန်းများ
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1A110E] mb-3 leading-snug">
+              သိလိုသမျှ အချက်အလက်များ
+            </h2>
+            <p className="text-xs md:text-sm text-[#5C4938] leading-relaxed">
+              CupidYoon လက်ဆောင်စာလွှာ ဖန်တီးပုံ၊ ပေးပို့ပုံနှင့် သက်တမ်းသတ်မှတ်ချက်များကို ဤနေရာတွင် ဖတ်ရှုနိုင်ပါသည်။
+            </p>
+          </div>
+          <div className="md:col-span-7">
+            <FaqAccordion />
+          </div>
         </div>
       </section>
 

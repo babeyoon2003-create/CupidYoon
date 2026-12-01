@@ -25,24 +25,22 @@ create table if not exists public.gifts (
   lantern_wishes jsonb default '[]'::jsonb,
   reasons_list jsonb default '[]'::jsonb,
   our_story jsonb default '[]'::jsonb,
+  places jsonb default '[]'::jsonb,
   our_dreams jsonb default '[]'::jsonb,
   tools_config jsonb default '{
-    "loveCounter": true,
-    "cake": true,
-    "scratch": true,
-    "cassette": true,
-    "quiz": false,
-    "bottle": true,
     "letter": true,
-    "memories": true,
-    "video": false,
-    "skyLanterns": true,
     "reasons": true,
     "ourStory": true,
-    "ourDreams": true
+    "memories": true,
+    "loveCounter": true,
+    "ourPlaces": true,
+    "ourDreams": true,
+    "ourSong": true,
+    "video": false
   }'::jsonb,
   theme_config jsonb default '{
-    "preset": "classic-bloom"
+    "preset": "classic-bloom",
+    "flowerType": "roses"
   }'::jsonb,
   is_active boolean default true,
   views_count integer default 0,

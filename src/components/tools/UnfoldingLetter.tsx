@@ -11,7 +11,7 @@ interface UnfoldingLetterProps {
 export default function UnfoldingLetter({
   recipientName,
   senderName,
-  letterContent = "ကိုကို... မွေးနေ့မှာ ပျော်ရွှင်ပါစေနော်။ bae ကို အမြဲဂရုစိုက်ပေးပြီး ချစ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အကုန်ပြည့်ပါစေ။ ချစ်တဲ့ bae 💖",
+  letterContent = "ဒီစာလေးကို အထူးအမှတ်တရအနေနဲ့ စကားလုံးတစ်လုံးချင်းစီကို ဖြည်းဖြည်းချင်း ဂရုတစိုက် ရေးသားပေးထားတာပါ။ အတူရှိခဲ့တဲ့ နေ့ရက်တိုင်းဟာ အလှပဆုံး လက်ဆောင်ပါပဲ 🤍",
 }: UnfoldingLetterProps) {
   const firstChar = letterContent.charAt(0);
   const restText = letterContent.slice(1);

@@ -1,13 +1,10 @@
 export type EventType = "birthday" | "anniversary" | "valentine" | "apology" | "proposal" | "custom";
 
-export type ThemePreset = 
+export type ThemePreset =
   | "classic-bloom"
   | "modern-blush"
-  | "romantic-rose" 
-  | "starry-night" 
-  | "golden-luxury" 
-  | "pastel-dream" 
-  | "midnight-velvet";
+  | "starry-night"
+  | "golden-luxury";
 
 export interface GiftPhoto {
   id: string;
@@ -16,33 +13,30 @@ export interface GiftPhoto {
   date?: string;
 }
 
-export interface QuizQuestion {
-  question: string;
-  options: string[];
-  answerIndex: number;
-  hint?: string;
+export interface GiftPlace {
+  id: string;
+  name: string;
+  date?: string;
+  note: string;
+  x: number; // percentage 15..85
+  y: number; // percentage 20..80
 }
 
 export interface ToolsConfig {
-  loveCounter: boolean;
-  cake: boolean;
-  scratch: boolean;
-  cassette: boolean;
-  quiz: boolean;
-  bottle: boolean;
   letter: boolean;
+  reasons: boolean;
+  ourStory: boolean;
   memories: boolean;
+  loveCounter: boolean;
+  ourPlaces: boolean;
+  ourDreams: boolean;
+  ourSong: boolean;
   video: boolean;
-  skyLanterns: boolean;
-  reasons?: boolean;
-  ourStory?: boolean;
-  ourDreams?: boolean;
 }
 
 export interface ThemeConfig {
   preset: ThemePreset;
-  primaryColor?: string;
-  accentColor?: string;
+  flowerType?: "roses" | "peonies";
 }
 
 export interface Gift {
@@ -58,17 +52,13 @@ export interface Gift {
   teaser_note?: string;
   love_start_date?: string; // ISO date string
   letter_content?: string;
-  voice_note_url?: string;
   background_music_url?: string;
   video_url?: string;
   photos: GiftPhoto[];
-  quiz_questions: QuizQuestion[];
-  scratch_secret?: string;
-  bottle_message?: string;
-  lantern_wishes: string[];
-  reasons_list?: string[];
-  our_story?: string[];
-  our_dreams?: string[];
+  reasons_list: string[];
+  our_story: string[];
+  places: GiftPlace[];
+  our_dreams: string[];
   tools_config: ToolsConfig;
   theme_config: ThemeConfig;
   is_active: boolean;

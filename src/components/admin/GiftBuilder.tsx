@@ -1,27 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { Gift, EventType, ThemePreset, ToolsConfig, QuizQuestion } from "@/types/database";
+import { Gift, EventType, ThemePreset, ToolsConfig, GiftPlace } from "@/types/database";
 import { saveGift, uploadMediaFile } from "@/lib/supabase";
 import { compressImage, compressVideo } from "@/lib/compression";
-import { 
-  Sparkles, 
-  Heart, 
-  Upload, 
-  Check, 
-  Copy, 
-  ExternalLink, 
-  Calendar, 
-  Music, 
-  Film, 
-  Image as ImageIcon,
-  Key,
-  ShieldCheck,
-  Palette,
-  Layers,
+import {
+  Sparkles,
+  Upload,
+  Check,
+  Copy,
+  ExternalLink,
+  Music,
   ArrowRight,
   ArrowLeft,
-  X
+  X,
+  QrCode,
 } from "lucide-react";
 
 interface GiftBuilderProps {
@@ -32,75 +25,65 @@ interface GiftBuilderProps {
 }
 
 const PRESET_MUSIC = [
-  { name: "Romantic Piano & Strings", url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3" },
-  { name: "Sweet Acoustic Guitar", url: "https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" },
-  { name: "Soft Lofi Romance", url: "https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" },
+  { name: "နူးညံ့သော စန္ဒယားနှင့် တယောသံစဉ်", url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3" },
+  { name: "ချိုမြိန်သော ဂစ်တာသံစဉ်", url: "https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" },
+  { name: "အေးချမ်းသော Lofi Romantic", url: "https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" },
 ];
 
 export default function GiftBuilder({
   onSuccess,
   onCancel,
   initialGift,
-  currentUserRole = "admin",
 }: GiftBuilderProps) {
+  // 2luv 3-Step Builder: 1 About, 2 Memories (8 Moments + Media), 3 Send
   const [step, setStep] = useState(1);
 
-  // Form State
-  const [title, setTitle] = useState(initialGift?.title || "Happy Birthday ကိုကို ✨");
-  const [recipientName, setRecipientName] = useState(initialGift?.recipient_name || "ကိုကို");
-  const [senderName, setSenderName] = useState(initialGift?.sender_name || "ယွန်း");
-  const [eventType, setEventType] = useState<EventType>(initialGift?.event_type || "birthday");
-  const [slug, setSlug] = useState(initialGift?.slug || `gift-${Math.random().toString(36).substring(2, 7)}`);
-  const [passcode, setPasscode] = useState(initialGift?.passcode || "2024");
-  const [teaserEnabled, setTeaserEnabled] = useState(initialGift?.teaser_enabled ?? true);
-  const [teaserHeadline, setTeaserHeadline] = useState(initialGift?.teaser_headline || "ကိုကို့အတွက် bae ၏ အထူးမွေးနေ့လက်ဆောင်");
-  
-  // Tools Toggle
+  // Step 1: About
+  const [title, setTitle] = useState(initialGift?.title || "မေ့ အတွက် အထူးမေတ္တာစာလွှာ ✨");
+  const [recipientName, setRecipientName] = useState(initialGift?.recipient_name || "မေ");
+  const [senderName, setSenderName] = useState(initialGift?.sender_name || "ခန့်");
+  const [eventType, setEventType] = useState<EventType>(initialGift?.event_type || "anniversary");
+  const [loveStartDate, setLoveStartDate] = useState(
+    initialGift?.love_start_date ? initialGift.love_start_date.split("T")[0] : "2022-05-18"
+  );
+  const [themePreset, setThemePreset] = useState<ThemePreset>(
+    initialGift?.theme_config?.preset || "classic-bloom"
+  );
+
+  // Step 2: 8 Moments Toggle & Content
   const [tools, setTools] = useState<ToolsConfig>(
     initialGift?.tools_config || {
-      loveCounter: true,
-      cake: true,
-      scratch: true,
-      cassette: true,
-      quiz: false,
-      bottle: true,
       letter: true,
-      memories: true,
-      video: false,
-      skyLanterns: true,
       reasons: true,
       ourStory: true,
+      memories: true,
+      loveCounter: true,
+      ourPlaces: true,
       ourDreams: true,
+      ourSong: true,
+      video: false,
     }
   );
 
-  // Content state
-  const [loveStartDate, setLoveStartDate] = useState(
-    initialGift?.love_start_date ? initialGift.love_start_date.split("T")[0] : "2023-01-01"
-  );
   const [letterContent, setLetterContent] = useState(
-    initialGift?.letter_content || "မွေးနေ့မှာ ပျော်ရွှင်ပါစေနော်။ bae ကို အမြဲဂရုစိုက်ပေးပြီး ချစ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အကုန်ပြည့်ပါစေ။ ချစ်တဲ့ bae 💖"
+    initialGift?.letter_content ||
+      "ဒီစာလေးကို အထူးအမှတ်တရအနေနဲ့ စကားလုံးတစ်လုံးချင်းစီကို ဖြည်းဖြည်းချင်း ဂရုတစိုက် ရေးသားပေးထားတာပါ။\n\nအနားမှာ ရှိနေခွင့်ရတဲ့ နေ့ရက်တိုင်းဟာ ဘဝအတွက် အလှပဆုံး လက်ဆောင်ပါပဲ 🤍"
   );
   const [reasonsText, setReasonsText] = useState(
     initialGift?.reasons_list?.join("\n") ||
-      "bae စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ ဖက်ထားပေးတတ်လို့ 🌹\nအမြဲတမ်း ဂရုစိုက်ပြီး ချစ်ပေးတတ်လို့ ✨\nအပြုံးလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊"
+      "စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ နွေးနွေးထွေးထွေး အားပေးတတ်လို့ 🌹\nသေးငယ်တဲ့ အမှတ်တရလေးတွေကအစ အမြဲတန်ဖိုးထား မှတ်မိပေးတတ်လို့ ✨\nချစ်စရာကောင်းတဲ့ ရယ်မောသံလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊"
   );
   const [storyText, setStoryText] = useState(
     initialGift?.our_story?.join("\n") ||
-      "အစကတော့ လူစိမ်းတွေ ဖြစ်ခဲ့ပေမယ့် တိုက်ဆိုင်မှုလေးတွေကနေ စကားစမြည် ပြောဖြစ်ခဲ့ကြတယ်။\nဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းအတွက် ကျေးဇူးတင်ပါတယ် 🤍"
+      "အစကတော့ လူစိမ်းတွေ ဖြစ်ခဲ့ကြပေမယ့် တိုက်ဆိုင်မှုလေးတွေကနေ စကားစမြည် ပြောဖြစ်ခဲ့ကြတယ်။\nဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းအတွက် ကျေးဇူးတင်ပါတယ် 🤍"
+  );
+  const [placesText, setPlacesText] = useState(
+    initialGift?.places?.map((p) => `${p.name} | ${p.note}`).join("\n") ||
+      "ပထမဆုံး ဆုံတွေ့ခဲ့တဲ့ ကော်ဖီဆိုင် | မိုးရွာတဲ့ ညနေခင်းမှာ စကားတွေ အကြာကြီး ပြောဖြစ်ခဲ့ကြတဲ့ နေရာလေး ☕\nအင်းလျားကန်ဘောင် | နေဝင်ချိန်ကို အတူကြည့်ရင်း လက်တွဲခဲ့ကြတဲ့ အမှတ်တရ 🌅\nပုဂံ ရှေးဟောင်းမြေ | နှစ်ယောက်အတူ ပထမဆုံး ခရီးထွက်ခဲ့ကြတဲ့ နေ့ရက်လေး ✨"
   );
   const [dreamsText, setDreamsText] = useState(
     initialGift?.our_dreams?.join("\n") ||
       "နှစ်ယောက်အတူတူ ခရီးတွေ အများကြီး ထွက်ကြမယ် ✈️\nမနက်တိုင်း ကော်ဖီအတူသောက်ရင်း နွေးထွေးတဲ့ အိမ်လေးတစ်လုံး တည်ဆောက်မယ် ☕"
-  );
-  const [scratchSecret, setScratchSecret] = useState(
-    initialGift?.scratch_secret || "ကိုကို့ကို တစ်သက်လုံး အနားမှာထားပြီး အချစ်ဆုံး ချစ်သွားမယ် 💍"
-  );
-  const [bottleMessage, setBottleMessage] = useState(
-    initialGift?.bottle_message || "ဘဝတစ်လျှောက်လုံး အတူတူ လျှောက်လှမ်းသွားရအောင်နော် 🌊⛵"
-  );
-  const [themePreset, setThemePreset] = useState<ThemePreset>(
-    initialGift?.theme_config?.preset || "classic-bloom"
   );
 
   // Media
@@ -112,7 +95,15 @@ export default function GiftBuilder({
   );
   const [videoUrl, setVideoUrl] = useState(initialGift?.video_url || "");
 
-  // Compression & Upload status
+  // Step 3: Send & Passcode
+  const [slug, setSlug] = useState(initialGift?.slug || `luv-${Math.random().toString(36).substring(2, 7)}`);
+  const [passcode, setPasscode] = useState(initialGift?.passcode || "2024");
+  const [teaserEnabled, setTeaserEnabled] = useState(initialGift?.teaser_enabled ?? true);
+  const [teaserHeadline, setTeaserHeadline] = useState(
+    initialGift?.teaser_headline || "အထူးအမှတ်တရ မေတ္တာစာလွှာ စီစဉ်ထားပါသည်"
+  );
+
+  // Status
   const [isCompressing, setIsCompressing] = useState(false);
   const [compressProgress, setCompressProgress] = useState(0);
   const [statusMessage, setStatusMessage] = useState("");
@@ -120,7 +111,7 @@ export default function GiftBuilder({
   const [generatedLink, setGeneratedLink] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Handle Photo Upload with Client-Side Compression
+  // Handle Photo Upload (10~15 photos, client-side WebP compression)
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -142,7 +133,7 @@ export default function GiftBuilder({
         newPhotos.push({
           id: `p-${Date.now()}-${i}`,
           url: uploadedUrl,
-          caption: "အမှတ်တရ အခိုက်အတန့်လေး 🥰",
+          caption: "အတူရှိခဲ့သော အမှတ်တရလေး 🤍",
         });
       }
       setPhotos((prev) => [...prev, ...newPhotos]);
@@ -155,7 +146,7 @@ export default function GiftBuilder({
     }
   };
 
-  // Handle Video Upload with Client-Side Compression
+  // Handle Video Upload (3 mins max, client-side compression)
   const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -180,10 +171,32 @@ export default function GiftBuilder({
     }
   };
 
-  // Save / Generate Gift
+  // Generate Gift Link
   const handleGenerate = async () => {
     setIsCompressing(true);
-    setStatusMessage("လက်ဆောင်လင့်ခ်ကို ထုတ်ပေးနေပါသည်...");
+    setStatusMessage("စာလွှာလင့်ခ်နှင့် QR ကုဒ်ကို ထုတ်ပေးနေပါသည်...");
+
+    const parsedPlaces: GiftPlace[] = placesText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line, i) => {
+        const [name, note] = line.split("|").map((s) => s.trim());
+        const coords = [
+          { x: 28, y: 38 },
+          { x: 56, y: 58 },
+          { x: 74, y: 32 },
+          { x: 42, y: 70 },
+        ];
+        const pos = coords[i % coords.length];
+        return {
+          id: `pl-${Date.now()}-${i}`,
+          name: name || `နေရာ ${i + 1}`,
+          note: note || "အမှတ်တရ နေရာလေး 🤍",
+          x: pos.x,
+          y: pos.y,
+        };
+      });
 
     const newGift: Gift = {
       id: initialGift?.id || `gift-${Date.now()}`,
@@ -199,30 +212,16 @@ export default function GiftBuilder({
       letter_content: letterContent,
       reasons_list: reasonsText.split("\n").map((s) => s.trim()).filter(Boolean),
       our_story: storyText.split("\n").map((s) => s.trim()).filter(Boolean),
+      places: parsedPlaces,
       our_dreams: dreamsText.split("\n").map((s) => s.trim()).filter(Boolean),
-      scratch_secret: scratchSecret,
-      bottle_message: bottleMessage,
-      lantern_wishes: [
-        `${recipientName} ၏ အပြုံးလေးတွေ အမြဲတမ်း တောက်ပနေပါစေ ✨`,
-        "ကျန်းမာရေး အမြဲကောင်းမွန်ပါစေ 🌿",
-        "နှစ်ယောက်အတူ အမြဲပျော်ရွှင်ရပါစေ 🤍",
-      ],
       background_music_url: musicUrl,
       video_url: videoUrl,
       photos,
-      quiz_questions: [
-        {
-          question: "ငါတို့ နှစ်ယောက် အစောဆုံး စတင်စကားပြောဖြစ်တဲ့လက ဘယ်လလဲ?",
-          options: ["နိုဝင်ဘာ", "ဒီဇင်ဘာ", "မတ်လ", "အောက်တိုဘာ"],
-          answerIndex: 0,
-          hint: "နွေးထွေးတဲ့ ဆောင်းဦးရာသီလေးပေါ့",
-        },
-      ],
       tools_config: tools,
-      theme_config: { preset: themePreset },
+      theme_config: { preset: themePreset, flowerType: "roses" },
       is_active: true,
       views_count: 0,
-      expires_at: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(), // 10 days
+      expires_at: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
       created_at: initialGift?.created_at || new Date().toISOString(),
       created_by: "yoon",
     };
@@ -232,9 +231,10 @@ export default function GiftBuilder({
 
     if (res.success) {
       setIsSaved(true);
-      const url = typeof window !== "undefined" 
-        ? `${window.location.origin}/${newGift.slug}`
-        : `/${newGift.slug}`;
+      const url =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/${newGift.slug}`
+          : `/${newGift.slug}`;
       setGeneratedLink(url);
       onSuccess?.(newGift);
     } else {
@@ -249,415 +249,146 @@ export default function GiftBuilder({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white dark:bg-neutral-900 rounded-3xl shadow-2xl border border-rose-100 dark:border-neutral-800 p-6 md:p-8">
+    <div className="w-full max-w-2xl mx-auto cotton-paper rounded-3xl shadow-2xl border border-[#DDD0BE] p-6 md:p-8 text-[#1A110E]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-100 dark:border-neutral-800 pb-4 mb-6">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500">
+      <div className="flex items-center justify-between border-b border-[#E6DAC8] pb-4 mb-6">
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-full bg-[#7A1E2E] text-[#FAF7F2] flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-              CupidYoon Gift Creator 🪄
+            <h2 className="text-lg font-bold text-[#1A110E]">
+              CupidYoon စာလွှာ ဖန်တီးရန် 💌
             </h2>
-            <p className="text-xs text-gray-500">
-              Customer အတွက် တစ်မူထူးခြားသော Digital Gift ဖန်တီးပါ
+            <p className="text-xs text-[#6E5A47]">
+              Customer အတွက် အဆင့် (၃) ဆင့်ဖြင့် အမြန်ဆုံး ဖန်တီးပါ
             </p>
           </div>
         </div>
         {onCancel && (
           <button
             onClick={onCancel}
-            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-neutral-800 text-gray-400"
+            className="p-2 rounded-full hover:bg-[#EFE7DA] text-[#6E5A47]"
           >
             <X className="w-5 h-5" />
           </button>
         )}
       </div>
 
-      {/* Progress Steps Header */}
+      {/* 3-Step Segmented Progress Bar (like 2-luv.com) */}
       {!isSaved && (
-        <div className="flex items-center justify-between mb-8 px-2">
+        <div className="grid grid-cols-3 gap-2 mb-7">
           {[
-            { num: 1, label: "အခြေခံ" },
-            { num: 2, label: "Tools" },
-            { num: 3, label: "Media" },
-            { num: 4, label: "စာလွှာ" },
-            { num: 5, label: "ထုတ်မည်" },
+            { num: 1, label: "၁ · အကြောင်းအရာ" },
+            { num: 2, label: "၂ · အမှတ်တရများ" },
+            { num: 3, label: "၃ · ပေးပို့မည်" },
           ].map((s) => (
-            <div key={s.num} className="flex flex-col items-center">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  step === s.num
-                    ? "bg-rose-500 text-white shadow-lg shadow-rose-500/30 ring-4 ring-rose-100 dark:ring-rose-950"
-                    : step > s.num
-                    ? "bg-emerald-500 text-white"
-                    : "bg-gray-100 dark:bg-neutral-800 text-gray-400"
-                }`}
-              >
-                {step > s.num ? "✓" : s.num}
-              </div>
-              <span className="text-[10px] text-gray-500 mt-1">{s.label}</span>
-            </div>
+            <button
+              key={s.num}
+              type="button"
+              onClick={() => setStep(s.num)}
+              className={`py-2 px-3 rounded-xl text-xs font-bold transition border text-center cursor-pointer ${
+                step === s.num
+                  ? "bg-[#7A1E2E] text-[#FAF7F2] border-[#7A1E2E] shadow-md"
+                  : step > s.num
+                  ? "bg-[#7A1E2E]/10 text-[#7A1E2E] border-[#7A1E2E]/30"
+                  : "bg-[#EFE7DA]/60 text-[#6E5A47] border-[#DFD3C3]"
+              }`}
+            >
+              {s.label}
+            </button>
           ))}
         </div>
       )}
 
-      {/* Step 1: Basic Information */}
+      {/* ================= STEP 1: ABOUT ================= */}
       {step === 1 && (
         <div className="space-y-4 animate-in fade-in">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              လက်ဆောင် ခေါင်းစဉ် (Title)
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+              စာလွှာ ခေါင်းစဉ်
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm focus:ring-2 focus:ring-rose-500 outline-none"
-              placeholder="ဥပမာ - Happy Birthday ကိုကို ✨"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm focus:ring-2 focus:ring-[#7A1E2E] outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                လက်ခံမည့်သူ (Recipient Name)
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                လက်ခံမည့်သူ နာမည်
               </label>
               <input
                 type="text"
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm focus:ring-2 focus:ring-rose-500 outline-none"
-                placeholder="ဥပမာ - ကိုကို"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm focus:ring-2 focus:ring-[#7A1E2E] outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                ပေးပို့သူ (Sender Name)
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                ပေးပို့သူ နာမည်
               </label>
               <input
                 type="text"
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm focus:ring-2 focus:ring-rose-500 outline-none"
-                placeholder="ဥပမာ - ယွန်း (bae)"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm focus:ring-2 focus:ring-[#7A1E2E] outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                အကြောင်းအရာ (Event Type)
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                အချိန်အခါ (Event)
               </label>
               <select
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value as EventType)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-sm focus:ring-2 focus:ring-rose-500 outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm outline-none"
               >
-                <option value="birthday">မွေးနေ့ (Birthday) 🎂</option>
-                <option value="anniversary">ချစ်သူသက်တမ်းပြည့် (Anniversary) 💍</option>
-                <option value="valentine">ဗယ်လင်တိုင်းဒေး (Valentine) 💖</option>
-                <option value="apology">တောင်းပန်စာ (Apology) 🥺</option>
-                <option value="proposal">လက်ထပ်ခွင့်တောင်းခြင်း (Proposal) 💐</option>
+                <option value="anniversary">ချစ်သူသက်တမ်းပြည့် 💍</option>
+                <option value="birthday">မွေးနေ့အမှတ်တရ 🎂</option>
+                <option value="valentine">ဗယ်လင်တိုင်းဒေး 💖</option>
+                <option value="apology">တောင်းပန်စာ 🥺</option>
+                <option value="proposal">လက်ထပ်ခွင့်တောင်းခြင်း 💐</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                လင့်ခ် အတိုကုဒ် (Custom Slug)
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                အမှတ်တရ စတင်ခဲ့သည့်နေ့ 📅
               </label>
               <input
-                type="text"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm font-mono focus:ring-2 focus:ring-rose-500 outline-none"
-                placeholder="koko-birthday"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                သော့ဖွင့်ကုဒ် (Passcode) 🔒
-              </label>
-              <input
-                type="text"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm font-mono focus:ring-2 focus:ring-rose-500 outline-none"
-                placeholder="2024"
-              />
-              <p className="text-[10px] text-gray-400 mt-1">
-                Customer ဆီက ငွေအပြည့်ရမှ ပေးရမည့် နံပါတ်ဖြစ်ပါသည်
-              </p>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                သက်တမ်း (Link Expiry)
-              </label>
-              <div className="px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-neutral-800 text-xs font-medium text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-neutral-700">
-                ၁၀ ရက်ပြည့်ပါက Auto-Expire ဖြစ်မည် ⏳
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Step 2: Tools Toggle */}
-      {step === 2 && (
-        <div className="space-y-4 animate-in fade-in">
-          <p className="text-xs text-gray-500 mb-2">
-            ဒီလက်ဆောင်ထဲမှာ ထည့်သွင်းပေးချင်တဲ့ Interactive Tools များကို အမှန်ခြစ် ရွေးချယ်ပါ -
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {[
-              { key: "letter", label: "Wax-Sealed Love Letter 💌", desc: "ဖယောင်းတံဆိပ်ခတ် စာအိတ်နှင့် စာလွှာ" },
-              { key: "reasons", label: "Bouquet of Reasons 💐", desc: "နှင်းဆီပန်းစည်းဖြင့် ချစ်ရတဲ့ အကြောင်းပြချက်များ" },
-              { key: "ourStory", label: "Our Story Hardcover Book 📖", desc: "စာအုပ်လှန်ဖတ်ရသော ချစ်သူတို့ပုံပြင်" },
-              { key: "memories", label: "Photo Memories Album 📸", desc: "၁၀~၁၅ ပုံအထိ တင်နိုင်သော အမှတ်တရ အယ်လ်ဘမ်" },
-              { key: "loveCounter", label: "Our Date Calendar ⏳", desc: "ချစ်သူစဖြစ်တဲ့ရက်ကနေ ရေတွက်ပြခြင်း" },
-              { key: "cake", label: "3D Birthday Cake 🎂", desc: "ဖယောင်းတိုင်မီး မှုတ်လို့ရသော ကိတ်မုန့်" },
-              { key: "ourDreams", label: "Dandelion Dreams 🌬️", desc: "Dandelion မှုတ်ပြီး အနာဂတ်အိပ်မက် ဖတ်ခြင်း" },
-              { key: "scratch", label: "Scratch Card 🪄", desc: "လက်ဖြင့် ခြစ်ပြီးမှ စာလွှာပေါ်လာခြင်း" },
-              { key: "cassette", label: "Vintage Voice Cassette 📼", desc: "လှည့်နေသော ကက်ဆက်ခွေဖြင့် အသံနားထောင်ခြင်း" },
-              { key: "skyLanterns", label: "Sky Lanterns ✨", desc: "ကောင်းကင်သို့ မီးပုံးပျံလွှတ်တင်ခြင်း" },
-              { key: "bottle", label: "Message in a Bottle 🍾", desc: "ပင်လယ်ထဲက သဝဏ်လွှာပုလင်း" },
-              { key: "quiz", label: "Couple Quiz Challenge 🏆", desc: "ချစ်သူတို့ရဲ့ အမေးအဖြေ ဂိမ်းလေး" },
-            ].map((tool) => (
-              <label
-                key={tool.key}
-                className="flex items-start gap-3 p-3.5 rounded-2xl border border-gray-200 dark:border-neutral-800 hover:border-rose-300 cursor-pointer transition bg-gray-50/50 dark:bg-neutral-800/40"
-              >
-                <input
-                  type="checkbox"
-                  checked={(tools as any)[tool.key]}
-                  onChange={(e) =>
-                    setTools((prev) => ({ ...prev, [tool.key]: e.target.checked }))
-                  }
-                  className="mt-1 w-4 h-4 text-rose-500 rounded focus:ring-rose-500"
-                />
-                <div>
-                  <div className="text-xs font-bold text-gray-800 dark:text-rose-100">
-                    {tool.label}
-                  </div>
-                  <div className="text-[11px] text-gray-400 leading-snug">
-                    {tool.desc}
-                  </div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Step 3: Media Upload & Auto-Compress */}
-      {step === 3 && (
-        <div className="space-y-6 animate-in fade-in">
-          {/* Photo Upload */}
-          <div>
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-              ဓာတ်ပုံများ (၁၀ မှ ၁၅ ပုံ အထိ) 📸
-            </label>
-            <div className="border-2 border-dashed border-rose-200 dark:border-neutral-700 rounded-2xl p-6 text-center hover:border-rose-400 transition bg-rose-50/30 dark:bg-neutral-800/20">
-              <Upload className="w-8 h-8 text-rose-400 mx-auto mb-2" />
-              <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                ဓာတ်ပုံများကို ရွေးချယ်ပါ
-              </p>
-              <p className="text-[10px] text-gray-400 mb-3">
-                (Upload လုပ်ချိန်တွင် အလိုအလျောက် အရည်အသွေးမကျဘဲ Compress လုပ်ပေးပါသည်)
-              </p>
-              <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handlePhotoUpload}
-                disabled={isCompressing}
-                className="text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-500 file:text-white hover:file:bg-rose-600"
-              />
-            </div>
-
-            {/* Photos Preview Grid */}
-            {photos.length > 0 && (
-              <div className="grid grid-cols-4 gap-2 mt-3">
-                {photos.map((p, idx) => (
-                  <div key={p.id} className="relative aspect-square rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                    <img src={p.url} alt="" className="w-full h-full object-cover" />
-                    <button
-                      onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== idx))}
-                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px]"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Music Selection */}
-          <div>
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2">
-              နောက်ခံသီချင်း (Background Music) 🎵
-            </label>
-            <div className="space-y-2">
-              {PRESET_MUSIC.map((m) => (
-                <label
-                  key={m.url}
-                  className={`flex items-center justify-between p-3 rounded-xl border text-xs cursor-pointer transition ${
-                    musicUrl === m.url
-                      ? "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-600 font-bold"
-                      : "border-gray-200 dark:border-neutral-800"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <Music className="w-4 h-4 text-rose-400" />
-                    <span>{m.name}</span>
-                  </div>
-                  <input
-                    type="radio"
-                    name="music"
-                    checked={musicUrl === m.url}
-                    onChange={() => setMusicUrl(m.url)}
-                    className="text-rose-500 focus:ring-rose-500"
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* Video Upload (3 mins max) */}
-          <div>
-            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-              အမှတ်တရ ဗီဒီယို (၃ မိနစ်အောက်) 🎬
-            </label>
-            <input
-              type="file"
-              accept="video/*"
-              onChange={handleVideoUpload}
-              disabled={isCompressing}
-              className="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-500 file:text-white"
-            />
-            {videoUrl && (
-              <p className="text-[11px] text-emerald-600 mt-1 flex items-center gap-1 font-semibold">
-                ✓ ဗီဒီယို Compress ပြုလုပ်ပြီး အောင်မြင်စွာ တင်ပြီးပါပြီ
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Step 4: Content customization */}
-      {step === 4 && (
-        <div className="space-y-4 animate-in fade-in">
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              ချစ်သူစဖြစ်ခဲ့သောရက် / စတွေ့ခဲ့သည့်နေ့ 📅
-            </label>
-            <input
-              type="date"
-              value={loveStartDate}
-              onChange={(e) => setLoveStartDate(e.target.value)}
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              မေတ္တာစာလွှာ (Love Letter Content) 💌
-            </label>
-            <textarea
-              rows={4}
-              value={letterContent}
-              onChange={(e) => setLetterContent(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm outline-none focus:ring-2 focus:ring-rose-500"
-              placeholder="မွေးနေ့ဆုတောင်းစာလွှာ ရေးသားပါ..."
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              ချစ်ရတဲ့ အကြောင်းပြချက်များ (တစ်ကြောင်းလျှင် တစ်ချက်) 💐
-            </label>
-            <textarea
-              rows={3}
-              value={reasonsText}
-              onChange={(e) => setReasonsText(e.target.value)}
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                Our Story စာအုပ် စာမျက်နှာများ 📖
-              </label>
-              <textarea
-                rows={3}
-                value={storyText}
-                onChange={(e) => setStoryText(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                အနာဂတ် အိပ်မက်များ (Our Dreams) 🌬️
-              </label>
-              <textarea
-                rows={3}
-                value={dreamsText}
-                onChange={(e) => setDreamsText(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                Scratch Card လျှို့ဝှက်စာ 🪄
-              </label>
-              <input
-                type="text"
-                value={scratchSecret}
-                onChange={(e) => setScratchSecret(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                ပင်လယ်ပုလင်းထဲက သဝဏ်လွှာ 🍾
-              </label>
-              <input
-                type="text"
-                value={bottleMessage}
-                onChange={(e) => setBottleMessage(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-sm outline-none"
+                type="date"
+                value={loveStartDate}
+                onChange={(e) => setLoveStartDate(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Theme ဒီဇိုင်း ရွေးချယ်ပါ 🎨
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1.5">
+              စာလွှာ Theme ဒီဇိုင်း 🎨
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {[
-                { id: "classic-bloom", name: "Classic Bloom 🌹" },
-                { id: "romantic-rose", name: "Soft Linen 🌸" },
-                { id: "starry-night", name: "Starry Night 🌌" },
-                { id: "golden-luxury", name: "Golden Luxury ✨" },
+                { id: "classic-bloom", name: "Classic စားပွဲခုံ 🌹" },
+                { id: "starry-night", name: "ညကောင်းကင် 🌌" },
+                { id: "golden-luxury", name: "ရွှေရောင် Luxury ✨" },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setThemePreset(t.id as ThemePreset)}
-                  className={`p-2.5 rounded-xl border text-xs font-semibold transition ${
+                  className={`p-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                     themePreset === t.id
-                      ? "border-rose-500 bg-rose-50 dark:bg-rose-950 text-rose-600"
-                      : "border-gray-200 dark:border-neutral-800"
+                      ? "border-[#7A1E2E] bg-[#7A1E2E]/10 text-[#7A1E2E]"
+                      : "border-[#DFD3C3] bg-[#FAF7F2]"
                   }`}
                 >
                   {t.name}
@@ -668,76 +399,292 @@ export default function GiftBuilder({
         </div>
       )}
 
-      {/* Step 5: Review & Generate */}
-      {step === 5 && !isSaved && (
-        <div className="space-y-4 animate-in fade-in text-center py-4">
-          <div className="w-16 h-16 rounded-full bg-rose-500/10 text-rose-500 mx-auto flex items-center justify-center animate-bounce mb-2">
-            <Sparkles className="w-8 h-8" />
+      {/* ================= STEP 2: 8 MOMENTS & MEDIA ================= */}
+      {step === 2 && (
+        <div className="space-y-5 animate-in fade-in max-h-[60vh] overflow-y-auto pr-1">
+          {/* Toggle checkboxes for the 8 moments */}
+          <div>
+            <label className="block text-xs font-bold text-[#7A1E2E] mb-2">
+              ထည့်သွင်းမည့် အဆင့် (၈) ဆင့် ရွေးချယ်ရန်
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { key: "letter", label: "💌 စာလွှာ" },
+                { key: "reasons", label: "💐 ပန်းစည်း" },
+                { key: "ourStory", label: "📖 ပုံပြင်စာအုပ်" },
+                { key: "memories", label: "📸 ဓာတ်ပုံများ" },
+                { key: "loveCounter", label: "📅 နေ့ရက်" },
+                { key: "ourPlaces", label: "🗺️ မြေပုံ" },
+                { key: "ourDreams", label: "🌬️ အိပ်မက်" },
+                { key: "ourSong", label: "🎵 သီချင်း" },
+              ].map((tool) => (
+                <label
+                  key={tool.key}
+                  className="flex items-center gap-2 p-2.5 rounded-xl border border-[#DFD3C3] bg-[#FAF7F2] text-xs font-semibold cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    checked={(tools as any)[tool.key]}
+                    onChange={(e) =>
+                      setTools((prev) => ({ ...prev, [tool.key]: e.target.checked }))
+                    }
+                    className="accent-[#7A1E2E]"
+                  />
+                  <span>{tool.label}</span>
+                </label>
+              ))}
+            </div>
           </div>
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-            အကုန်လုံး အဆင်သင့် ဖြစ်ပါပြီ! 🎉
-          </h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto">
-            {recipientName} အတွက် {senderName} ၏ လက်ဆောင်လင့်ခ်ကို အခုပဲ ထုတ်ယူလိုက်ပါ
-          </p>
 
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-neutral-800 text-left text-xs space-y-2 border border-gray-200 dark:border-neutral-700">
-            <div><strong>လင့်ခ်အမည်:</strong> /{slug}</div>
-            <div><strong>Passcode:</strong> {passcode} (ငွေရမှပေးပါ)</div>
-            <div><strong>ဓာတ်ပုံ:</strong> {photos.length} ပုံ</div>
-            <div><strong>သက်တမ်း:</strong> ၁၀ ရက် သတ်မှတ်ထားပါသည်</div>
+          <div>
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+              ၀၁ · မေတ္တာစာလွှာ 💌
+            </label>
+            <textarea
+              rows={3}
+              value={letterContent}
+              onChange={(e) => setLetterContent(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+              ၀၂ · ချစ်ရတဲ့ အကြောင်းပြချက်များ (တစ်ကြောင်းလျှင် တစ်ချက်) 💐
+            </label>
+            <textarea
+              rows={3}
+              value={reasonsText}
+              onChange={(e) => setReasonsText(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                ၀၃ · တို့နှစ်ယောက်ပုံပြင် (တစ်ကြောင်း = တစ်မျက်နှာ) 📖
+              </label>
+              <textarea
+                rows={3}
+                value={storyText}
+                onChange={(e) => setStoryText(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                ၀၇ · အနာဂတ် အိပ်မက်များ 🌬️
+              </label>
+              <textarea
+                rows={3}
+                value={dreamsText}
+                onChange={(e) => setDreamsText(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+              ၀၆ · အမှတ်တရ နေရာများ (နေရာအမည် | အမှတ်တရစာသား) 🗺️
+            </label>
+            <textarea
+              rows={3}
+              value={placesText}
+              onChange={(e) => setPlacesText(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+            />
+          </div>
+
+          {/* Photos Upload (10~15 Photos) */}
+          <div>
+            <label className="block text-xs font-bold text-[#5C4938] mb-1">
+              ၀၄ · ဓာတ်ပုံများ (၁၀ မှ ၁၅ ပုံ အထိ) 📸
+            </label>
+            <div className="border-2 border-dashed border-[#D8C9B8] rounded-2xl p-4 text-center bg-[#FAF7F2]">
+              <Upload className="w-6 h-6 text-[#7A1E2E] mx-auto mb-1" />
+              <p className="text-[11px] text-[#6E5A47] mb-2">
+                Upload တင်ချိန်တွင် အလိုအလျောက် Compress လုပ်ပေးပါသည်
+              </p>
+              <input
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                disabled={isCompressing}
+                className="text-xs text-[#5C4938] file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#7A1E2E] file:text-[#FAF7F2]"
+              />
+            </div>
+            {photos.length > 0 && (
+              <div className="grid grid-cols-5 gap-2 mt-2">
+                {photos.map((p, idx) => (
+                  <div key={p.id} className="relative aspect-square rounded-lg overflow-hidden border border-[#DFD3C3]">
+                    <img src={p.url} alt="" className="w-full h-full object-cover" />
+                    <button
+                      onClick={() => setPhotos((prev) => prev.filter((_, i) => i !== idx))}
+                      className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#7A1E2E] text-white text-[9px] flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Song & Optional 3-min Video */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-[#5C4938] mb-1">
+                ၀၈ · နောက်ခံသီချင်း 🎵
+              </label>
+              <select
+                value={musicUrl}
+                onChange={(e) => setMusicUrl(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+              >
+                {PRESET_MUSIC.map((m) => (
+                  <option key={m.url} value={m.url}>
+                    {m.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#5C4938] mb-1">
+                အမှတ်တရ ဗီဒီယို (၃ မိနစ်အောက် - Optional) 🎬
+              </label>
+              <input
+                type="file"
+                accept="video/*"
+                onChange={handleVideoUpload}
+                disabled={isCompressing}
+                className="w-full text-[11px] text-[#5C4938] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-semibold file:bg-[#7A1E2E] file:text-[#FAF7F2]"
+              />
+            </div>
           </div>
         </div>
       )}
 
-      {/* Success State / Generated Link */}
-      {isSaved && (
-        <div className="text-center py-6 animate-in zoom-in">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center mb-3">
-            <Check className="w-8 h-8" />
+      {/* ================= STEP 3: SEND & PASSCODE ================= */}
+      {step === 3 && !isSaved && (
+        <div className="space-y-4 animate-in fade-in">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                လင့်ခ်အတိုကုဒ် (URL Slug)
+              </label>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+                သော့ဖွင့်ကုဒ် (Passcode) 🔒
+              </label>
+              <input
+                type="text"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm font-mono outline-none"
+              />
+            </div>
           </div>
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-            လက်ဆောင်လင့်ခ် ထုတ်ပြီးပါပြီ! 🚀
+
+          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#EFE7DA]/70 border border-[#DFD3C3] text-xs font-medium cursor-pointer">
+            <input
+              type="checkbox"
+              checked={teaserEnabled}
+              onChange={(e) => setTeaserEnabled(e.target.checked)}
+              className="accent-[#7A1E2E]"
+            />
+            <span>ငွေမရှင်းမီ စာအိတ်အမြည်းသာ ပြသပြီး Passcode ဖြင့် ပိတ်ထားမည်</span>
+          </label>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#5C4938] mb-1">
+              အမြည်းစာသား (Teaser Headline)
+            </label>
+            <input
+              type="text"
+              value={teaserHeadline}
+              onChange={(e) => setTeaserHeadline(e.target.value)}
+              className="w-full px-4 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
+            />
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#EFE7DA]/70 border border-[#DFD3C3] text-xs space-y-1.5">
+            <div><strong>လင့်ခ်အမည်:</strong> /{slug}</div>
+            <div><strong>Passcode:</strong> {passcode} (ငွေရမှ Customer သို့ ပေးပါ)</div>
+            <div><strong>ဓာတ်ပုံ:</strong> {photos.length} ပုံ • <strong>သက်တမ်း:</strong> ၁၀ ရက်</div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= GENERATED LINK & QR CODE ================= */}
+      {isSaved && (
+        <div className="text-center py-4 animate-in zoom-in">
+          <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-700 mx-auto flex items-center justify-center mb-3">
+            <Check className="w-7 h-7" />
+          </div>
+          <h3 className="text-xl font-bold mb-1">
+            လက်ဆောင်လင့်ခ်နှင့် QR ကုဒ် ထုတ်ပြီးပါပြီ! 🎉
           </h3>
-          <p className="text-xs text-gray-500 mb-6">
-            ဒီလင့်ခ်လေးကို Customer ဆီသို့ ပေးပို့နိုင်ပါပြီခင်ဗျာ
+          <p className="text-xs text-[#6E5A47] mb-5">
+            ဒီလင့်ခ် သို့မဟုတ် QR ကုဒ်ကို Customer ထံသို့ ပေးပို့နိုင်ပါပြီ
           </p>
 
-          {/* Copyable Link Box */}
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-gray-100 dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 max-w-md mx-auto mb-4">
+          {/* QR Code Card */}
+          <div className="inline-block p-4 rounded-2xl bg-white border border-[#DFD3C3] shadow-md mb-5">
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=7A1E2E&data=${encodeURIComponent(
+                generatedLink
+              )}`}
+              alt="Gift QR Code"
+              className="w-36 h-36 mx-auto"
+            />
+            <span className="text-[10px] text-[#6E5A47] mt-2 flex items-center justify-center gap-1">
+              <QrCode className="w-3 h-3 text-[#7A1E2E]" />
+              <span>စကင်န်ဖတ်ပြီး ဖွင့်ကြည့်ရန်</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF7F2] border border-[#D8C9B8] max-w-md mx-auto mb-4">
             <input
               type="text"
               readOnly
               value={generatedLink}
-              className="bg-transparent px-3 text-xs font-mono w-full outline-none text-rose-600 font-bold"
+              className="bg-transparent px-3 text-xs font-mono w-full outline-none text-[#7A1E2E] font-bold"
             />
             <button
               onClick={copyToClipboard}
-              className="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold flex items-center gap-1 shrink-0"
+              className="px-4 py-2 rounded-xl bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? "Copied" : "Copy"}</span>
+              <span>{copied ? "ကူးပြီး" : "Copy"}</span>
             </button>
           </div>
 
-          <div className="flex justify-center gap-3">
-            <a
-              href={generatedLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-rose-300 text-rose-600 font-semibold text-xs hover:bg-rose-50 transition"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>ဖွင့်စမ်းကြည့်မည်</span>
-            </a>
-          </div>
+          <a
+            href={generatedLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#7A1E2E] text-[#7A1E2E] font-semibold text-xs hover:bg-[#7A1E2E]/5 transition"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>ဖွင့်စမ်းကြည့်မည်</span>
+          </a>
         </div>
       )}
 
       {/* Loading Overlay */}
       {isCompressing && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs font-semibold text-center my-4">
-          <div className="w-5 h-5 border-2 border-rose-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+        <div className="p-4 rounded-2xl bg-[#7A1E2E]/10 border border-[#7A1E2E]/30 text-[#7A1E2E] text-xs font-semibold text-center my-4">
+          <div className="w-5 h-5 border-2 border-[#7A1E2E] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           {statusMessage}
           {compressProgress > 0 && ` (${compressProgress}%)`}
         </div>
@@ -745,11 +692,11 @@ export default function GiftBuilder({
 
       {/* Navigation Buttons */}
       {!isSaved && (
-        <div className="flex justify-between items-center border-t border-gray-100 dark:border-neutral-800 pt-4 mt-6">
+        <div className="flex justify-between items-center border-t border-[#E6DAC8] pt-4 mt-6">
           {step > 1 ? (
             <button
               onClick={() => setStep((prev) => prev - 1)}
-              className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50 flex items-center gap-1"
+              className="px-4 py-2 rounded-full border border-[#D8C9B8] text-xs font-semibold text-[#5C4938] hover:bg-[#EFE7DA] flex items-center gap-1 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>နောက်သို့</span>
@@ -758,10 +705,10 @@ export default function GiftBuilder({
             <div />
           )}
 
-          {step < 5 ? (
+          {step < 3 ? (
             <button
               onClick={() => setStep((prev) => prev + 1)}
-              className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold flex items-center gap-1 shadow-lg shadow-rose-500/20 active:scale-95 transition"
+              className="px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-bold flex items-center gap-1 shadow-lg active:scale-95 transition cursor-pointer"
             >
               <span>ရှေ့သို့</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -770,9 +717,9 @@ export default function GiftBuilder({
             <button
               onClick={handleGenerate}
               disabled={isCompressing}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white text-xs font-bold shadow-lg shadow-rose-500/30 active:scale-95 transition"
+              className="px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-bold shadow-lg active:scale-95 transition cursor-pointer"
             >
-              လင့်ခ် ဖန်တီးမည် ✨
+              လင့်ခ်နှင့် QR ထုတ်မည် ✨
             </button>
           )}
         </div>

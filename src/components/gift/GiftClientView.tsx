@@ -12,6 +12,14 @@ interface GiftClientViewProps {
   slug: string;
 }
 
+function getDemoFallback(slug: string): Gift | null {
+  const s = slug.toLowerCase().trim();
+  if (s === "may" || s === "demo" || s === "koko") {
+    return INITIAL_DEMO_GIFTS[0];
+  }
+  return null;
+}
+
 export default function GiftClientView({ slug }: GiftClientViewProps) {
   const [gift, setGift] = useState<Gift | null>(null);
   const [loading, setLoading] = useState(true);
@@ -20,15 +28,11 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
   useEffect(() => {
     let active = true;
 
-    // Safety timeout: max 1.5 seconds loading so it NEVER gets stuck on mobile
     const safetyTimer = setTimeout(() => {
-      if (active && loading) {
-        // If still loading, find demo or stop loading
-        const fallback = INITIAL_DEMO_GIFTS.find(
-          (g) => g.slug.toLowerCase() === slug.toLowerCase()
-        );
+      if (active) {
+        const fallback = getDemoFallback(slug);
         if (fallback) {
-          setGift(fallback);
+          setGift((prev) => prev || fallback);
         }
         setLoading(false);
       }
@@ -44,18 +48,13 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
               setIsUnlocked(true);
             }
           } else {
-            // Check if demo gift
-            const demo = INITIAL_DEMO_GIFTS.find(
-              (g) => g.slug.toLowerCase() === slug.toLowerCase()
-            );
+            const demo = getDemoFallback(slug);
             if (demo) setGift(demo);
           }
         }
       } catch (err) {
         console.error("Gift load error:", err);
-        const demo = INITIAL_DEMO_GIFTS.find(
-          (g) => g.slug.toLowerCase() === slug.toLowerCase()
-        );
+        const demo = getDemoFallback(slug);
         if (demo && active) setGift(demo);
       } finally {
         if (active) {
@@ -75,10 +74,10 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#120a1f] to-[#250d2c] text-white">
-        <div className="w-12 h-12 rounded-full border-4 border-rose-500 border-t-transparent animate-spin mb-4" />
-        <p className="text-sm font-serif italic text-rose-200">
-          အမှတ်တရ လက်ဆောင်လေးကို ဖွင့်လှစ်နေပါသည်... ✨
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 linen-table text-[#1A110E]">
+        <div className="w-12 h-12 rounded-full border-4 border-[#7A1E2E] border-t-transparent animate-spin mb-4" />
+        <p className="text-sm text-[#5C4938] font-medium">
+          မေတ္တာစာလွှာလေးကို ဖွင့်လှစ်နေပါသည်... ✨
         </p>
       </div>
     );
@@ -86,17 +85,17 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
 
   if (!gift) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#120a1f] to-[#250d2c] text-white text-center">
-        <Frown className="w-16 h-16 text-rose-400 mb-4 animate-bounce" />
-        <h2 className="text-2xl font-serif font-bold text-rose-100 mb-2">
-          လက်ဆောင်လင့်ခ်ကို ရှာမတွေ့ပါ
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 linen-table text-[#1A110E] text-center">
+        <Frown className="w-14 h-14 text-[#7A1E2E] mb-4 animate-bounce" />
+        <h2 className="text-xl font-bold mb-2">
+          စာလွှာလင့်ခ်ကို ရှာမတွေ့ပါ
         </h2>
-        <p className="text-xs text-rose-300 max-w-sm mb-6 leading-relaxed">
+        <p className="text-xs text-[#6E5A47] max-w-sm mb-6 leading-relaxed">
           လင့်ခ်စာလုံးပေါင်း မှားယွင်းနေခြင်း သို့မဟုတ် လက်ဆောင်လင့်ခ်ကို ဖယ်ရှားလိုက်ခြင်း ဖြစ်နိုင်ပါသည်။
         </p>
         <Link
           href="/"
-          className="px-6 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-medium text-xs shadow-lg transition"
+          className="px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] font-semibold text-xs shadow-lg transition"
         >
           မူလစာမျက်နှာသို့ သွားမည်
         </Link>
@@ -104,10 +103,8 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
     );
   }
 
-  // Check 10-day expiration
   const isExpired = new Date(gift.expires_at).getTime() < Date.now();
 
-  // If teaser is enabled and not yet unlocked by passcode
   if (gift.teaser_enabled && !isUnlocked) {
     return (
       <TeaserScreen
@@ -118,6 +115,5 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
     );
   }
 
-  // Once unlocked, display full interactive experience
   return <FullGiftView gift={gift} />;
 }
