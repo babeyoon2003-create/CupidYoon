@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Gift } from "@/types/database";
 import VinylPlayer from "@/components/tools/VinylPlayer";
 import BirthdayCake from "@/components/tools/BirthdayCake";
@@ -13,382 +13,530 @@ import CoupleQuiz from "@/components/tools/CoupleQuiz";
 import MessageBottle from "@/components/tools/MessageBottle";
 import SkyLanterns from "@/components/tools/SkyLanterns";
 import PressHoldHeart from "@/components/tools/PressHoldHeart";
-import { 
-  Heart, 
-  Sparkles, 
-  Mail, 
-  Image as ImageIcon, 
-  Film, 
-  Music, 
-  ArrowRight, 
+import BouquetReasons from "@/components/tools/BouquetReasons";
+import StoryBook from "@/components/tools/StoryBook";
+import DandelionDreams from "@/components/tools/DandelionDreams";
+import TurntablePlayer from "@/components/tools/TurntablePlayer";
+import {
+  ArrowRight,
   ArrowLeft,
+  Check,
+  LayoutGrid,
+  BookOpen,
   X,
-  Flame,
-  Award
+  Sparkles,
 } from "lucide-react";
 
 interface FullGiftViewProps {
   gift: Gift;
 }
 
-export default function FullGiftView({ gift }: FullGiftViewProps) {
-  // Current screen step: 1 = Intro, 2 = LoveCounter, 3 = Cake, 4 = PressHold, 5 = GiftsHub
-  const [currentStep, setCurrentStep] = useState(1);
-  const [activeModal, setActiveModal] = useState<string | null>(null);
-  const [cakeBlown, setCakeBlown] = useState(false);
+interface MomentItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: string;
+}
 
+export default function FullGiftView({ gift }: FullGiftViewProps) {
   const { tools_config } = gift;
 
-  // Background Theme
-  const getThemeClass = () => {
-    switch (gift.theme_config.preset) {
-      case "starry-night":
-        return "bg-gradient-to-b from-[#090b1e] via-[#111638] to-[#060714] text-white";
-      case "golden-luxury":
-        return "bg-gradient-to-b from-[#190b28] via-[#2d1245] to-[#11051c] text-white";
-      case "pastel-dream":
-        return "bg-gradient-to-b from-pink-50 via-rose-50 to-amber-50 text-gray-800";
-      case "romantic-rose":
-      default:
-        return "bg-gradient-to-b from-[#160a22] via-[#2a0e30] to-[#14061a] text-white";
+  // Build ordered list of active moments in 2luv order
+  const moments: MomentItem[] = useMemo(() => {
+    const list: MomentItem[] = [];
+
+    if (tools_config?.letter !== false) {
+      list.push({ id: "letter", title: "The letter", subtitle: "မေတ္တာစာလွှာ", icon: "💌" });
     }
+    if (tools_config?.reasons !== false) {
+      list.push({ id: "reasons", title: "What I love", subtitle: "ချစ်ရတဲ့ အကြောင်းပြချက်များ", icon: "💐" });
+    }
+    if (tools_config?.ourStory !== false) {
+      list.push({ id: "story", title: "Our story", subtitle: "တို့နှစ်ယောက်ရဲ့ ပုံပြင်", icon: "📖" });
+    }
+    if (tools_config?.memories && gift.photos && gift.photos.length > 0) {
+      list.push({ id: "photos", title: "Our photos", subtitle: "အမှတ်တရ ဓာတ်ပုံများ", icon: "📸" });
+    }
+    if (tools_config?.loveCounter && gift.love_start_date) {
+      list.push({ id: "date", title: "Our date", subtitle: "အတူရှိခဲ့သော နေ့ရက်များ", icon: "📅" });
+    }
+    if (tools_config?.cake) {
+      list.push({ id: "cake", title: "Birthday cake", subtitle: "ဖယောင်းတိုင် မီးမှုတ်ပါ", icon: "🎂" });
+    }
+    if (tools_config?.ourDreams !== false) {
+      list.push({ id: "dreams", title: "Our dreams", subtitle: "အနာဂတ် အိပ်မက်များ", icon: "🌬️" });
+    }
+    if (tools_config?.scratch) {
+      list.push({ id: "scratch", title: "Secret card", subtitle: "ခြစ်ပြီး ဖတ်ရန်", icon: "🪄" });
+    }
+    if (tools_config?.cassette) {
+      list.push({ id: "cassette", title: "Voice tape", subtitle: "အသံဖိုင်လေး", icon: "📼" });
+    }
+    if (tools_config?.skyLanterns) {
+      list.push({ id: "lanterns", title: "Sky lanterns", subtitle: "မီးပုံးပျံ လွှတ်တင်ပါ", icon: "🏮" });
+    }
+    if (tools_config?.bottle) {
+      list.push({ id: "bottle", title: "Ocean bottle", subtitle: "ပင်လယ်ထဲက သဝဏ်လွှာ", icon: "🍾" });
+    }
+    if (tools_config?.quiz && gift.quiz_questions && gift.quiz_questions.length > 0) {
+      list.push({ id: "quiz", title: "Couple quiz", subtitle: "အမေးအဖြေ ဂိမ်း", icon: "🏆" });
+    }
+    if (tools_config?.video && gift.video_url) {
+      list.push({ id: "video", title: "Our video", subtitle: "အမှတ်တရ ဗီဒီယို", icon: "🎬" });
+    }
+    if (gift.background_music_url) {
+      list.push({ id: "song", title: "Our song", subtitle: "တို့နှစ်ယောက်ရဲ့ သီချင်း", icon: "🎵" });
+    }
+    // Add press-hold challenge as a special keepsake moment
+    list.push({ id: "hold", title: "Heart lock", subtitle: "ဖိထားပြီး ဖွင့်ပါ", icon: "🤍" });
+
+    return list;
+  }, [gift, tools_config]);
+
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [visitedIds, setVisitedIds] = useState<Record<string, boolean>>({
+    [moments[0]?.id || "letter"]: true,
+  });
+  const [viewMode, setViewMode] = useState<"moment" | "table">("moment");
+  const [showMomentsSheet, setShowMomentsSheet] = useState(false);
+  const [showReadAll, setShowReadAll] = useState(false);
+
+  const currentMoment = moments[currentIdx] || moments[0];
+  const nextMoment = moments[(currentIdx + 1) % moments.length];
+
+  const goToMoment = (idx: number) => {
+    const target = moments[idx];
+    if (!target) return;
+    setCurrentIdx(idx);
+    setVisitedIds((prev) => ({ ...prev, [target.id]: true }));
+    setViewMode("moment");
+    setShowMomentsSheet(false);
   };
 
+  const handleNext = () => {
+    const nextIdx = (currentIdx + 1) % moments.length;
+    goToMoment(nextIdx);
+  };
+
+  // Theme Surface Class
+  const isDarkTheme =
+    gift.theme_config?.preset === "starry-night" ||
+    gift.theme_config?.preset === "golden-luxury";
+
+  const surfaceClass = isDarkTheme
+    ? "bg-gradient-to-b from-[#1A110E] via-[#261814] to-[#120B09] text-[#FAF7F2]"
+    : "linen-table text-[#1A110E]";
+
   return (
-    <div className={`h-[100dvh] w-full flex flex-col justify-between overflow-hidden relative select-none ${getThemeClass()}`}>
-      {/* Ambient background lighting */}
-      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-rose-500/20 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-pink-500/20 rounded-full blur-[100px] pointer-events-none" />
+    <div
+      className={`h-[100dvh] w-full flex flex-col justify-between overflow-hidden relative select-none ${surfaceClass}`}
+    >
+      {/* Subtle Ambient Warm Glow */}
+      <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#E8A5B2]/20 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[#C9A461]/15 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Floating Vinyl Music Player */}
       {gift.background_music_url && (
         <VinylPlayer musicUrl={gift.background_music_url} autoPlay={true} />
       )}
 
-      {/* Top Header / Progress Indicator */}
-      <header className="px-6 pt-5 pb-2 flex items-center justify-between relative z-20">
+      {/* ================= TOP FLOATING HEADER ================= */}
+      <header className="px-4 md:px-6 pt-4 pb-2 flex items-center justify-between relative z-20">
         <div className="flex items-center gap-2">
-          {currentStep > 1 && (
-            <button
-              onClick={() => setCurrentStep((prev) => Math.max(1, prev - 1))}
-              className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-rose-300 transition"
-              title="Previous screen"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-          )}
-          <span className="text-[11px] font-mono tracking-widest text-rose-300/80 uppercase font-semibold">
-            Stage {currentStep} of 5
-          </span>
+          <button
+            onClick={() => setViewMode(viewMode === "table" ? "moment" : "table")}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF7F2]/90 border border-[#DFD3C3] text-[#1A110E] shadow-sm hover:bg-[#FAF7F2] active:scale-95 transition cursor-pointer"
+            title="The Table"
+          >
+            <span className="w-5 h-5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] font-editorial italic font-bold text-[10px] flex items-center justify-center">
+              CY
+            </span>
+            <span className="text-[11px] font-semibold tracking-wide">
+              {viewMode === "table" ? "Back to moment" : "The table"}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setShowReadAll(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2]/85 border border-[#DFD3C3] text-[#5C4938] text-[11px] font-semibold shadow-sm hover:bg-[#FAF7F2] active:scale-95 transition cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-[#7A1E2E]" />
+            <span className="hidden sm:inline">Read all words</span>
+          </button>
         </div>
 
-        {/* Stage dots */}
-        <div className="flex gap-1.5">
-          {[1, 2, 3, 4, 5].map((s) => (
-            <div
-              key={s}
-              className={`h-1.5 rounded-full transition-all ${
-                s === currentStep
-                  ? "w-6 bg-rose-500"
-                  : s < currentStep
-                  ? "w-2 bg-rose-300/50"
-                  : "w-1.5 bg-white/15"
-              }`}
-            />
-          ))}
-        </div>
+        {/* Right spacer so VinylPlayer at fixed top-4 right-4 doesn't overlap */}
+        <div className="w-28" />
       </header>
 
-      {/* Main Interactive Screen Content (100% Fullscreen, No scroll) */}
-      <main className="flex-1 flex flex-col items-center justify-center p-4 relative z-10 w-full max-w-md mx-auto">
-        {/* ================= SCREEN 1: INTRO / GREETING ================= */}
-        {currentStep === 1 && (
-          <div className="text-center flex flex-col items-center animate-in fade-in zoom-in duration-500">
-            {/* Glowing Big Heart */}
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-rose-600 via-pink-500 to-rose-400 p-1 shadow-[0_0_40px_rgba(244,63,94,0.6)] mb-6 animate-pulse">
-              <div className="w-full h-full rounded-full bg-[#1e0a29] flex items-center justify-center">
-                <Heart className="w-12 h-12 text-rose-400 fill-rose-400 animate-bounce" />
-              </div>
+      {/* ================= MAIN STAGE (THE TABLE OR ACTIVE MOMENT) ================= */}
+      <main className="flex-1 flex flex-col items-center justify-center px-3 py-2 relative z-10 w-full max-w-2xl mx-auto overflow-y-auto">
+        {viewMode === "table" ? (
+          /* 2LUV-STYLE INTERACTIVE TABLETOP HUB */
+          <div className="w-full max-w-lg mx-auto text-center py-2 animate-in fade-in zoom-in duration-300">
+            <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1">
+              Everything on this table is yours
             </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Happy Birthday ✨</span>
-            </div>
-
-            <h1 className="text-3xl md:text-4xl font-serif font-black text-rose-100 mb-2 leading-tight">
-              {gift.title}
-            </h1>
-
-            <p className="text-sm text-rose-200/90 mb-8 max-w-xs leading-relaxed">
-              {gift.recipient_name} အတွက် {gift.sender_name} ရဲ့ Birthday လက်ဆောင် 🤍
-            </p>
-
-            <button
-              onClick={() => setCurrentStep(2)}
-              className="px-8 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm shadow-xl shadow-rose-500/30 flex items-center gap-2 active:scale-95 transition"
-            >
-              <span>ဆက်ကြည့်မယ် ✨</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* ================= SCREEN 2: LOVE DAYS COUNTER ================= */}
-        {currentStep === 2 && (
-          <div className="w-full flex flex-col items-center animate-in fade-in zoom-in duration-500">
-            <LoveCounter
-              startDate={gift.love_start_date}
-              senderName={gift.sender_name}
-              recipientName={gift.recipient_name}
-            />
-
-            <button
-              onClick={() => setCurrentStep(3)}
-              className="mt-6 px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-xs shadow-lg shadow-rose-500/30 flex items-center gap-2 active:scale-95 transition"
-            >
-              <span>ဆက်ကြည့်မယ် ➡️</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
-        {/* ================= SCREEN 3: 3D CAKE & CANDLE BLOW ================= */}
-        {currentStep === 3 && (
-          <div className="w-full flex flex-col items-center animate-in fade-in zoom-in duration-500">
-            <BirthdayCake
-              recipientName={gift.recipient_name}
-              onBlowOut={() => setCakeBlown(true)}
-            />
-
-            {/* Next button visible after blowing candle */}
-            {cakeBlown && (
-              <button
-                onClick={() => setCurrentStep(4)}
-                className="mt-4 px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-xs shadow-lg shadow-rose-500/30 flex items-center gap-2 active:scale-95 transition animate-in fade-in slide-in-from-bottom"
-              >
-                <span>ဆက်ကြည့်မယ် ➡️</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* ================= SCREEN 4: PRESS & HOLD HEART CHALLENGE ================= */}
-        {currentStep === 4 && (
-          <div className="w-full flex flex-col items-center animate-in fade-in zoom-in duration-500">
-            <PressHoldHeart
-              senderName={gift.sender_name}
-              recipientName={gift.recipient_name}
-              onComplete={() => setCurrentStep(5)}
-            />
-          </div>
-        )}
-
-        {/* ================= SCREEN 5: GIFTS SELECTION HUB ================= */}
-        {currentStep === 5 && (
-          <div className="w-full flex flex-col items-center text-center animate-in fade-in zoom-in duration-500">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Gifts for You 🎁</span>
-            </div>
-
-            <h2 className="text-xl md:text-2xl font-serif font-black text-rose-100 mb-1">
-              လက်ဆောင်များ စီစဉ်ထားတယ် 🤍
+            <h2 className="font-editorial text-2xl md:text-3xl font-bold mb-1">
+              Touch the objects on the table
             </h2>
-            <p className="text-xs text-rose-200/80 mb-6">
-              ဖွင့်ကြည့်လိုသော လက်ဆောင်ကတ်ပြားလေးများကို နှိပ်ပါ
+            <p className="text-xs opacity-70 mb-5">
+              {Object.keys(visitedIds).length} of {moments.length} moments opened
             </p>
 
-            {/* Interactive Gift Cards Grid */}
-            <div className="grid grid-cols-2 gap-3.5 w-full max-w-xs">
-              {/* Card 1: Letter */}
-              {tools_config?.letter && (
-                <button
-                  onClick={() => setActiveModal("letter")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 mb-2 group-hover:scale-110 transition">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Letter 💌</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">မေတ္တာစာလွှာ</span>
-                </button>
-              )}
-
-              {/* Card 2: Memories Photo Album */}
-              {tools_config?.memories && gift.photos && gift.photos.length > 0 && (
-                <button
-                  onClick={() => setActiveModal("memories")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 mb-2 group-hover:scale-110 transition">
-                    <ImageIcon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Memories 📸</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">ဓာတ်ပုံများ</span>
-                </button>
-              )}
-
-              {/* Card 3: Scratch Card */}
-              {tools_config?.scratch && (
-                <button
-                  onClick={() => setActiveModal("scratch")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 mb-2 group-hover:scale-110 transition">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Scratch 🪄</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">လျှို့ဝှက်ကတ်</span>
-                </button>
-              )}
-
-              {/* Card 4: Voice Cassette */}
-              {tools_config?.cassette && (
-                <button
-                  onClick={() => setActiveModal("cassette")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 mb-2 group-hover:scale-110 transition">
-                    <Music className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Cassette 📼</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">အသံဖိုင်လေး</span>
-                </button>
-              )}
-
-              {/* Card 5: Sky Lanterns */}
-              {tools_config?.skyLanterns && (
-                <button
-                  onClick={() => setActiveModal("lanterns")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 mb-2 group-hover:scale-110 transition">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Lanterns ✨</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">မီးပုံးပျံလွှတ်</span>
-                </button>
-              )}
-
-              {/* Card 6: Message Bottle */}
-              {tools_config?.bottle && (
-                <button
-                  onClick={() => setActiveModal("bottle")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 mb-2 group-hover:scale-110 transition">
-                    🍾
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Bottle Note 📜</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">ပင်လယ်ပုလင်း</span>
-                </button>
-              )}
-
-              {/* Card 7: Video Player (if video_url exists) */}
-              {tools_config?.video && gift.video_url && (
-                <button
-                  onClick={() => setActiveModal("video")}
-                  className="p-4 rounded-2xl glass-panel-dark border border-rose-500/30 hover:border-rose-400 active:scale-95 transition flex flex-col items-center text-center group col-span-2"
-                >
-                  <div className="w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 mb-2 group-hover:scale-110 transition">
-                    <Film className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold text-rose-100">Our Video 🎬</span>
-                  <span className="text-[10px] text-rose-300/70 mt-0.5">အမှတ်တရ ဗီဒီယို</span>
-                </button>
-              )}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {moments.map((m, idx) => {
+                const isVisited = !!visitedIds[m.id];
+                const isActive = idx === currentIdx;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => goToMoment(idx)}
+                    className={`relative p-3.5 rounded-2xl cotton-paper border text-left transition-all active:scale-95 cursor-pointer flex flex-col justify-between min-h-[92px] ${
+                      isActive
+                        ? "border-[#7A1E2E] ring-2 ring-[#7A1E2E]/25 shadow-lg"
+                        : "border-[#DFD3C3] hover:border-[#C9A461]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="text-2xl">{m.icon}</span>
+                      {isVisited && (
+                        <span className="w-5 h-5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] flex items-center justify-center">
+                          <Check className="w-3 h-3" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2">
+                      <div className="font-editorial font-bold text-sm text-[#1A110E] leading-tight">
+                        {m.title}
+                      </div>
+                      <div className="text-[10px] text-[#6E5A47] truncate">
+                        {m.subtitle}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-
-            <p className="text-[11px] text-rose-300/60 mt-6 font-serif italic">
-              &ldquo;With love from {gift.sender_name} to {gift.recipient_name} 💖&rdquo;
-            </p>
           </div>
-        )}
-      </main>
+        ) : (
+          /* ACTIVE TACTILE MOMENT */
+          <div
+            key={currentMoment?.id}
+            className="w-full flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-400"
+          >
+            {currentMoment?.id === "letter" && (
+              <UnfoldingLetter
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                letterContent={gift.letter_content}
+              />
+            )}
 
-      {/* Bottom Footer info */}
-      <footer className="py-3 text-center text-[10px] text-rose-300/50 relative z-10">
-        CupidYoon Interactive Studio ✨
-      </footer>
+            {currentMoment?.id === "reasons" && (
+              <BouquetReasons
+                reasons={gift.reasons_list}
+                recipientName={gift.recipient_name}
+              />
+            )}
 
-      {/* ================= MODAL OVERLAYS (WHEN CARDS ARE CLICKED) ================= */}
-      {activeModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto">
-            {/* Modal Close Button */}
-            <button
-              onClick={() => setActiveModal(null)}
-              className="absolute top-2 right-2 z-50 w-8 h-8 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {currentMoment?.id === "story" && (
+              <StoryBook
+                pages={gift.our_story}
+                senderName={gift.sender_name}
+                recipientName={gift.recipient_name}
+              />
+            )}
 
-            {/* Letter Modal */}
-            {activeModal === "letter" && (
-              <div className="p-2">
-                <UnfoldingLetter
-                  recipientName={gift.recipient_name}
-                  senderName={gift.sender_name}
-                  letterContent={gift.letter_content}
-                />
+            {currentMoment?.id === "photos" && (
+              <PhotoBook photos={gift.photos} title="Our Photos 📸" />
+            )}
+
+            {currentMoment?.id === "date" && (
+              <LoveCounter
+                startDate={gift.love_start_date}
+                senderName={gift.sender_name}
+                recipientName={gift.recipient_name}
+              />
+            )}
+
+            {currentMoment?.id === "cake" && (
+              <div className="w-full max-w-md mx-auto cotton-paper rounded-3xl p-4 border border-[#DDD0BE] text-[#1A110E]">
+                <BirthdayCake recipientName={gift.recipient_name} />
               </div>
             )}
 
-            {/* Memories Photo Album Modal */}
-            {activeModal === "memories" && (
-              <div className="p-2">
-                <PhotoBook photos={gift.photos} />
-              </div>
+            {currentMoment?.id === "dreams" && (
+              <DandelionDreams
+                dreams={gift.our_dreams}
+                recipientName={gift.recipient_name}
+              />
             )}
 
-            {/* Scratch Card Modal */}
-            {activeModal === "scratch" && (
-              <div className="p-2">
+            {currentMoment?.id === "scratch" && (
+              <div className="w-full max-w-md mx-auto cotton-paper rounded-3xl p-5 border border-[#DDD0BE] text-[#1A110E]">
                 <ScratchCard secretText={gift.scratch_secret} />
               </div>
             )}
 
-            {/* Voice Cassette Modal */}
-            {activeModal === "cassette" && (
-              <div className="p-2">
-                <VintageCassette
-                  audioUrl={gift.voice_note_url || gift.background_music_url}
-                  senderName={gift.sender_name}
-                />
-              </div>
+            {currentMoment?.id === "cassette" && (
+              <VintageCassette
+                audioUrl={gift.voice_note_url || gift.background_music_url}
+                senderName={gift.sender_name}
+              />
             )}
 
-            {/* Sky Lanterns Modal */}
-            {activeModal === "lanterns" && (
-              <div className="p-2">
-                <SkyLanterns
-                  wishes={gift.lantern_wishes}
-                  recipientName={gift.recipient_name}
-                />
-              </div>
+            {currentMoment?.id === "lanterns" && (
+              <SkyLanterns
+                wishes={gift.lantern_wishes}
+                recipientName={gift.recipient_name}
+              />
             )}
 
-            {/* Message Bottle Modal */}
-            {activeModal === "bottle" && (
-              <div className="p-2">
-                <MessageBottle
-                  message={gift.bottle_message}
-                  senderName={gift.sender_name}
-                />
-              </div>
+            {currentMoment?.id === "bottle" && (
+              <MessageBottle
+                message={gift.bottle_message}
+                senderName={gift.sender_name}
+              />
             )}
 
-            {/* Video Modal */}
-            {activeModal === "video" && gift.video_url && (
-              <div className="p-4 rounded-3xl glass-panel-dark text-center border border-white/20">
-                <h3 className="text-sm font-bold text-rose-100 mb-3">Our Video 🎬</h3>
-                <div className="aspect-video rounded-2xl overflow-hidden shadow-xl bg-black">
-                  <video src={gift.video_url} controls autoPlay playsInline className="w-full h-full object-contain" />
+            {currentMoment?.id === "quiz" && (
+              <CoupleQuiz questions={gift.quiz_questions} />
+            )}
+
+            {currentMoment?.id === "video" && gift.video_url && (
+              <div className="w-full max-w-md mx-auto cotton-paper rounded-3xl p-5 border border-[#DDD0BE] text-center text-[#1A110E]">
+                <div className="text-[10px] uppercase tracking-[0.24em] text-[#7A1E2E] font-semibold mb-1">
+                  Special Video
+                </div>
+                <h3 className="font-editorial text-xl font-bold mb-3">
+                  အမှတ်တရ ဗီဒီယို 🎬
+                </h3>
+                <div className="aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
+                  <video
+                    src={gift.video_url}
+                    controls
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
             )}
+
+            {currentMoment?.id === "song" && (
+              <TurntablePlayer
+                musicUrl={gift.background_music_url}
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+              />
+            )}
+
+            {currentMoment?.id === "hold" && (
+              <div className="w-full max-w-md mx-auto rounded-3xl bg-[#1A110E] p-7 border border-[#C9A461]/30 shadow-2xl">
+                <PressHoldHeart
+                  senderName={gift.sender_name}
+                  recipientName={gift.recipient_name}
+                  onComplete={() => setViewMode("table")}
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      {/* ================= BOTTOM PERSISTENT NAVIGATION PILL ================= */}
+      <footer className="px-3 pb-4 pt-2 relative z-20 flex justify-center">
+        <div className="w-full max-w-lg rounded-full bg-[#FAF7F2]/95 backdrop-blur-md border border-[#DFD3C3] shadow-[0_12px_35px_-8px_rgba(26,17,14,0.28)] px-2.5 py-2 flex items-center justify-between gap-2 text-[#1A110E]">
+          {/* Left: The table toggle */}
+          <button
+            onClick={() => setViewMode("table")}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-[#EFE7DA] text-xs font-semibold text-[#5C4938] transition cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">The table</span>
+            <LayoutGrid className="w-3.5 h-3.5 sm:hidden" />
+          </button>
+
+          {/* Center: Open all moments sheet trigger */}
+          <button
+            onClick={() => setShowMomentsSheet(true)}
+            className="flex flex-col items-center px-2 py-0.5 rounded-xl hover:bg-[#EFE7DA]/60 transition cursor-pointer min-w-0"
+          >
+            <span className="font-editorial font-bold text-xs text-[#1A110E] truncate max-w-[130px]">
+              {currentMoment?.icon} {currentMoment?.title}
+            </span>
+            <div className="flex items-center gap-1 mt-0.5">
+              {moments.slice(0, 8).map((m, i) => (
+                <span
+                  key={m.id}
+                  className={`w-1.5 h-1.5 rotate-45 transition-all ${
+                    i === currentIdx
+                      ? "bg-[#7A1E2E] scale-125"
+                      : visitedIds[m.id]
+                      ? "bg-[#C9A461]"
+                      : "bg-[#D8C9B8]"
+                  }`}
+                />
+              ))}
+              <span className="text-[9px] font-mono text-[#8B735B] ml-1">
+                {currentIdx + 1}/{moments.length}
+              </span>
+            </div>
+          </button>
+
+          {/* Right: Next Moment Crimson Pill */}
+          <button
+            onClick={handleNext}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md active:scale-95 transition cursor-pointer shrink-0"
+          >
+            <span className="hidden sm:inline max-w-[95px] truncate">
+              NEXT {nextMoment?.title}
+            </span>
+            <span className="sm:hidden">NEXT</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </footer>
+
+      {/* ================= MOMENTS OF THE LETTER BOTTOM SHEET ================= */}
+      {showMomentsSheet && (
+        <div
+          onClick={() => setShowMomentsSheet(false)}
+          className="fixed inset-0 z-50 bg-[#1A110E]/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 animate-in fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg cotton-paper rounded-3xl p-6 border border-[#DDD0BE] text-[#1A110E] shadow-2xl max-h-[82vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-4 border-b border-[#E6DAC8] pb-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#7A1E2E] font-semibold">
+                  Moments of the letter
+                </div>
+                <h3 className="font-editorial text-xl font-bold text-[#1A110E]">
+                  {Object.keys(visitedIds).length} of {moments.length} opened
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowMomentsSheet(false)}
+                className="p-2 rounded-full hover:bg-[#EFE7DA] text-[#5C4938]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {moments.map((m, idx) => {
+                const isVisited = !!visitedIds[m.id];
+                const isActive = idx === currentIdx;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => goToMoment(idx)}
+                    className={`p-3 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
+                      isActive
+                        ? "bg-[#7A1E2E]/10 border-[#7A1E2E]"
+                        : "bg-[#FAF5EC] border-[#DFD3C3] hover:border-[#C9A461]"
+                    }`}
+                  >
+                    <span className="font-mono text-xs font-bold text-[#7A1E2E] w-5 shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-editorial font-bold text-sm text-[#1A110E] truncate">
+                        {m.icon} {m.title}
+                      </div>
+                      <div className="text-[10px] text-[#6E5A47] truncate">
+                        {m.subtitle}
+                      </div>
+                    </div>
+                    {isVisited && (
+                      <span className="w-4 h-4 rounded-full bg-[#7A1E2E] text-[#FAF7F2] flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= READ ALL THE WORDS READER MODAL ================= */}
+      {showReadAll && (
+        <div
+          onClick={() => setShowReadAll(false)}
+          className="fixed inset-0 z-50 bg-[#1A110E]/75 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg cotton-paper rounded-3xl p-6 md:p-8 border border-[#DDD0BE] text-[#1A110E] shadow-2xl max-h-[85vh] overflow-y-auto relative"
+          >
+            <button
+              onClick={() => setShowReadAll(false)}
+              className="sticky top-0 float-right p-2 rounded-full bg-[#EFE7DA] hover:bg-[#E4D7C5] text-[#5C4938]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1 flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" />
+              <span>Complete Keepsake Reader</span>
+            </div>
+            <h2 className="font-editorial text-2xl font-bold mb-6 border-b border-[#E6DAC8] pb-3">
+              {gift.title}
+            </h2>
+
+            <div className="space-y-6 font-editorial text-base text-[#2C1E19] leading-relaxed">
+              {gift.letter_content && (
+                <section>
+                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
+                    01 · The Letter
+                  </h4>
+                  <p className="whitespace-pre-line">{gift.letter_content}</p>
+                </section>
+              )}
+
+              {gift.reasons_list && gift.reasons_list.length > 0 && (
+                <section className="border-t border-[#E6DAC8] pt-4">
+                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
+                    02 · What I Love About You
+                  </h4>
+                  <ul className="space-y-1.5 list-disc pl-5">
+                    {gift.reasons_list.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {gift.our_story && gift.our_story.length > 0 && (
+                <section className="border-t border-[#E6DAC8] pt-4">
+                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
+                    03 · Our Story
+                  </h4>
+                  <div className="space-y-2">
+                    {gift.our_story.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {gift.our_dreams && gift.our_dreams.length > 0 && (
+                <section className="border-t border-[#E6DAC8] pt-4">
+                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
+                    04 · Our Dreams
+                  </h4>
+                  <ul className="space-y-1.5 list-disc pl-5">
+                    {gift.our_dreams.map((d, i) => (
+                      <li key={i}>{d}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
           </div>
         </div>
       )}

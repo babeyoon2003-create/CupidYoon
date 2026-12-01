@@ -68,6 +68,9 @@ export default function GiftBuilder({
       memories: true,
       video: false,
       skyLanterns: true,
+      reasons: true,
+      ourStory: true,
+      ourDreams: true,
     }
   );
 
@@ -78,6 +81,18 @@ export default function GiftBuilder({
   const [letterContent, setLetterContent] = useState(
     initialGift?.letter_content || "မွေးနေ့မှာ ပျော်ရွှင်ပါစေနော်။ bae ကို အမြဲဂရုစိုက်ပေးပြီး ချစ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အကုန်ပြည့်ပါစေ။ ချစ်တဲ့ bae 💖"
   );
+  const [reasonsText, setReasonsText] = useState(
+    initialGift?.reasons_list?.join("\n") ||
+      "bae စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ ဖက်ထားပေးတတ်လို့ 🌹\nအမြဲတမ်း ဂရုစိုက်ပြီး ချစ်ပေးတတ်လို့ ✨\nအပြုံးလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊"
+  );
+  const [storyText, setStoryText] = useState(
+    initialGift?.our_story?.join("\n") ||
+      "အစကတော့ လူစိမ်းတွေ ဖြစ်ခဲ့ပေမယ့် တိုက်ဆိုင်မှုလေးတွေကနေ စကားစမြည် ပြောဖြစ်ခဲ့ကြတယ်။\nဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းအတွက် ကျေးဇူးတင်ပါတယ် 🤍"
+  );
+  const [dreamsText, setDreamsText] = useState(
+    initialGift?.our_dreams?.join("\n") ||
+      "နှစ်ယောက်အတူတူ ခရီးတွေ အများကြီး ထွက်ကြမယ် ✈️\nမနက်တိုင်း ကော်ဖီအတူသောက်ရင်း နွေးထွေးတဲ့ အိမ်လေးတစ်လုံး တည်ဆောက်မယ် ☕"
+  );
   const [scratchSecret, setScratchSecret] = useState(
     initialGift?.scratch_secret || "ကိုကို့ကို တစ်သက်လုံး အနားမှာထားပြီး အချစ်ဆုံး ချစ်သွားမယ် 💍"
   );
@@ -85,7 +100,7 @@ export default function GiftBuilder({
     initialGift?.bottle_message || "ဘဝတစ်လျှောက်လုံး အတူတူ လျှောက်လှမ်းသွားရအောင်နော် 🌊⛵"
   );
   const [themePreset, setThemePreset] = useState<ThemePreset>(
-    initialGift?.theme_config?.preset || "romantic-rose"
+    initialGift?.theme_config?.preset || "classic-bloom"
   );
 
   // Media
@@ -182,6 +197,9 @@ export default function GiftBuilder({
       teaser_headline: teaserHeadline,
       love_start_date: new Date(loveStartDate).toISOString(),
       letter_content: letterContent,
+      reasons_list: reasonsText.split("\n").map((s) => s.trim()).filter(Boolean),
+      our_story: storyText.split("\n").map((s) => s.trim()).filter(Boolean),
+      our_dreams: dreamsText.split("\n").map((s) => s.trim()).filter(Boolean),
       scratch_secret: scratchSecret,
       bottle_message: bottleMessage,
       lantern_wishes: [
@@ -396,12 +414,15 @@ export default function GiftBuilder({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
-              { key: "loveCounter", label: "Love Days Counter ⏳", desc: "ချစ်သူစဖြစ်တဲ့ရက်ကနေ ရေတွက်ပြခြင်း" },
-              { key: "cake", label: "3D Birthday Cake 🎂", desc: "ဖယောင်းတိုင်မီး မှုတ်လို့ရသော ကိတ်မုန့်" },
-              { key: "scratch", label: "Scratch Card 🪄", desc: "လက်ဖြင့် ခြစ်ပြီးမှ စာလွှာပေါ်လာခြင်း" },
-              { key: "letter", label: "Envelope & Love Letter 💌", desc: "တံဆိပ်ခတ်ထားသော စာလွှာဖွင့်ဖတ်ခြင်း" },
-              { key: "cassette", label: "Vintage Voice Cassette 📼", desc: "လှည့်နေသော ကက်ဆက်ခွေဖြင့် အသံနားထောင်ခြင်း" },
+              { key: "letter", label: "Wax-Sealed Love Letter 💌", desc: "ဖယောင်းတံဆိပ်ခတ် စာအိတ်နှင့် စာလွှာ" },
+              { key: "reasons", label: "Bouquet of Reasons 💐", desc: "နှင်းဆီပန်းစည်းဖြင့် ချစ်ရတဲ့ အကြောင်းပြချက်များ" },
+              { key: "ourStory", label: "Our Story Hardcover Book 📖", desc: "စာအုပ်လှန်ဖတ်ရသော ချစ်သူတို့ပုံပြင်" },
               { key: "memories", label: "Photo Memories Album 📸", desc: "၁၀~၁၅ ပုံအထိ တင်နိုင်သော အမှတ်တရ အယ်လ်ဘမ်" },
+              { key: "loveCounter", label: "Our Date Calendar ⏳", desc: "ချစ်သူစဖြစ်တဲ့ရက်ကနေ ရေတွက်ပြခြင်း" },
+              { key: "cake", label: "3D Birthday Cake 🎂", desc: "ဖယောင်းတိုင်မီး မှုတ်လို့ရသော ကိတ်မုန့်" },
+              { key: "ourDreams", label: "Dandelion Dreams 🌬️", desc: "Dandelion မှုတ်ပြီး အနာဂတ်အိပ်မက် ဖတ်ခြင်း" },
+              { key: "scratch", label: "Scratch Card 🪄", desc: "လက်ဖြင့် ခြစ်ပြီးမှ စာလွှာပေါ်လာခြင်း" },
+              { key: "cassette", label: "Vintage Voice Cassette 📼", desc: "လှည့်နေသော ကက်ဆက်ခွေဖြင့် အသံနားထောင်ခြင်း" },
               { key: "skyLanterns", label: "Sky Lanterns ✨", desc: "ကောင်းကင်သို့ မီးပုံးပျံလွှတ်တင်ခြင်း" },
               { key: "bottle", label: "Message in a Bottle 🍾", desc: "ပင်လယ်ထဲက သဝဏ်လွှာပုလင်း" },
               { key: "quiz", label: "Couple Quiz Challenge 🏆", desc: "ချစ်သူတို့ရဲ့ အမေးအဖြေ ဂိမ်းလေး" },
@@ -556,6 +577,43 @@ export default function GiftBuilder({
             />
           </div>
 
+          <div>
+            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+              ချစ်ရတဲ့ အကြောင်းပြချက်များ (တစ်ကြောင်းလျှင် တစ်ချက်) 💐
+            </label>
+            <textarea
+              rows={3}
+              value={reasonsText}
+              onChange={(e) => setReasonsText(e.target.value)}
+              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+                Our Story စာအုပ် စာမျက်နှာများ 📖
+              </label>
+              <textarea
+                rows={3}
+                value={storyText}
+                onChange={(e) => setStoryText(e.target.value)}
+                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+                အနာဂတ် အိပ်မက်များ (Our Dreams) 🌬️
+              </label>
+              <textarea
+                rows={3}
+                value={dreamsText}
+                onChange={(e) => setDreamsText(e.target.value)}
+                className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-neutral-700 bg-transparent text-xs outline-none focus:ring-2 focus:ring-rose-500"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
@@ -585,9 +643,10 @@ export default function GiftBuilder({
             <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
               Theme ဒီဇိုင်း ရွေးချယ်ပါ 🎨
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { id: "romantic-rose", name: "Romantic Rose 🌸" },
+                { id: "classic-bloom", name: "Classic Bloom 🌹" },
+                { id: "romantic-rose", name: "Soft Linen 🌸" },
                 { id: "starry-night", name: "Starry Night 🌌" },
                 { id: "golden-luxury", name: "Golden Luxury ✨" },
               ].map((t) => (

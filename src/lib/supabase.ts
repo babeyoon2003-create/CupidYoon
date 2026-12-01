@@ -36,13 +36,30 @@ export const INITIAL_DEMO_GIFTS: Gift[] = [
       "ကျန်းမာရေး အမြဲကောင်းမွန်ပါစေ 🌿",
       "နှစ်ယောက်အတူ အမြဲပျော်ရွှင်ရပါစေ 🤍"
     ],
+    reasons_list: [
+      "bae စိတ်ညစ်နေတဲ့အချိန်တိုင်း ဘေးနားကနေ နွေးနွေးထွေးထွေး ဖက်ထားပေးတတ်လို့ 🌹",
+      "ဘယ်လောက်ပဲ အလုပ်များများ bae အတွက် အချိန်ပေးပြီး ဂရုစိုက်ပေးတတ်လို့ ✨",
+      "ကိုကို့ရဲ့ ချစ်စရာကောင်းတဲ့ အပြုံးလေးက တစ်နေ့တာလုံးကို လင်းလက်စေလို့ 😊",
+      "bae ရဲ့ ကလေးဆန်တဲ့ အကျင့်လေးတွေကိုပါ အမြဲသည်းခံ ချစ်ပေးတတ်လို့ 🤍",
+      "အနာဂတ်တိုင်းမှာ bae နဲ့အတူ ရှိနေပေးမယ့် တစ်ဦးတည်းသောသူ ဖြစ်နေလို့ 💍"
+    ],
+    our_story: [
+      "အစကတော့ နှစ်ယောက်သား မသိကျွမ်းတဲ့ လူစိမ်းတွေ ဖြစ်ခဲ့ကြပေမယ့်... တိုက်ဆိုင်မှုလေးတွေကနေတစ်ဆင့် စကားစမြည် ပြောဖြစ်ခဲ့ကြတယ်။",
+      "ညဉ့်နက်တဲ့အထိ မအိပ်ဘဲ စကားတွေ ပြောဖြစ်ခဲ့တဲ့ ညတွေ၊ ရယ်မောခဲ့ရတဲ့ အချိန်လေးတွေဟာ ဘဝမှာ အလှပဆုံး အစပြုမှုလေးပါပဲ။",
+      "ဒီနေ့အထိ လက်တွဲမဖြုတ်ဘဲ အတူတူ ဖြတ်သန်းလာခဲ့တဲ့ နေ့ရက်တိုင်းအတွက် ကျေးဇူးအများကြီး တင်ပါတယ် ကိုကို 🤍"
+    ],
+    our_dreams: [
+      "နှစ်ယောက်အတူတူ ခရီးတွေ အများကြီး ထွက်ကြမယ် ✈️",
+      "မနက်တိုင်း ကော်ဖီအတူသောက်ရင်း နွေးထွေးတဲ့ အိမ်လေးတစ်လုံး တည်ဆောက်မယ် ☕🏡",
+      "ဘဝရဲ့ အသက်ကြီးတဲ့အထိ လက်တွဲပြီး အမြဲပျော်ရွှင်စွာ နေထိုင်သွားမယ် 💍✨"
+    ],
     background_music_url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
     video_url: "",
     photos: [
-      { id: "p1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80", caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰" },
-      { id: "p2", url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop&q=80", caption: "ကိုကို့ရဲ့ ချစ်စရာ အပြုံးလေးတွေ 😊" },
-      { id: "p3", url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop&q=80", caption: "အမှတ်တရ နေ့ရက်တိုင်းမှာ အမြဲတူတူ 🌸" },
-      { id: "p4", url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&auto=format&fit=crop&q=80", caption: "တစ်သက်လုံး လက်တွဲသွားမယ့် လူသား 🌿" }
+      { id: "p1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80", caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰", date: "Nov 23, 2022" },
+      { id: "p2", url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop&q=80", caption: "ကိုကို့ရဲ့ ချစ်စရာ အပြုံးလေးတွေ 😊", date: "Feb 14, 2023" },
+      { id: "p3", url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop&q=80", caption: "အမှတ်တရ နေ့ရက်တိုင်းမှာ အမြဲတူတူ 🌸", date: "Aug 08, 2024" },
+      { id: "p4", url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&auto=format&fit=crop&q=80", caption: "တစ်သက်လုံး လက်တွဲသွားမယ့် လူသား 🌿", date: "Nov 23, 2026" }
     ],
     quiz_questions: [
       {
@@ -68,10 +85,13 @@ export const INITIAL_DEMO_GIFTS: Gift[] = [
       letter: true,
       memories: true,
       video: false,
-      skyLanterns: true
+      skyLanterns: true,
+      reasons: true,
+      ourStory: true,
+      ourDreams: true
     },
     theme_config: {
-      preset: "romantic-rose"
+      preset: "classic-bloom"
     },
     is_active: true,
     views_count: 14,

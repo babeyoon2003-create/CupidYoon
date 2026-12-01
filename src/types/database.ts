@@ -1,6 +1,8 @@
 export type EventType = "birthday" | "anniversary" | "valentine" | "apology" | "proposal" | "custom";
 
 export type ThemePreset = 
+  | "classic-bloom"
+  | "modern-blush"
   | "romantic-rose" 
   | "starry-night" 
   | "golden-luxury" 
@@ -11,6 +13,7 @@ export interface GiftPhoto {
   id: string;
   url: string;
   caption?: string;
+  date?: string;
 }
 
 export interface QuizQuestion {
@@ -31,6 +34,9 @@ export interface ToolsConfig {
   memories: boolean;
   video: boolean;
   skyLanterns: boolean;
+  reasons?: boolean;
+  ourStory?: boolean;
+  ourDreams?: boolean;
 }
 
 export interface ThemeConfig {
@@ -57,9 +63,12 @@ export interface Gift {
   video_url?: string;
   photos: GiftPhoto[];
   quiz_questions: QuizQuestion[];
-  scratch_secret?: string; // Message revealed after scratching
+  scratch_secret?: string;
   bottle_message?: string;
   lantern_wishes: string[];
+  reasons_list?: string[];
+  our_story?: string[];
+  our_dreams?: string[];
   tools_config: ToolsConfig;
   theme_config: ThemeConfig;
   is_active: boolean;

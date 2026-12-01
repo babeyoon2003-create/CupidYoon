@@ -1,13 +1,66 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-romantic-pink: #f43f5e;
-  --color-romantic-rose: #fb7185;
-  --color-romantic-gold: #f59e0b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+
+  --color-parchment: #FAF7F2;
+  --color-parchment-deep: #F3EDE2;
+  --color-espresso: #1A110E;
+  --color-mahogany: #2B1B17;
+  --color-burgundy: #7A1E2E;
+  --color-burgundy-dark: #5B1320;
+  --color-champagne: #E8D5B5;
+  --color-gold-brass: #C9A461;
+  --color-sage-cloth: #7D8E79;
 }
 
 :root {
-  --font-serif-love: "Playfair Display", Georgia, serif;
+  --font-serif-love: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Tactile Cotton Paper Texture */
+.cotton-paper {
+  background-color: #FCF9F2;
+  background-image:
+    radial-gradient(rgba(122, 30, 46, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(139, 107, 74, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  box-shadow:
+    0 20px 50px -15px rgba(26, 17, 14, 0.28),
+    0 2px 10px rgba(26, 17, 14, 0.08),
+    inset 0 0 40px rgba(214, 195, 165, 0.25);
+}
+
+/* Dusty-Rose Diagonal Striped Envelope Liner */
+.envelope-liner-stripes {
+  background-color: #F6E6E8;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(190, 118, 130, 0.16),
+    rgba(190, 118, 130, 0.16) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* Linen Tabletop Texture */
+.linen-table {
+  background-color: #EFE8DC;
+  background-image:
+    linear-gradient(90deg, rgba(160, 140, 115, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(160, 140, 115, 0.06) 1px, transparent 1px);
+  background-size: 6px 6px;
 }
 
 /* Custom Romantic Animations */
@@ -32,23 +85,6 @@
   }
 }
 
-@keyframes float-heart {
-  0% {
-    transform: translateY(0) scale(0.8) rotate(0deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  80% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(-240px) scale(1.2) rotate(20deg);
-    opacity: 0;
-  }
-}
-
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
@@ -60,10 +96,32 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(244, 63, 94, 0.4), 0 0 30px rgba(251, 113, 133, 0.2);
+    box-shadow: 0 0 18px rgba(122, 30, 46, 0.35), 0 0 36px rgba(201, 164, 97, 0.2);
   }
   50% {
-    box-shadow: 0 0 25px rgba(244, 63, 94, 0.7), 0 0 45px rgba(251, 113, 133, 0.4);
+    box-shadow: 0 0 28px rgba(122, 30, 46, 0.6), 0 0 50px rgba(201, 164, 97, 0.35);
+  }
+}
+
+@keyframes lantern-ascend {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) scale(0.2) translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes seed-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 120px), var(--ty, -180px)) rotate(var(--rot, 160deg)) scale(0.4);
+    opacity: 0;
   }
 }
 
@@ -79,31 +137,23 @@
   animation: pulse-glow 2.5s infinite ease-in-out;
 }
 
+.animate-seed-drift {
+  animation: seed-drift 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Glassmorphism helpers */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .glass-panel-dark {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(26, 17, 14, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.romantic-gradient-rose {
-  background: radial-gradient(circle at 50% 20%, #ffe4e6 0%, #fecdd3 35%, #fda4af 70%, #fb7185 100%);
-}
-
-.romantic-gradient-night {
-  background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0f172a 60%, #020617 100%);
-}
-
-.romantic-gradient-luxury {
-  background: radial-gradient(circle at 50% 20%, #2e1065 0%, #170d2b 60%, #090314 100%);
+  border: 1px solid rgba(232, 213, 181, 0.16);
 }
 
 /* Custom scrollbar */
@@ -115,9 +165,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 63, 94, 0.3);
+  background: rgba(122, 30, 46, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 63, 94, 0.6);
+  background: rgba(122, 30, 46, 0.5);
 }

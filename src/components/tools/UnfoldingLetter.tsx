@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mail, Heart, Sparkles, X } from "lucide-react";
+import React from "react";
 
 interface UnfoldingLetterProps {
   recipientName: string;
@@ -14,69 +13,61 @@ export default function UnfoldingLetter({
   senderName,
   letterContent = "ကိုကို... မွေးနေ့မှာ ပျော်ရွှင်ပါစေနော်။ bae ကို အမြဲဂရုစိုက်ပေးပြီး ချစ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်း စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အကုန်ပြည့်ပါစေ။ ချစ်တဲ့ bae 💖",
 }: UnfoldingLetterProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const firstChar = letterContent.charAt(0);
+  const restText = letterContent.slice(1);
 
   return (
-    <div className="w-full max-w-sm mx-auto p-4 flex flex-col items-center">
-      {!isOpen ? (
-        /* Sealed Envelope UI */
-        <div
-          onClick={() => setIsOpen(true)}
-          className="relative w-full h-48 bg-gradient-to-br from-rose-100 via-pink-50 to-rose-200 rounded-2xl shadow-2xl border border-rose-300/60 p-6 flex flex-col items-center justify-center cursor-pointer group transition-all duration-300 hover:scale-[1.02] active:scale-95"
-        >
-          {/* Envelope Flap Accent */}
-          <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-rose-200/80 to-transparent clip-path-triangle opacity-70" />
+    <div className="w-full max-w-md mx-auto px-3 select-none">
+      {/* Vertical Cotton Paper Sheet */}
+      <div className="relative cotton-paper rounded-2xl p-6 md:p-8 border border-[#DDD0BE] overflow-hidden">
+        {/* Antique Gold Corner Filigree Accents */}
+        <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#C9A461]/70 rounded-tl-sm pointer-events-none" />
+        <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#C9A461]/70 rounded-tr-sm pointer-events-none" />
+        <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#C9A461]/70 rounded-bl-sm pointer-events-none" />
+        <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#C9A461]/70 rounded-br-sm pointer-events-none" />
 
-          {/* Golden Wax Seal */}
-          <div className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-500 to-amber-400 p-0.5 shadow-xl flex items-center justify-center animate-pulse-glow group-hover:scale-110 transition-transform">
-            <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex flex-col items-center justify-center border border-amber-300/60 shadow-inner">
-              <Heart className="w-6 h-6 text-amber-100 fill-amber-100 drop-shadow" />
-              <span className="text-[8px] font-serif font-black text-amber-200 uppercase tracking-tighter">
-                CY
-              </span>
-            </div>
-          </div>
-
-          <h3 className="relative z-10 text-sm font-bold text-rose-900 mt-4 flex items-center gap-1.5">
-            <Mail className="w-4 h-4 text-rose-600" />
-            <span>To: {recipientName} 💌</span>
-          </h3>
-          <p className="relative z-10 text-[11px] text-rose-700/80 mt-1">
-            တံဆိပ်ခတ်ထားသော စာလွှာကို နှိပ်ပြီး ဖွင့်ဖတ်ပါ
-          </p>
+        {/* Subtle Botanical Top-Right Flourish */}
+        <div className="absolute -top-2 -right-2 opacity-20 pointer-events-none text-4xl">
+          🌹
         </div>
-      ) : (
-        /* Unfolded Letter Modal */
-        <div className="relative w-full bg-gradient-to-b from-amber-50 via-rose-50/40 to-amber-50 rounded-2xl p-6 shadow-2xl border-2 border-rose-200 animate-in fade-in zoom-in duration-500">
-          <button
-            onClick={() => setIsOpen(false)}
-            className="absolute top-3 right-3 p-1.5 rounded-full bg-rose-200/50 hover:bg-rose-200 text-rose-700 transition"
-          >
-            <X className="w-4 h-4" />
-          </button>
 
-          <div className="flex items-center gap-2 mb-3 border-b border-rose-200 pb-2">
-            <Sparkles className="w-4 h-4 text-rose-500" />
-            <h4 className="font-serif italic font-bold text-rose-900 text-base">
-              To my beloved {recipientName} 💌
-            </h4>
-          </div>
+        {/* Eyebrow */}
+        <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-3">
+          A Letter For You
+        </div>
 
-          <div className="min-h-[140px] text-gray-800 text-sm leading-relaxed whitespace-pre-line font-serif italic py-2">
-            {letterContent}
-          </div>
+        {/* Great Vibes Cursive Salutation */}
+        <h3 className="font-script text-3xl md:text-4xl text-[#1A110E] mb-4">
+          {recipientName},
+        </h3>
 
-          <div className="border-t border-rose-200 pt-3 mt-3 flex justify-end">
-            <p className="text-xs font-serif font-bold text-rose-800">
+        {/* Letter Body with Crimson Drop-Cap */}
+        <div className="font-editorial text-base md:text-lg text-[#2C1E19] leading-[1.8] whitespace-pre-line mb-6 max-h-[260px] overflow-y-auto pr-1">
+          <span className="float-left font-editorial text-4xl font-bold text-[#7A1E2E] leading-none mr-2 mt-1">
+            {firstChar}
+          </span>
+          {restText}
+        </div>
+
+        {/* Signature & Crimson Wax Seal */}
+        <div className="border-t border-[#E6DAC8] pt-4 flex items-center justify-between">
+          <div>
+            <span className="font-editorial italic text-xs text-[#8B735B] block">
               With all my love,
-              <br />
-              <span className="text-sm font-semibold text-rose-600">
-                {senderName} 💖
-              </span>
-            </p>
+            </span>
+            <span className="font-script text-2xl text-[#7A1E2E]">
+              {senderName}
+            </span>
+          </div>
+
+          {/* Mini Crimson Floral Wax Seal */}
+          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#9F1D35] via-[#7A1E2E] to-[#52101B] shadow-md border border-[#B83B50]/60 flex items-center justify-center text-[#FAF7F2]">
+            <span className="font-editorial italic text-xs font-bold tracking-tighter">
+              CY
+            </span>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

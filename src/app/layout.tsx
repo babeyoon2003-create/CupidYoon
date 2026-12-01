@@ -1,27 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Cormorant_Garamond, Great_Vibes } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
-  title: "CupidYoon - Romantic Digital Gifts & Moments ✨",
-  description: "ချစ်ရသူအတွက် တစ်သက်မမေ့နိုင်မယ့် Interactive Digital Birthday & Love Gifts",
+  title: "CupidYoon — The digital love letter that opens like a gift ✨",
+  description:
+    "ချစ်ရသူအတွက် ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်၊ မွေးနေ့ကိတ်၊ အမှတ်တရ ဓာတ်ပုံနှင့် သီချင်းများ ပါဝင်သည့် Interactive Digital Keepsake",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "CupidYoon",
   },
   openGraph: {
-    title: "CupidYoon - Romantic Digital Gifts & Moments ✨",
+    title: "CupidYoon — The digital love letter that opens like a gift ✨",
     description: "ချစ်ရသူအတွက် တစ်သက်မမေ့နိုင်မယ့် အထူးလက်ဆောင်",
     type: "website",
   },
@@ -31,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#140b22",
+  themeColor: "#FAF7F2",
 };
 
 export default function RootLayout({
@@ -42,9 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="my"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorant.variable} ${greatVibes.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col selection:bg-rose-500 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans selection:bg-[#7A1E2E] selection:text-[#FAF7F2]">
         {children}
       </body>
     </html>
