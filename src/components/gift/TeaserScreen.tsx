@@ -36,7 +36,6 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
   };
 
   const handleOpenClick = () => {
-    // If teaser is disabled, unwrap immediately
     if (!gift.teaser_enabled) {
       triggerUnwrapAnimation();
       return;
@@ -81,7 +80,7 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
       <div className="min-h-screen flex items-center justify-center p-4 linen-table text-[#1A110E]">
         <div className="max-w-md w-full cotton-paper p-8 rounded-3xl text-center border border-[#DDD0BE]">
           <Clock className="w-14 h-14 text-[#7A1E2E] mx-auto mb-4 animate-pulse" />
-          <h2 className="text-2xl font-editorial font-bold mb-2">
+          <h2 className="text-xl font-bold mb-2 leading-snug">
             လက်ဆောင်လင့်ခ် သက်တမ်း ကုန်ဆုံးသွားပါပြီ ⏳
           </h2>
           <p className="text-xs text-[#6E5A47] mb-6 leading-relaxed">
@@ -89,7 +88,7 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
             ဆက်လက်ကြည့်ရှုလိုပါက လက်ဆောင်ဖန်တီးသူထံသို့ ဆက်သွယ်ပေးပါခင်ဗျာ။
           </p>
           <div className="inline-block px-4 py-1.5 rounded-full bg-[#7A1E2E]/10 text-[#7A1E2E] text-xs font-semibold">
-            CupidYoon Digital Keepsakes
+            CupidYoon ဒစ်ဂျစ်တယ် အမှတ်တရလက်ဆောင်
           </div>
         </div>
       </div>
@@ -122,8 +121,8 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
           <span className="w-5 h-5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] font-editorial italic font-bold text-[10px] flex items-center justify-center">
             CY
           </span>
-          <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5A47] font-semibold">
-            CupidYoon · Digital Keepsake
+          <span className="text-[11px] text-[#6E5A47] font-semibold">
+            CupidYoon · အထူးမေတ္တာစာလွှာ
           </span>
         </div>
       </header>
@@ -142,11 +141,11 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
                 isUnwrapping ? "-translate-y-24 shadow-2xl opacity-100" : "translate-y-4 opacity-95"
               }`}
             >
-              <span className="text-[9px] uppercase tracking-[0.25em] text-[#7A1E2E] font-semibold mb-1">
-                A Letter For You
+              <span className="text-[10px] text-[#7A1E2E] font-semibold mb-1">
+                သင့်အတွက် မေတ္တာစာလွှာ
               </span>
-              <p className="font-script text-2xl text-[#1A110E]">{gift.recipient_name},</p>
-              <p className="font-editorial italic text-xs text-[#6E5A47] mt-1 line-clamp-2">
+              <p className="text-xl font-bold text-[#1A110E]">{gift.recipient_name},</p>
+              <p className="text-xs text-[#6E5A47] mt-1 line-clamp-2 leading-relaxed">
                 {gift.teaser_headline || "အမှတ်တရ လက်ဆောင်များ စီစဉ်ထားပါသည်"}
               </p>
             </div>
@@ -159,14 +158,14 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
               clipPath: "polygon(0 0, 50% 28%, 100% 0, 100% 100%, 0 100%)",
             }}
           >
-            <span className="text-[9px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-0.5">
-              A Letter For
+            <span className="text-[10px] text-[#7A1E2E] font-semibold mb-0.5">
+              အထူးပေးပို့သော စာလွှာ
             </span>
-            <h1 className="font-editorial text-2xl md:text-3xl font-bold text-[#1A110E] leading-tight">
-              {gift.recipient_name}
+            <h1 className="text-xl md:text-2xl font-bold text-[#1A110E] leading-snug">
+              {gift.recipient_name} အတွက်
             </h1>
-            <p className="font-script text-xl text-[#7A1E2E] mt-0.5">
-              with love, {gift.sender_name}
+            <p className="text-sm font-semibold text-[#7A1E2E] mt-1">
+              ချစ်ခြင်းများစွာဖြင့် — {gift.sender_name}
             </p>
           </div>
 
@@ -207,20 +206,20 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
         <button
           onClick={handleOpenClick}
           disabled={isUnwrapping}
-          className="mt-8 px-7 py-3 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold tracking-wide shadow-[0_12px_28px_-6px_rgba(122,30,46,0.5)] active:scale-95 transition flex items-center gap-2 cursor-pointer"
+          className="mt-8 px-7 py-3 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-[0_12px_28px_-6px_rgba(122,30,46,0.5)] active:scale-95 transition flex items-center gap-2 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#E8D5B5]" />
-          <span>{isUnwrapping ? "Opening your keepsake..." : "Open the letter"}</span>
+          <span>{isUnwrapping ? "စာအိတ်ကို ဖွင့်လှစ်နေပါသည်..." : "စာအိတ်ကို ဖွင့်ကြည့်မည် 💌"}</span>
         </button>
 
-        <p className="text-[11px] font-editorial italic text-[#6E5A47] mt-3 text-center max-w-xs">
-          {gift.teaser_note || "Tap the crimson wax seal to unwrap your moments ✨"}
+        <p className="text-xs text-[#6E5A47] mt-3 text-center max-w-xs leading-relaxed">
+          {gift.teaser_note || "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး အမှတ်တရများကို ဖွင့်ကြည့်ပါ ✨"}
         </p>
       </main>
 
       {/* Bottom Subtle Footer */}
-      <footer className="relative z-10 pb-2 text-[10px] uppercase tracking-[0.2em] text-[#8B735B]">
-        Crafted with CupidYoon
+      <footer className="relative z-10 pb-2 text-[11px] text-[#8B735B]">
+        CupidYoon ဖြင့် ဖန်တီးထားပါသည်
       </footer>
 
       {/* ================= PASSCODE UNLOCK MODAL (TEASER GATE) ================= */}
@@ -238,13 +237,13 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
               <Lock className="w-5 h-5" />
             </div>
 
-            <div className="text-[10px] uppercase tracking-[0.22em] text-[#7A1E2E] font-semibold mb-1">
-              Private Keepsake
+            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+              လျှို့ဝှက် အမှတ်တရ စာအိတ်
             </div>
-            <h3 className="font-editorial text-xl font-bold mb-1">
-              Passcode ရိုက်ထည့်ပါ
+            <h3 className="text-lg font-bold mb-1">
+              လျှို့ဝှက်ကုဒ် ရိုက်ထည့်ပါ
             </h3>
-            <p className="text-[11px] text-[#6E5A47] mb-4">
+            <p className="text-[11px] text-[#6E5A47] mb-4 leading-relaxed">
               {gift.teaser_headline || "ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖွင့်ရန် Passcode ထည့်ပါ"}
             </p>
 
@@ -283,7 +282,7 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
                   }}
                   className="h-10 rounded-xl bg-[#EFE7DA] hover:bg-[#E4D7C5] active:scale-95 border border-[#D8C9B8] text-sm font-semibold text-[#1A110E] transition flex items-center justify-center cursor-pointer"
                 >
-                  {key}
+                  {key === "C" ? "ဖျက်" : key}
                 </button>
               ))}
             </div>

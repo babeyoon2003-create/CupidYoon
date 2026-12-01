@@ -46,23 +46,20 @@ export default function BouquetReasons({
   return (
     <div className="w-full max-w-md mx-auto flex flex-col items-center px-3 select-none">
       {/* Eyebrow */}
-      <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1">
-        A Bouquet of Reasons
+      <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+        ချစ်ရတဲ့ အကြောင်းပြချက် ပန်းစည်း
       </div>
-      <h2 className="font-editorial text-2xl md:text-3xl font-semibold text-[#1A110E] mb-4 text-center">
-        What I love about you
+      <h2 className="text-xl md:text-2xl font-bold text-[#1A110E] mb-4 text-center leading-snug">
+        ဘာကြောင့် အများကြီး ချစ်ရသလဲဆိုတော့...
       </h2>
 
       {/* Tactile Kraft-Paper Rose Bouquet */}
       <div className="relative w-56 h-52 flex items-center justify-center mb-3">
-        {/* Eucalyptus & Foliage Backing */}
         <svg viewBox="0 0 220 210" className="w-full h-full drop-shadow-xl overflow-visible">
-          {/* Leaves */}
           <ellipse cx="75" cy="85" rx="18" ry="34" transform="rotate(-32 75 85)" fill="#627860" />
           <ellipse cx="145" cy="85" rx="18" ry="34" transform="rotate(32 145 85)" fill="#566C54" />
           <ellipse cx="110" cy="60" rx="16" ry="32" fill="#6F866D" />
 
-          {/* Blooming Roses (Added progressively with each tap) */}
           {ROSE_POSITIONS.slice(0, visibleRoses).map((rose, i) => (
             <g
               key={i}
@@ -82,12 +79,10 @@ export default function BouquetReasons({
             </g>
           ))}
 
-          {/* Kraft Paper Cone Wrap */}
           <polygon points="56,96 164,96 124,195 96,195" fill="#C9A882" />
           <polygon points="56,96 112,114 96,195" fill="#B8946E" opacity="0.8" />
           <polygon points="164,96 112,114 124,195" fill="#D5B792" opacity="0.9" />
 
-          {/* Satin Burgundy Ribbon Bow */}
           <rect x="92" y="138" width="36" height="8" rx="3" fill="#7A1E2E" />
           <path d="M108,142 C92,130 82,146 104,146 Z" fill="#922638" />
           <path d="M112,142 C128,130 138,146 116,146 Z" fill="#922638" />
@@ -98,14 +93,13 @@ export default function BouquetReasons({
 
       {/* Tied Cream Gift Tag Card */}
       <div className="relative w-full cotton-paper rounded-2xl p-5 border border-[#DFD3C3] text-center">
-        {/* Tag Hole & String */}
         <div className="w-3 h-3 rounded-full bg-[#EFE8DC] border border-[#C9A461] mx-auto -mt-2 mb-2 shadow-inner" />
 
-        <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8B735B] mb-2">
-          Reason {currentIdx + 1} of {list.length}
+        <div className="text-[11px] font-mono text-[#8B735B] mb-2">
+          အကြောင်းပြချက် {currentIdx + 1} / {list.length}
         </div>
 
-        <p className="font-editorial italic text-lg md:text-xl text-[#1A110E] leading-relaxed min-h-[64px] flex items-center justify-center px-1">
+        <p className="text-sm md:text-base font-medium text-[#1A110E] leading-relaxed min-h-[64px] flex items-center justify-center px-1">
           &ldquo;{list[currentIdx]}&rdquo;
         </p>
 
@@ -120,7 +114,7 @@ export default function BouquetReasons({
             </>
           ) : (
             <>
-              <span>Pick the next reason</span>
+              <span>နောက်တစ်ချက် ကြည့်မယ်</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </>
           )}

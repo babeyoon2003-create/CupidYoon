@@ -131,11 +131,11 @@ export default function ScratchCard({
 
   return (
     <div className="w-full max-w-sm mx-auto p-4 flex flex-col items-center">
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 text-xs font-semibold mb-2">
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 text-xs font-semibold mb-2">
         <Sparkles className="w-3.5 h-3.5" />
-        <span>Scratch to Reveal</span>
+        <span>ခြစ်ပြီး ဖတ်ကြည့်ပါ</span>
       </div>
-      <h3 className="text-base font-bold text-gray-800 dark:text-rose-100 mb-3 text-center">
+      <h3 className="text-base font-bold text-[#1A110E] mb-3 text-center">
         လျှို့ဝှက်ကတ်ပြားလေးကို ခြစ်ကြည့်ပါ 🪄
       </h3>
 

@@ -77,18 +77,18 @@ export default function PressHoldHeart({
     <div className="flex flex-col items-center justify-center text-center select-none touch-none px-4">
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-4 animate-pulse">
         <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-        <span>Love Challenge 🤍</span>
+        <span>အချစ်စမ်းသပ်ချက် 🤍</span>
       </div>
 
-      <h2 className="text-xl md:text-2xl font-serif font-black text-rose-100 mb-2">
+      <h2 className="text-xl md:text-2xl font-bold text-rose-100 mb-2">
         ခဏလောက် နှိပ်ထားပေးပါ 🤍
       </h2>
       <p className="text-xs text-rose-200/80 mb-8 max-w-xs">
         {isCompleted
-          ? "ပြည့်သွားပါပြီ! လက်ဆောင်ကို ဖွင့်လှစ်နေပါသည်... ✨"
+          ? "ပြည့်သွားပါပြီ! စားပွဲခုံသို့ ပြန်လည်ဖွင့်လှစ်နေပါသည်... ✨"
           : isHolding
           ? "လက်မလွှတ်ပါနဲ့နော်... ပြည့်ခါနီးပါပြီ ✨"
-          : "အသည်းပုံလေးကို မလွှတ်တမ်း လက်ဖြင့် ဖိထားပေးပါ (Press & Hold)"}
+          : "အသည်းပုံလေးကို မလွှတ်တမ်း လက်ဖြင့် ဖိထားပေးပါ"}
       </p>
 
       {/* Circular Progress & Heart Button */}
@@ -150,7 +150,7 @@ export default function PressHoldHeart({
       </div>
 
       <p className="text-[11px] text-gray-400 mt-8">
-        From {senderName} to {recipientName} with Love
+        {senderName} ထံမှ {recipientName} သို့ ချစ်ခြင်းများစွာဖြင့်
       </p>
     </div>
   );

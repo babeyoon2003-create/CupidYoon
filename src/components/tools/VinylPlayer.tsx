@@ -61,13 +61,13 @@ export default function VinylPlayer({
         <div className="flex items-center gap-1 text-xs font-semibold">
           {isPlaying ? (
             <>
-              <Volume2 className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-              <span className="text-[11px] text-gray-700 dark:text-rose-200">Playing</span>
+              <Volume2 className="w-3.5 h-3.5 text-[#7A1E2E] animate-pulse" />
+              <span className="text-[11px] text-[#1A110E]">သီချင်းဖွင့်ထား</span>
             </>
           ) : (
             <>
-              <VolumeX className="w-3.5 h-3.5 text-gray-400" />
-              <span className="text-[11px] text-gray-400">Music Off</span>
+              <VolumeX className="w-3.5 h-3.5 text-gray-500" />
+              <span className="text-[11px] text-gray-500">အသံပိတ်ထား</span>
             </>
           )}
         </div>

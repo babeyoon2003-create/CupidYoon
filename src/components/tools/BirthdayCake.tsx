@@ -51,15 +51,15 @@ export default function BirthdayCake({ recipientName, onBlowOut }: BirthdayCakeP
 
   return (
     <div className="flex flex-col items-center justify-center p-6 text-center select-none">
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-medium mb-3">
+      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#7A1E2E]/10 border border-[#7A1E2E]/20 text-[#7A1E2E] text-xs font-medium mb-3">
         <Sparkles className="w-3.5 h-3.5 animate-spin-slow" />
-        <span>Make a Wish 🕯️</span>
+        <span>ဆုတောင်းလေး တောင်းပါ 🕯️</span>
       </div>
 
-      <h2 className="text-xl md:text-2xl font-serif font-bold text-gray-800 dark:text-rose-100 mb-1">
+      <h2 className="text-xl md:text-2xl font-bold text-[#1A110E] mb-1">
         မွေးနေ့ ဆုတောင်းလေး တောင်းလိုက်ပါဦး ✨
       </h2>
-      <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 mb-6">
+      <p className="text-xs md:text-sm text-[#6E5A47] mb-6">
         {isBlown
           ? "မီးငြိမ်းသွားပါပြီ! ဆုတောင်းတွေ အကုန်ပြည့်ပါစေ ✨"
           : "ဖယောင်းတိုင်မီးလေးကို နှိပ်ပြီး မှုတ်လိုက်ပါ"}
@@ -114,8 +114,8 @@ export default function BirthdayCake({ recipientName, onBlowOut }: BirthdayCakeP
 
         {/* Cake Tier 3 (Bottom) */}
         <div className="relative -mt-2 w-56 h-16 bg-gradient-to-r from-rose-300 via-rose-200 to-pink-300 rounded-3xl shadow-2xl border-b-4 border-rose-500 flex items-center justify-center">
-          <div className="text-[11px] font-semibold text-rose-700 tracking-widest uppercase">
-            Happy Birthday
+          <div className="text-[10px] font-semibold text-rose-700">
+            ပျော်ရွှင်ဖွယ် မွေးနေ့
           </div>
         </div>
 

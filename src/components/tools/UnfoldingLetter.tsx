@@ -32,18 +32,18 @@ export default function UnfoldingLetter({
         </div>
 
         {/* Eyebrow */}
-        <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-3">
-          A Letter For You
+        <div className="text-[11px] text-[#7A1E2E] font-semibold mb-3">
+          သင့်အတွက် မေတ္တာစာလွှာ
         </div>
 
-        {/* Great Vibes Cursive Salutation */}
-        <h3 className="font-script text-3xl md:text-4xl text-[#1A110E] mb-4">
-          {recipientName},
+        {/* Salutation */}
+        <h3 className="text-2xl md:text-3xl font-bold text-[#1A110E] mb-4">
+          ချစ်ရတဲ့ {recipientName} ရေ...
         </h3>
 
         {/* Letter Body with Crimson Drop-Cap */}
-        <div className="font-editorial text-base md:text-lg text-[#2C1E19] leading-[1.8] whitespace-pre-line mb-6 max-h-[260px] overflow-y-auto pr-1">
-          <span className="float-left font-editorial text-4xl font-bold text-[#7A1E2E] leading-none mr-2 mt-1">
+        <div className="text-sm md:text-base text-[#2C1E19] leading-[1.9] whitespace-pre-line mb-6 max-h-[260px] overflow-y-auto pr-1">
+          <span className="float-left text-3xl font-bold text-[#7A1E2E] leading-none mr-2 mt-1">
             {firstChar}
           </span>
           {restText}
@@ -52,11 +52,11 @@ export default function UnfoldingLetter({
         {/* Signature & Crimson Wax Seal */}
         <div className="border-t border-[#E6DAC8] pt-4 flex items-center justify-between">
           <div>
-            <span className="font-editorial italic text-xs text-[#8B735B] block">
-              With all my love,
+            <span className="text-xs text-[#8B735B] block mb-0.5">
+              ချစ်ခြင်းများစွာဖြင့်၊
             </span>
-            <span className="font-script text-2xl text-[#7A1E2E]">
-              {senderName}
+            <span className="text-lg font-bold text-[#7A1E2E]">
+              {senderName} 💌
             </span>
           </div>
 

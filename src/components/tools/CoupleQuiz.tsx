@@ -56,20 +56,20 @@ export default function CoupleQuiz({ questions, onFinish }: CoupleQuizProps) {
 
   return (
     <div className="w-full max-w-sm mx-auto p-4 flex flex-col items-center">
-      <div className="w-full rounded-2xl glass-panel p-5 shadow-2xl border border-white/20">
+      <div className="w-full rounded-2xl cotton-paper p-5 shadow-2xl border border-[#DDD0BE] text-[#1A110E]">
         {!completed ? (
           <div>
             <div className="flex justify-between items-center mb-3">
-              <span className="text-[11px] font-semibold text-rose-500 uppercase tracking-wider">
-                Question {currentIdx + 1} of {questions.length}
+              <span className="text-[11px] font-semibold text-[#7A1E2E]">
+                မေးခွန်း {currentIdx + 1} / {questions.length}
               </span>
               {currentQ.hint && (
                 <button
                   onClick={() => setShowHint(!showHint)}
-                  className="flex items-center gap-1 text-[11px] text-amber-500 hover:text-amber-600 font-medium"
+                  className="flex items-center gap-1 text-[11px] text-amber-700 hover:text-amber-800 font-medium"
                 >
                   <Lightbulb className="w-3.5 h-3.5" />
-                  <span>Hint</span>
+                  <span>အရိပ်အမြွက်</span>
                 </button>
               )}
             </div>
@@ -80,7 +80,7 @@ export default function CoupleQuiz({ questions, onFinish }: CoupleQuizProps) {
               </div>
             )}
 
-            <h4 className="text-sm md:text-base font-bold text-gray-800 dark:text-rose-100 mb-4 leading-snug">
+            <h4 className="text-sm md:text-base font-bold text-[#1A110E] mb-4 leading-snug">
               {currentQ.question}
             </h4>
 
@@ -90,7 +90,7 @@ export default function CoupleQuiz({ questions, onFinish }: CoupleQuizProps) {
                 const isSelected = selectedOpt === idx;
                 const isCorrect = idx === currentQ.answerIndex;
 
-                let btnStyle = "bg-white/60 dark:bg-black/40 text-gray-700 dark:text-gray-200 border-white/40 hover:bg-rose-50";
+                let btnStyle = "bg-[#FAF5EC] text-[#1A110E] border-[#DFD3C3] hover:bg-[#EFE7DA]";
 
                 if (isAnswered) {
                   if (isCorrect) {
@@ -132,13 +132,13 @@ export default function CoupleQuiz({ questions, onFinish }: CoupleQuizProps) {
         ) : (
           <div className="text-center py-4">
             <Trophy className="w-12 h-12 text-amber-500 mx-auto mb-2 animate-bounce" />
-            <h4 className="text-base font-bold text-gray-800 dark:text-rose-100 mb-1">
-              Quiz ပြီးဆုံးပါပြီ! 🎉
+            <h4 className="text-base font-bold text-[#1A110E] mb-1">
+              ဉာဏ်စမ်း ပြီးဆုံးပါပြီ! 🎉
             </h4>
-            <p className="text-xs text-gray-500 dark:text-gray-300 mb-3">
+            <p className="text-xs text-[#6E5A47] mb-3">
               မေးခွန်း {questions.length} ခုမှာ {score} ခု မှန်အောင် ဖြေနိုင်ခဲ့ပါတယ်!
             </p>
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-300 text-xs font-medium">
+            <div className="p-3 rounded-xl bg-[#7A1E2E]/10 border border-[#7A1E2E]/20 text-[#7A1E2E] text-xs font-medium">
               &ldquo;တို့နှစ်ယောက်ရဲ့ အမှတ်တရတွေကို သေချာမှတ်မိပေးတဲ့အတွက် ချစ်တယ်နော် 🤍&rdquo;
             </div>
           </div>

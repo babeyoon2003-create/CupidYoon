@@ -35,11 +35,11 @@ export default function PhotoBook({
 
   return (
     <div className="w-full max-w-sm mx-auto p-4 flex flex-col items-center">
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-500 text-xs font-semibold mb-2">
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-[#7A1E2E] text-xs font-semibold mb-2">
         <ImageIcon className="w-3.5 h-3.5" />
-        <span>Photo Album</span>
+        <span>ဓာတ်ပုံ အယ်လ်ဘမ်</span>
       </div>
-      <h3 className="text-base font-bold text-gray-800 dark:text-rose-100 mb-3 text-center">
+      <h3 className="text-base font-bold text-[#1A110E] mb-3 text-center">
         {title}
       </h3>
 
@@ -82,8 +82,8 @@ export default function PhotoBook({
           <p className="font-serif italic text-sm text-gray-700 dark:text-rose-200 min-h-[22px]">
             {currentPhoto.caption || "နှစ်ယောက်အတူ အမှတ်တရလေး 🤍"}
           </p>
-          <span className="text-[10px] text-gray-400 font-mono mt-1 block">
-            {currentIdx + 1} of {photos.length}
+          <span className="text-[10px] text-gray-500 font-mono mt-1 block">
+            ဓာတ်ပုံ {currentIdx + 1} / {photos.length}
           </span>
         </div>
 

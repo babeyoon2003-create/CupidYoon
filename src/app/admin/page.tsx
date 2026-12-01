@@ -77,14 +77,14 @@ export default function AdminPage() {
 
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-2">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Creator Studio</span>
+          <span>ယွန်း ဖန်တီးမှု စတူဒီယို</span>
         </div>
 
-        <h1 className="text-xl font-serif font-black text-rose-100 mb-1">
-          CupidYoon Login
+        <h1 className="text-xl font-bold text-rose-100 mb-1">
+          CupidYoon အကောင့် ဝင်ရန်
         </h1>
         <p className="text-xs text-rose-200/70 mb-6 text-center">
-          Customer များအတွက် Gift link များ ဖန်တီးစီမံရန် Login ဝင်ပါ
+          Customer များအတွက် လက်ဆောင်လင့်ခ်များ ဖန်တီးစီမံရန် Login ဝင်ပါ
         </p>
 
         <form onSubmit={handleLogin} className="w-full space-y-3.5">

@@ -45,16 +45,15 @@ export default function DandelionDreams({
 
   return (
     <div className="w-full max-w-md mx-auto flex flex-col items-center px-3 select-none relative">
-      <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1">
-        Our Dreams Together
+      <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+        အတူမက်တဲ့ အိပ်မက်များ
       </div>
-      <h2 className="font-editorial text-2xl md:text-3xl font-semibold text-[#1A110E] mb-4 text-center">
-        Make a wish for our future
+      <h2 className="text-xl md:text-2xl font-bold text-[#1A110E] mb-4 text-center leading-snug">
+        အနာဂတ်အတွက် ဆုတောင်းလိုက်ပါ 🌬️
       </h2>
 
       {/* Dandelion Visual Stage */}
       <div className="relative w-52 h-44 flex items-end justify-center mb-3 overflow-visible">
-        {/* Scattering Floating Seeds */}
         {blown &&
           SEED_VECTORS.map((v, idx) => (
             <div
@@ -76,13 +75,9 @@ export default function DandelionDreams({
             </div>
           ))}
 
-        {/* Upright Dandelion Stem & Puff */}
         <svg viewBox="0 0 160 160" className="w-40 h-40 drop-shadow-md overflow-visible">
-          {/* Stem */}
           <path d="M80,155 Q77,115 80,72" stroke="#6B7E68" strokeWidth="3" fill="none" strokeLinecap="round" />
-          {/* Core */}
           <circle cx="80" cy="68" r="7" fill="#D5C6B3" />
-          {/* Puff Filaments (fewer after blown) */}
           {Array.from({ length: blown ? 10 : 22 }).map((_, i) => {
             const angle = (i / (blown ? 10 : 22)) * Math.PI * 2;
             const x2 = 80 + Math.cos(angle) * 38;
@@ -105,28 +100,27 @@ export default function DandelionDreams({
         </svg>
       </div>
 
-      {/* Dream Card or Blow CTA */}
       {!blown ? (
         <div className="w-full cotton-paper rounded-2xl p-5 border border-[#DFD3C3] text-center">
-          <p className="font-editorial italic text-base text-[#5C4938] mb-4">
-            {recipientName} နဲ့အတူ မက်ထားတဲ့ အနာဂတ်အိပ်မက်လေးတွေကို ဖွင့်ကြည့်ဖို့ Dandelion ပန်းလေးကို မှုတ်လိုက်ပါ 🌬️
+          <p className="text-sm text-[#5C4938] mb-4 leading-relaxed">
+            {recipientName} နဲ့အတူ မက်ထားတဲ့ အနာဂတ်အိပ်မက်လေးတွေကို ဖွင့်ကြည့်ဖို့ Dandelion ပန်းလေးကို မှုတ်လိုက်ပါ
           </p>
           <button
             onClick={handleBlow}
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-lg active:scale-95 transition cursor-pointer"
           >
             <Wind className="w-4 h-4" />
-            <span>Blow the dandelion</span>
+            <span>ပန်းပွင့်လေးကို မှုတ်လိုက်ပါ</span>
           </button>
         </div>
       ) : (
         <div className="w-full cotton-paper rounded-2xl p-5 border border-[#DFD3C3] text-center animate-in fade-in zoom-in duration-500">
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A1E2E] mb-2">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#7A1E2E] mb-2 font-semibold">
             <Sparkles className="w-3 h-3" />
-            <span>Dream {dreamIdx + 1} of {dreamList.length}</span>
+            <span>အိပ်မက် {dreamIdx + 1} / {dreamList.length}</span>
           </div>
 
-          <p className="font-editorial italic text-lg md:text-xl text-[#1A110E] leading-relaxed min-h-[60px] flex items-center justify-center">
+          <p className="text-sm md:text-base font-medium text-[#1A110E] leading-relaxed min-h-[60px] flex items-center justify-center">
             &ldquo;{dreamList[dreamIdx]}&rdquo;
           </p>
 
@@ -134,7 +128,7 @@ export default function DandelionDreams({
             onClick={handleBlow}
             className="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E] hover:text-[#FAF7F2] text-xs font-semibold transition active:scale-95 cursor-pointer"
           >
-            <span>Next dream</span>
+            <span>နောက်အိပ်မက် ကြည့်မယ်</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

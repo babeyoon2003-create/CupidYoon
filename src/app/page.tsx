@@ -19,21 +19,21 @@ export default function Home() {
               <span className="font-editorial font-bold text-lg tracking-tight text-[#1A110E]">
                 CupidYoon
               </span>
-              <span className="block text-[9px] uppercase tracking-[0.2em] text-[#7A1E2E] font-semibold leading-none">
-                Digital Stationery
+              <span className="block text-[9px] text-[#7A1E2E] font-semibold leading-none">
+                ဒစ်ဂျစ်တယ် အမှတ်တရစာလွှာ
               </span>
             </div>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#5C4938]">
             <a href="#whatis" className="hover:text-[#7A1E2E] transition">
-              What&apos;s inside
+              ပါဝင်သောအရာများ
             </a>
             <a href="#howitworks" className="hover:text-[#7A1E2E] transition">
-              How it works
+              ဖွင့်ကြည့်ပုံ
             </a>
             <Link href="/koko" className="hover:text-[#7A1E2E] transition">
-              Live Demo
+              နမူနာကြည့်ရန်
             </Link>
           </nav>
 
@@ -42,40 +42,40 @@ export default function Home() {
               href="/koko"
               className="hidden sm:inline-flex px-4 py-2 rounded-full border border-[#D8C9B8] hover:border-[#7A1E2E] text-xs font-semibold text-[#5C4938] hover:text-[#7A1E2E] transition"
             >
-              See Demo
+              နမူနာ ကြည့်မည်
             </Link>
             <Link
               href="/admin"
               className="px-4 py-2 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md transition active:scale-95"
             >
-              Admin Studio
+              စီမံခန့်ခွဲသူ ဝင်ရန်
             </Link>
           </div>
         </div>
       </header>
 
       {/* ================= HERO SECTION (DAY PARCHMENT) ================= */}
-      <section className="relative overflow-hidden linen-table py-16 md:py-24 px-5">
+      <section className="relative overflow-hidden linen-table py-14 md:py-22 px-5">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#E8A5B2]/25 rounded-full blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#C9A461]/20 rounded-full blur-[110px] pointer-events-none" />
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           {/* Left Copy */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1E2E]/10 border border-[#7A1E2E]/20 text-[#7A1E2E] text-[10px] uppercase tracking-[0.22em] font-semibold mb-5">
-              <Sparkles className="w-3 h-3" />
-              <span>Online Love Letter · Digital Gift</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1E2E]/10 border border-[#7A1E2E]/20 text-[#7A1E2E] text-[11px] font-semibold mb-5">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>အွန်လိုင်း မေတ္တာစာလွှာ · ဒစ်ဂျစ်တယ် လက်ဆောင်</span>
             </div>
 
-            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-[#1A110E] leading-[1.08] mb-5">
-              The digital love letter that{" "}
-              <span className="italic text-[#7A1E2E]">opens like a gift.</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1A110E] leading-[1.28] mb-5">
+              လက်ဆောင်တစ်ခုလို ဖွင့်ကြည့်ရမယ့်{" "}
+              <span className="text-[#7A1E2E]">ဒစ်ဂျစ်တယ် မေတ္တာစာလွှာ</span>
             </h1>
 
             <p className="text-sm md:text-base text-[#5C4938] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
               ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖုန်းပေါ်မှာ ဖွင့်ပြီး စာလွှာ၊ နှင်းဆီပန်းစည်း၊
               အမှတ်တရ စာအုပ်၊ ဓာတ်ပုံများ၊ မွေးနေ့ကိတ်နှင့် သီချင်းများကို အဆင့်ဆင့်
-              Unwrap လုပ်ကြည့်နိုင်သော CupidYoon Digital Keepsake။
+              ဖွင့်ဖောက်ကြည့်ရှုနိုင်သော CupidYoon ဒစ်ဂျစ်တယ် လက်ဆောင်။
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-8">
@@ -83,14 +83,14 @@ export default function Home() {
                 href="/admin"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold tracking-wide shadow-[0_14px_30px_-8px_rgba(122,30,46,0.5)] inline-flex items-center justify-center gap-2 transition active:scale-95"
               >
-                <span>Create my letter</span>
+                <span>လက်ဆောင် ဖန်တီးမည်</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/koko"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E]/5 text-xs font-semibold inline-flex items-center justify-center gap-2 transition"
               >
-                <span>Open live gift demo ✨</span>
+                <span>နမူနာ လက်ဆောင် ဖွင့်ကြည့်မည် ✨</span>
               </Link>
             </div>
 
@@ -98,15 +98,15 @@ export default function Home() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-[11px] text-[#6E5A47] font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
-                No app to download
+                App ဒေါင်းလုဒ်လုပ်ရန် မလိုပါ
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
-                Passcode &amp; 10-day link
+                Passcode နှင့် ၁၀ ရက် သက်တမ်းစနစ်
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
-                Preview before you pay
+                ငွေမရှင်းမီ အမြည်းကြည့်နိုင်သည်
               </span>
             </div>
           </div>
@@ -123,12 +123,12 @@ export default function Home() {
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#C9A461]/40 to-transparent" />
 
         <div className="max-w-5xl mx-auto text-center mb-12">
-          <div className="text-[10px] uppercase tracking-[0.26em] text-[#E8D5B5] font-semibold mb-2">
-            What Goes Inside
+          <div className="text-[11px] text-[#E8D5B5] font-semibold mb-2">
+            လက်ဆောင်ထဲတွင် ပါဝင်သောအရာများ
           </div>
-          <h2 className="font-editorial text-3xl md:text-4xl font-bold mb-3">
-            Everything on this table{" "}
-            <span className="italic text-[#E8D5B5]">is yours to craft.</span>
+          <h2 className="text-2xl md:text-4xl font-bold mb-3 leading-snug">
+            ဒီစားပွဲပေါ်က အရာအားလုံးကို{" "}
+            <span className="text-[#E8D5B5]">စိတ်ကြိုက် ဖန်တီးနိုင်ပါတယ်</span>
           </h2>
           <p className="text-xs md:text-sm text-[#D5C6B3]/80 max-w-lg mx-auto">
             စားပွဲပေါ်က ပစ္စည်းတစ်ခုချင်းစီကို နှိပ်ကြည့်ပြီး လက်ဆောင်ထဲမှာ ဘာတွေပါဝင်လဲဆိုတာ လေ့လာကြည့်ပါ။
@@ -142,7 +142,7 @@ export default function Home() {
             href="/koko"
             className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#E8D5B5] hover:bg-[#DFC69C] text-[#1A110E] text-xs font-bold shadow-lg transition active:scale-95"
           >
-            <span>Try full tabletop experience</span>
+            <span>နမူနာ စားပွဲခုံကို အပြည့်အစုံ စမ်းကြည့်မည်</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -151,11 +151,11 @@ export default function Home() {
       {/* ================= FOOTER ================= */}
       <footer className="bg-[#FAF7F2] border-t border-[#E6DAC8] py-10 px-5 text-center">
         <div className="font-script text-3xl text-[#7A1E2E] mb-1">CupidYoon</div>
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#8B735B] mb-2">
-          Handcrafted Digital Keepsakes by Yoon
+        <p className="text-xs text-[#8B735B] mb-2">
+          ယွန်း ကိုယ်တိုင် လက်ရာမြောက်စွာ ဖန်တီးပေးသော ဒစ်ဂျစ်တယ် လက်ဆောင်များ
         </p>
-        <p className="text-xs text-[#6E5A47]">
-          © {new Date().getFullYear()} CupidYoon Studio. Made for unforgettable moments.
+        <p className="text-[11px] text-[#6E5A47]">
+          © {new Date().getFullYear()} CupidYoon Studio — မေ့မရနိုင်သော အမှတ်တရများအတွက် ✨
         </p>
       </footer>
     </div>

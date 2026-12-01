@@ -12,7 +12,7 @@ interface VintageCassetteProps {
 export default function VintageCassette({
   audioUrl = "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
   senderName,
-  title = "Voice Letter for My Love",
+  title = "ချစ်သူအတွက် အသံစာလွှာ",
 }: VintageCassetteProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -66,8 +66,8 @@ export default function VintageCassette({
           <div className="w-2.5 h-2.5 rounded-full bg-neutral-600 border border-neutral-800 flex items-center justify-center text-[7px] text-neutral-400">
             +
           </div>
-          <div className="text-[10px] uppercase font-mono tracking-widest text-neutral-400">
-            SIDE A • STEREO
+          <div className="text-[10px] font-mono tracking-widest text-neutral-400">
+            အသံကက်ဆက်ခွေ • STEREO
           </div>
           <div className="w-2.5 h-2.5 rounded-full bg-neutral-600 border border-neutral-800 flex items-center justify-center text-[7px] text-neutral-400">
             +
@@ -80,8 +80,8 @@ export default function VintageCassette({
             <span className="font-serif italic text-xs font-bold text-rose-800 truncate max-w-[180px]">
               {title}
             </span>
-            <span className="text-[9px] font-mono text-neutral-500">
-              From: {senderName} 💌
+            <span className="text-[9px] text-neutral-600">
+              ပေးပို့သူ: {senderName} 💌
             </span>
           </div>
 

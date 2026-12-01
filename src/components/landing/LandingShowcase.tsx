@@ -7,57 +7,57 @@ const TABLE_OBJECTS = [
   {
     id: "letter",
     icon: "💌",
-    label: "The letter",
-    title: "The letter",
-    desc: "ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖွင့်လိုက်တာနဲ့ ချစ်သူနာမည်နဲ့ ရေးသားထားတဲ့ စာလွှာလေး ပြန့်ထွက်လာပါမည်။",
+    label: "မေတ္တာစာလွှာ",
+    title: "ဖယောင်းတံဆိပ်ခတ် မေတ္တာစာလွှာ",
+    desc: "ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်လေးကို ဖွင့်လိုက်တာနဲ့ ချစ်သူနာမည်နဲ့ ရေးသားထားတဲ့ မေတ္တာစာလွှာလေး ပြန့်ထွက်လာပါမည်။",
   },
   {
     id: "reasons",
     icon: "💐",
-    label: "What I love",
-    title: "A bouquet of reasons",
+    label: "ချစ်ရတဲ့အကြောင်း",
+    title: "အကြောင်းပြချက် နှင်းဆီပန်းစည်း",
     desc: "နှင်းဆီပန်းစည်းလေးကို နှိပ်လိုက်တိုင်း ဘာကြောင့် ချစ်ရလဲဆိုတဲ့ အကြောင်းပြချက်လေးတွေ တစ်ပွင့်ချင်း ပွင့်လာပါမည်။",
   },
   {
     id: "story",
     icon: "📖",
-    label: "Our story",
-    title: "Our story",
+    label: "တို့နှစ်ယောက်ပုံပြင်",
+    title: "အမှတ်တရ ပုံပြင်စာအုပ်",
     desc: "နှစ်ယောက်အတူ စတင်ခဲ့ပုံလေးကို စာအုပ်လှန်ဖတ်သလို တစ်မျက်နှာချင်းစီ ဖတ်ရှုနိုင်ပါမည်။",
   },
   {
     id: "photos",
     icon: "📸",
-    label: "Our photos",
-    title: "Our photos",
-    desc: "အမှတ်တရ ဓာတ်ပုံ ၁၀~၁၅ ပုံအထိ Caption လေးများဖြင့် Polaroid ပုံစံ စီစဉ်ပြသထားပါမည်။",
+    label: "အမှတ်တရဓာတ်ပုံ",
+    title: "Polaroid ဓာတ်ပုံအယ်လ်ဘမ်",
+    desc: "အမှတ်တရ ဓာတ်ပုံ ၁၀~၁၅ ပုံအထိ စာသားလေးများနှင့် Polaroid ပုံစံ စီစဉ်ပြသထားပါမည်။",
   },
   {
     id: "date",
     icon: "📅",
-    label: "Our date",
-    title: "Our special date",
-    desc: "ချစ်သူစဖြစ်တဲ့ရက်ကနေ လက်ရှိစက္ကန့်အထိ အတူရှိခဲ့သော နှစ်၊ လ၊ ရက်များကို Live ရေတွက်ပြသပေးပါမည်။",
+    label: "အမှတ်တရနေ့ရက်",
+    title: "တို့နှစ်ယောက်ရဲ့ နေ့ရက်",
+    desc: "ချစ်သူစဖြစ်တဲ့ရက်ကနေ လက်ရှိစက္ကန့်အထိ အတူရှိခဲ့သော နှစ်၊ လ၊ ရက်များကို အချိန်နှင့်တစ်ပြေးညီ ရေတွက်ပြသပေးပါမည်။",
   },
   {
     id: "cake",
     icon: "🎂",
-    label: "Birthday cake",
-    title: "3D Birthday cake",
-    desc: "ဖယောင်းတိုင်မီးကို နှိပ်ပြီး မှုတ်လိုက်ပါက မီးငြိမ်းပြီး Confetti မွေးနေ့စက္ကူကြဲများ ပေါ်လာပါမည်။",
+    label: "မွေးနေ့ကိတ်",
+    title: "ဖယောင်းတိုင်မှုတ်ရသော ကိတ်မုန့်",
+    desc: "ဖယောင်းတိုင်မီးကို နှိပ်ပြီး မှုတ်လိုက်ပါက မီးငြိမ်းပြီး မွေးနေ့စက္ကူကြဲများ ပေါ်လာပါမည်။",
   },
   {
     id: "dreams",
     icon: "🌬️",
-    label: "Our dreams",
-    title: "Blow the dandelion",
+    label: "အနာဂတ်အိပ်မက်",
+    title: "ပန်းပွင့်လေး မှုတ်ပြီး ဆုတောင်း",
     desc: "Dandelion ပန်းလေးကို မှုတ်လိုက်တာနဲ့ အနာဂတ် အိပ်မက်လေးများ ကောင်းကင်သို့ လွင့်ပျံပေါ်လာပါမည်။",
   },
   {
     id: "song",
     icon: "🎵",
-    label: "Our song",
-    title: "Vinyl turntable",
+    label: "တို့သီချင်း",
+    title: "Vinyl ဓာတ်ပြားစက် သီချင်း",
     desc: "နှစ်ယောက်သားရဲ့ အကြိုက်ဆုံး သီချင်းလေးကို Vinyl ဓာတ်ပြားစက်လေး လည်ပတ်ရင်း နားထောင်နိုင်ပါမည်။",
   },
 ];
@@ -66,12 +66,12 @@ export function InlineEnvelopeDemo() {
   const [opened, setOpened] = useState(false);
 
   return (
-    <div className="w-full max-w-[300px] mx-auto select-none">
+    <div className="w-full max-w-[310px] mx-auto select-none">
       {/* Smartphone Mockup Frame */}
       <div className="rounded-[2.4rem] bg-[#1A110E] p-3 shadow-[0_30px_60px_-15px_rgba(26,17,14,0.45)] border-4 border-[#33241F]">
-        <div className="rounded-[1.8rem] linen-table p-5 min-h-[370px] flex flex-col items-center justify-between relative overflow-hidden">
-          <div className="text-[9px] uppercase tracking-[0.22em] text-[#7A1E2E] font-semibold">
-            Interactive Demo
+        <div className="rounded-[1.8rem] linen-table p-5 min-h-[380px] flex flex-col items-center justify-between relative overflow-hidden">
+          <div className="text-[10px] tracking-wider text-[#7A1E2E] font-semibold">
+            စမ်းသပ်ကြည့်ရန် နမူနာ
           </div>
 
           {/* Mini Envelope */}
@@ -88,15 +88,15 @@ export function InlineEnvelopeDemo() {
                 }`}
               >
                 <div>
-                  <span className="font-script text-lg text-[#7A1E2E] block leading-none mb-1">
-                    ကိုကို,
+                  <span className="text-base font-bold text-[#7A1E2E] block leading-snug mb-1">
+                    ချစ်ရတဲ့ ကိုကို,
                   </span>
-                  <p className="font-editorial italic text-[11px] text-[#2C1E19] leading-snug">
+                  <p className="text-[11px] text-[#2C1E19] leading-relaxed">
                     ဒီစာလေးကို အထူးအမှတ်တရအနေနဲ့ ဖြည်းဖြည်းချင်း ရေးသားပေးထားတာပါ 🤍
                   </p>
                 </div>
-                <span className="font-script text-sm text-[#7A1E2E] text-right">
-                  With love, ယွန်း
+                <span className="text-xs font-semibold text-[#7A1E2E] text-right">
+                  ချစ်ခြင်းများစွာဖြင့် — ယွန်း
                 </span>
               </div>
             </div>
@@ -109,11 +109,11 @@ export function InlineEnvelopeDemo() {
                   clipPath: "polygon(0 0, 50% 26%, 100% 0, 100% 100%, 0 100%)",
                 }}
               >
-                <span className="text-[8px] uppercase tracking-[0.2em] text-[#7A1E2E] font-semibold">
-                  A letter from ယွန်း
+                <span className="text-[9px] text-[#7A1E2E] font-semibold">
+                  ယွန်း ထံမှ ပေးပို့သော
                 </span>
-                <span className="font-editorial text-lg font-bold text-[#1A110E]">
-                  For ကိုကို
+                <span className="text-base font-bold text-[#1A110E]">
+                  ကိုကို့ အတွက် စာလွှာ
                 </span>
               </div>
             )}
@@ -130,17 +130,17 @@ export function InlineEnvelopeDemo() {
           {!opened ? (
             <button
               onClick={() => setOpened(true)}
-              className="px-5 py-2 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-[11px] font-semibold shadow-md transition active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md transition active:scale-95 cursor-pointer"
             >
-              Tap the seal to open
+              တံဆိပ်ကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ
             </button>
           ) : (
             <button
               onClick={() => setOpened(false)}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E] hover:text-[#FAF7F2] text-[11px] font-semibold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E] hover:text-[#FAF7F2] text-xs font-semibold transition cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Play again</span>
+              <span>ပြန်ဖွင့်ကြည့်မည်</span>
             </button>
           )}
         </div>
@@ -171,7 +171,7 @@ export function InteractiveTabletopShowcase() {
                 }`}
               >
                 <span className="text-3xl">{obj.icon}</span>
-                <span className="font-editorial font-bold text-xs tracking-wide">
+                <span className="font-bold text-xs leading-snug">
                   {obj.label}
                 </span>
               </button>
@@ -181,15 +181,15 @@ export function InteractiveTabletopShowcase() {
 
         {/* Right: Cotton Paper Description Card */}
         <div className="lg:col-span-5 cotton-paper rounded-3xl p-7 border border-[#DFD3C3] text-[#1A110E]">
-          <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#7A1E2E] font-semibold mb-2">
-            <Sparkles className="w-3 h-3" />
-            <span>Inside the keepsake</span>
+          <div className="inline-flex items-center gap-1.5 text-[11px] text-[#7A1E2E] font-semibold mb-2">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>လက်ဆောင်ထဲတွင် ပါဝင်သောအရာ</span>
           </div>
           <div className="text-4xl mb-2">{current.icon}</div>
-          <h3 className="font-editorial text-2xl font-bold text-[#1A110E] mb-2">
+          <h3 className="text-xl font-bold text-[#1A110E] mb-2 leading-snug">
             {current.title}
           </h3>
-          <p className="font-editorial text-base text-[#4A3B31] leading-relaxed">
+          <p className="text-sm text-[#4A3B31] leading-relaxed">
             {current.desc}
           </p>
         </div>

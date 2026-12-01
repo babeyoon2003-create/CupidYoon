@@ -41,54 +41,53 @@ interface MomentItem {
 export default function FullGiftView({ gift }: FullGiftViewProps) {
   const { tools_config } = gift;
 
-  // Build ordered list of active moments in 2luv order
+  // Build ordered list of active moments completely in Burmese
   const moments: MomentItem[] = useMemo(() => {
     const list: MomentItem[] = [];
 
     if (tools_config?.letter !== false) {
-      list.push({ id: "letter", title: "The letter", subtitle: "မေတ္တာစာလွှာ", icon: "💌" });
+      list.push({ id: "letter", title: "မေတ္တာစာလွှာ", subtitle: "နှလုံးသားထဲက စကားလုံးများ", icon: "💌" });
     }
     if (tools_config?.reasons !== false) {
-      list.push({ id: "reasons", title: "What I love", subtitle: "ချစ်ရတဲ့ အကြောင်းပြချက်များ", icon: "💐" });
+      list.push({ id: "reasons", title: "ချစ်ရတဲ့အကြောင်း", subtitle: "နှင်းဆီပန်းစည်းလေး", icon: "💐" });
     }
     if (tools_config?.ourStory !== false) {
-      list.push({ id: "story", title: "Our story", subtitle: "တို့နှစ်ယောက်ရဲ့ ပုံပြင်", icon: "📖" });
+      list.push({ id: "story", title: "တို့ပုံပြင်", subtitle: "အမှတ်တရ စာအုပ်", icon: "📖" });
     }
     if (tools_config?.memories && gift.photos && gift.photos.length > 0) {
-      list.push({ id: "photos", title: "Our photos", subtitle: "အမှတ်တရ ဓာတ်ပုံများ", icon: "📸" });
+      list.push({ id: "photos", title: "ဓာတ်ပုံများ", subtitle: "အတူရိုက်ထားသော ပုံလေးများ", icon: "📸" });
     }
     if (tools_config?.loveCounter && gift.love_start_date) {
-      list.push({ id: "date", title: "Our date", subtitle: "အတူရှိခဲ့သော နေ့ရက်များ", icon: "📅" });
+      list.push({ id: "date", title: "အမှတ်တရနေ့", subtitle: "အတူရှိခဲ့သော နေ့ရက်များ", icon: "📅" });
     }
     if (tools_config?.cake) {
-      list.push({ id: "cake", title: "Birthday cake", subtitle: "ဖယောင်းတိုင် မီးမှုတ်ပါ", icon: "🎂" });
+      list.push({ id: "cake", title: "မွေးနေ့ကိတ်", subtitle: "ဖယောင်းတိုင် မီးမှုတ်ပါ", icon: "🎂" });
     }
     if (tools_config?.ourDreams !== false) {
-      list.push({ id: "dreams", title: "Our dreams", subtitle: "အနာဂတ် အိပ်မက်များ", icon: "🌬️" });
+      list.push({ id: "dreams", title: "အိပ်မက်များ", subtitle: "အနာဂတ် ဆုတောင်းများ", icon: "🌬️" });
     }
     if (tools_config?.scratch) {
-      list.push({ id: "scratch", title: "Secret card", subtitle: "ခြစ်ပြီး ဖတ်ရန်", icon: "🪄" });
+      list.push({ id: "scratch", title: "လျှို့ဝှက်ကတ်", subtitle: "ခြစ်ပြီး ဖတ်ရန်", icon: "🪄" });
     }
     if (tools_config?.cassette) {
-      list.push({ id: "cassette", title: "Voice tape", subtitle: "အသံဖိုင်လေး", icon: "📼" });
+      list.push({ id: "cassette", title: "အသံကက်ဆက်", subtitle: "အသံဖိုင် နားထောင်ရန်", icon: "📼" });
     }
     if (tools_config?.skyLanterns) {
-      list.push({ id: "lanterns", title: "Sky lanterns", subtitle: "မီးပုံးပျံ လွှတ်တင်ပါ", icon: "🏮" });
+      list.push({ id: "lanterns", title: "မီးပုံးပျံ", subtitle: "ကောင်းကင်သို့ လွှတ်တင်ပါ", icon: "🏮" });
     }
     if (tools_config?.bottle) {
-      list.push({ id: "bottle", title: "Ocean bottle", subtitle: "ပင်လယ်ထဲက သဝဏ်လွှာ", icon: "🍾" });
+      list.push({ id: "bottle", title: "သဝဏ်လွှာပုလင်း", subtitle: "ပင်လယ်ထဲက စာလွှာ", icon: "🍾" });
     }
     if (tools_config?.quiz && gift.quiz_questions && gift.quiz_questions.length > 0) {
-      list.push({ id: "quiz", title: "Couple quiz", subtitle: "အမေးအဖြေ ဂိမ်း", icon: "🏆" });
+      list.push({ id: "quiz", title: "အမေးအဖြေ", subtitle: "ချစ်သူတို့ ဉာဏ်စမ်းဂိမ်း", icon: "🏆" });
     }
     if (tools_config?.video && gift.video_url) {
-      list.push({ id: "video", title: "Our video", subtitle: "အမှတ်တရ ဗီဒီယို", icon: "🎬" });
+      list.push({ id: "video", title: "အမှတ်တရဗီဒီယို", subtitle: "ဗီဒီယို ကြည့်ရှုရန်", icon: "🎬" });
     }
     if (gift.background_music_url) {
-      list.push({ id: "song", title: "Our song", subtitle: "တို့နှစ်ယောက်ရဲ့ သီချင်း", icon: "🎵" });
+      list.push({ id: "song", title: "တို့သီချင်း", subtitle: "ဓာတ်ပြားစက် သီချင်း", icon: "🎵" });
     }
-    // Add press-hold challenge as a special keepsake moment
-    list.push({ id: "hold", title: "Heart lock", subtitle: "ဖိထားပြီး ဖွင့်ပါ", icon: "🤍" });
+    list.push({ id: "hold", title: "အသည်းသော့", subtitle: "ဖိထားပြီး ဖွင့်ပါ", icon: "🤍" });
 
     return list;
   }, [gift, tools_config]);
@@ -118,7 +117,6 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
     goToMoment(nextIdx);
   };
 
-  // Theme Surface Class
   const isDarkTheme =
     gift.theme_config?.preset === "starry-night" ||
     gift.theme_config?.preset === "golden-luxury";
@@ -146,13 +144,13 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
           <button
             onClick={() => setViewMode(viewMode === "table" ? "moment" : "table")}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF7F2]/90 border border-[#DFD3C3] text-[#1A110E] shadow-sm hover:bg-[#FAF7F2] active:scale-95 transition cursor-pointer"
-            title="The Table"
+            title="စားပွဲခုံသို့"
           >
             <span className="w-5 h-5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] font-editorial italic font-bold text-[10px] flex items-center justify-center">
               CY
             </span>
-            <span className="text-[11px] font-semibold tracking-wide">
-              {viewMode === "table" ? "Back to moment" : "The table"}
+            <span className="text-[11px] font-semibold">
+              {viewMode === "table" ? "ပြန်ကြည့်မည်" : "စားပွဲခုံ"}
             </span>
           </button>
 
@@ -161,7 +159,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2]/85 border border-[#DFD3C3] text-[#5C4938] text-[11px] font-semibold shadow-sm hover:bg-[#FAF7F2] active:scale-95 transition cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#7A1E2E]" />
-            <span className="hidden sm:inline">Read all words</span>
+            <span className="hidden sm:inline">စာသားအားလုံး ဖတ်မည်</span>
           </button>
         </div>
 
@@ -172,16 +170,16 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
       {/* ================= MAIN STAGE (THE TABLE OR ACTIVE MOMENT) ================= */}
       <main className="flex-1 flex flex-col items-center justify-center px-3 py-2 relative z-10 w-full max-w-2xl mx-auto overflow-y-auto">
         {viewMode === "table" ? (
-          /* 2LUV-STYLE INTERACTIVE TABLETOP HUB */
+          /* 2LUV-STYLE INTERACTIVE TABLETOP HUB (BURMESE) */
           <div className="w-full max-w-lg mx-auto text-center py-2 animate-in fade-in zoom-in duration-300">
-            <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1">
-              Everything on this table is yours
+            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+              ဒီစားပွဲပေါ်က အရာအားလုံးဟာ သင့်အတွက်ပါ
             </div>
-            <h2 className="font-editorial text-2xl md:text-3xl font-bold mb-1">
-              Touch the objects on the table
+            <h2 className="text-xl md:text-2xl font-bold mb-1 leading-snug">
+              စားပွဲပေါ်က ပစ္စည်းလေးများကို နှိပ်ကြည့်ပါ
             </h2>
             <p className="text-xs opacity-70 mb-5">
-              {Object.keys(visitedIds).length} of {moments.length} moments opened
+              စုစုပေါင်း {moments.length} ခုအနက် {Object.keys(visitedIds).length} ခု ဖွင့်ကြည့်ပြီးပါပြီ
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -207,7 +205,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                       )}
                     </div>
                     <div className="mt-2">
-                      <div className="font-editorial font-bold text-sm text-[#1A110E] leading-tight">
+                      <div className="font-bold text-xs text-[#1A110E] leading-snug">
                         {m.title}
                       </div>
                       <div className="text-[10px] text-[#6E5A47] truncate">
@@ -249,7 +247,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             )}
 
             {currentMoment?.id === "photos" && (
-              <PhotoBook photos={gift.photos} title="Our Photos 📸" />
+              <PhotoBook photos={gift.photos} title="အမှတ်တရ ဓာတ်ပုံများ 📸" />
             )}
 
             {currentMoment?.id === "date" && (
@@ -306,10 +304,10 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
 
             {currentMoment?.id === "video" && gift.video_url && (
               <div className="w-full max-w-md mx-auto cotton-paper rounded-3xl p-5 border border-[#DDD0BE] text-center text-[#1A110E]">
-                <div className="text-[10px] uppercase tracking-[0.24em] text-[#7A1E2E] font-semibold mb-1">
-                  Special Video
+                <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+                  အထူး ဗီဒီယို
                 </div>
-                <h3 className="font-editorial text-xl font-bold mb-3">
+                <h3 className="text-lg font-bold mb-3">
                   အမှတ်တရ ဗီဒီယို 🎬
                 </h3>
                 <div className="aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
@@ -353,7 +351,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-[#EFE7DA] text-xs font-semibold text-[#5C4938] transition cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">The table</span>
+            <span className="hidden sm:inline">စားပွဲခုံ</span>
             <LayoutGrid className="w-3.5 h-3.5 sm:hidden" />
           </button>
 
@@ -362,7 +360,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             onClick={() => setShowMomentsSheet(true)}
             className="flex flex-col items-center px-2 py-0.5 rounded-xl hover:bg-[#EFE7DA]/60 transition cursor-pointer min-w-0"
           >
-            <span className="font-editorial font-bold text-xs text-[#1A110E] truncate max-w-[130px]">
+            <span className="font-bold text-xs text-[#1A110E] truncate max-w-[130px]">
               {currentMoment?.icon} {currentMoment?.title}
             </span>
             <div className="flex items-center gap-1 mt-0.5">
@@ -389,10 +387,10 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             onClick={handleNext}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md active:scale-95 transition cursor-pointer shrink-0"
           >
-            <span className="hidden sm:inline max-w-[95px] truncate">
-              NEXT {nextMoment?.title}
+            <span className="hidden sm:inline max-w-[105px] truncate">
+              ရှေ့သို့ · {nextMoment?.title}
             </span>
-            <span className="sm:hidden">NEXT</span>
+            <span className="sm:hidden">ရှေ့သို့</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -410,11 +408,11 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
           >
             <div className="flex items-center justify-between mb-4 border-b border-[#E6DAC8] pb-3">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.22em] text-[#7A1E2E] font-semibold">
-                  Moments of the letter
+                <div className="text-[11px] text-[#7A1E2E] font-semibold">
+                  လက်ဆောင်ထဲမှ အဆင့်များ
                 </div>
-                <h3 className="font-editorial text-xl font-bold text-[#1A110E]">
-                  {Object.keys(visitedIds).length} of {moments.length} opened
+                <h3 className="text-lg font-bold text-[#1A110E]">
+                  {moments.length} ခုအနက် {Object.keys(visitedIds).length} ခု ဖွင့်ပြီး
                 </h3>
               </div>
               <button
@@ -433,7 +431,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                   <button
                     key={m.id}
                     onClick={() => goToMoment(idx)}
-                    className={`p-3 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
+                    className={`p-3 rounded-2xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
                       isActive
                         ? "bg-[#7A1E2E]/10 border-[#7A1E2E]"
                         : "bg-[#FAF5EC] border-[#DFD3C3] hover:border-[#C9A461]"
@@ -443,7 +441,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-editorial font-bold text-sm text-[#1A110E] truncate">
+                      <div className="font-bold text-xs text-[#1A110E] truncate">
                         {m.icon} {m.title}
                       </div>
                       <div className="text-[10px] text-[#6E5A47] truncate">
@@ -480,19 +478,19 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1 flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3" />
-              <span>Complete Keepsake Reader</span>
+            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>စာသားအားလုံး စုစည်းဖတ်ရှုရန်</span>
             </div>
-            <h2 className="font-editorial text-2xl font-bold mb-6 border-b border-[#E6DAC8] pb-3">
+            <h2 className="text-xl font-bold mb-6 border-b border-[#E6DAC8] pb-3">
               {gift.title}
             </h2>
 
-            <div className="space-y-6 font-editorial text-base text-[#2C1E19] leading-relaxed">
+            <div className="space-y-6 text-sm text-[#2C1E19] leading-relaxed">
               {gift.letter_content && (
                 <section>
-                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
-                    01 · The Letter
+                  <h4 className="text-xs text-[#7A1E2E] font-bold mb-2">
+                    ၀၁ · မေတ္တာစာလွှာ
                   </h4>
                   <p className="whitespace-pre-line">{gift.letter_content}</p>
                 </section>
@@ -500,8 +498,8 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
 
               {gift.reasons_list && gift.reasons_list.length > 0 && (
                 <section className="border-t border-[#E6DAC8] pt-4">
-                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
-                    02 · What I Love About You
+                  <h4 className="text-xs text-[#7A1E2E] font-bold mb-2">
+                    ၀၂ · ချစ်ရတဲ့ အကြောင်းပြချက်များ
                   </h4>
                   <ul className="space-y-1.5 list-disc pl-5">
                     {gift.reasons_list.map((r, i) => (
@@ -513,8 +511,8 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
 
               {gift.our_story && gift.our_story.length > 0 && (
                 <section className="border-t border-[#E6DAC8] pt-4">
-                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
-                    03 · Our Story
+                  <h4 className="text-xs text-[#7A1E2E] font-bold mb-2">
+                    ၀၃ · တို့နှစ်ယောက်ရဲ့ ပုံပြင်
                   </h4>
                   <div className="space-y-2">
                     {gift.our_story.map((p, i) => (
@@ -526,8 +524,8 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
 
               {gift.our_dreams && gift.our_dreams.length > 0 && (
                 <section className="border-t border-[#E6DAC8] pt-4">
-                  <h4 className="text-xs font-sans uppercase tracking-widest text-[#7A1E2E] font-bold mb-2">
-                    04 · Our Dreams
+                  <h4 className="text-xs text-[#7A1E2E] font-bold mb-2">
+                    ၀၄ · အနာဂတ် အိပ်မက်များ
                   </h4>
                   <ul className="space-y-1.5 list-disc pl-5">
                     {gift.our_dreams.map((d, i) => (

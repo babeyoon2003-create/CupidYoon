@@ -33,7 +33,7 @@ export default function MessageBottle({
 
           <h4 className="relative z-10 text-xs font-bold text-cyan-200 mt-2 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Message in a Bottle</span>
+            <span>ပင်လယ်ထဲက သဝဏ်လွှာပုလင်း</span>
           </h4>
           <p className="relative z-10 text-[10px] text-cyan-300/80 mt-0.5">
             လှိုင်းထဲ မျောလာတဲ့ ပုလင်းလေးကို ဖွင့်ကြည့်ပါ
@@ -49,8 +49,8 @@ export default function MessageBottle({
           </button>
 
           <div className="text-center border-b border-amber-200 pb-2 mb-3">
-            <span className="text-xs uppercase tracking-widest font-mono text-amber-800 font-bold">
-              📜 Ocean Secret Note
+            <span className="text-xs text-amber-800 font-bold">
+              📜 ပင်လယ်ထဲက လျှို့ဝှက်စာလွှာ
             </span>
           </div>
 

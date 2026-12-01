@@ -30,15 +30,12 @@ export default function StoryBook({
     <div className="w-full max-w-lg mx-auto px-2 select-none">
       {/* Sage Cloth Hardcover Book Frame */}
       <div className="relative rounded-2xl bg-[#6B7E68] p-2.5 md:p-3 shadow-[0_24px_45px_-12px_rgba(26,17,14,0.4)] border border-[#566753]">
-        {/* Open Book Pages Spread */}
         <div className="grid grid-cols-1 md:grid-cols-2 rounded-xl overflow-hidden cotton-paper border border-[#DDD0BE] relative">
-          {/* Center Book Spine Shadow (Desktop) */}
           <div className="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-transparent via-[#1A110E]/10 to-transparent pointer-events-none z-10" />
 
-          {/* Left Page: Botanical Illustration & Pressed Flower */}
+          {/* Left Page: Botanical Illustration */}
           <div className="hidden md:flex flex-col items-center justify-center p-6 border-r border-[#E6DAC8] bg-[#FAF5EC]/80 relative">
             <svg viewBox="0 0 140 160" className="w-28 h-32 opacity-85">
-              {/* Sepia Botanical Sketch */}
               <path
                 d="M70,140 C68,105 72,72 70,40"
                 stroke="#6E5A47"
@@ -59,7 +56,6 @@ export default function StoryBook({
                 stroke="#5F725B"
                 strokeWidth="1"
               />
-              {/* Rose Sketch */}
               <circle cx="70" cy="36" r="16" fill="#D47484" fillOpacity="0.35" stroke="#7A1E2E" strokeWidth="1" />
               <path
                 d="M62,36 C64,26 76,26 78,36 C79,44 65,46 62,38 C60,32 70,29 73,34"
@@ -68,11 +64,11 @@ export default function StoryBook({
                 strokeWidth="1"
               />
             </svg>
-            <span className="font-editorial italic text-xs text-[#7D6B59] mt-2">
-              Rosa centifolia
+            <span className="text-xs italic text-[#7D6B59] mt-2">
+              အမှတ်တရ ပန်းချီ
             </span>
-            <span className="text-[9px] uppercase tracking-[0.22em] text-[#A2907E] mt-1">
-              {senderName} &amp; {recipientName}
+            <span className="text-[11px] text-[#A2907E] mt-1 font-medium">
+              {senderName} နှင့် {recipientName}
             </span>
           </div>
 
@@ -80,15 +76,15 @@ export default function StoryBook({
           <div className="p-6 md:p-7 flex flex-col justify-between min-h-[260px] md:min-h-[300px]">
             <div>
               <div className="flex items-center justify-between mb-3 border-b border-[#E5D8C5] pb-2">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#7A1E2E] font-semibold">
-                  Our Story
+                <span className="text-xs text-[#7A1E2E] font-bold">
+                  တို့နှစ်ယောက်ရဲ့ ပုံပြင် 📖
                 </span>
-                <span className="text-[10px] font-mono text-[#8B735B]">
-                  Page {pageIdx + 1} of {storyPages.length}
+                <span className="text-[11px] font-mono text-[#8B735B]">
+                  စာမျက်နှာ {pageIdx + 1} / {storyPages.length}
                 </span>
               </div>
 
-              <p className="font-editorial text-base md:text-lg text-[#2C1E19] leading-relaxed whitespace-pre-line">
+              <p className="text-sm md:text-base text-[#2C1E19] leading-[1.85] whitespace-pre-line">
                 {storyPages[pageIdx]}
               </p>
             </div>
@@ -101,7 +97,7 @@ export default function StoryBook({
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#D4C4B0] text-[11px] font-semibold text-[#5C4938] hover:bg-[#EFE7DA] disabled:opacity-35 transition cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
-                <span>Prev</span>
+                <span>အရှေ့သို့</span>
               </button>
 
               <div className="flex gap-1.5">
@@ -121,7 +117,7 @@ export default function StoryBook({
                 disabled={pageIdx === storyPages.length - 1}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] text-[11px] font-semibold hover:bg-[#5B1320] disabled:opacity-35 transition cursor-pointer"
               >
-                <span>Turn page</span>
+                <span>စာမျက်နှာလှန်မည်</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>

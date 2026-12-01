@@ -133,16 +133,16 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowBuilder(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-xs shadow-lg shadow-rose-500/25 active:scale-95 transition"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] font-bold text-xs shadow-lg shadow-[#7A1E2E]/25 active:scale-95 transition"
           >
             <Plus className="w-4 h-4" />
-            <span>Create New Gift</span>
+            <span>လက်ဆောင်အသစ် ဖန်တီးမည်</span>
           </button>
 
           <button
             onClick={onLogout}
             className="p-2 rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-neutral-800 transition"
-            title="Log out"
+            title="အကောင့်မှ ထွက်မည်"
           >
             <LogOut className="w-4 h-4" />
           </button>

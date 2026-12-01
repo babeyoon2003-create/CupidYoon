@@ -8,6 +8,31 @@ interface LoveCounterProps {
   recipientName: string;
 }
 
+const MYANMAR_MONTHS = [
+  "ဇန်နဝါရီ",
+  "ဖေဖော်ဝါရီ",
+  "မတ်",
+  "ဧပြီ",
+  "မေ",
+  "ဇွန်",
+  "ဇူလိုင်",
+  "ဩဂုတ်",
+  "စက်တင်ဘာ",
+  "အောက်တိုဘာ",
+  "နိုဝင်ဘာ",
+  "ဒီဇင်ဘာ",
+];
+
+const MYANMAR_WEEKDAYS = [
+  "တနင်္ဂနွေနေ့",
+  "တနင်္လာနေ့",
+  "အင်္ဂါနေ့",
+  "ဗုဒ္ဓဟူးနေ့",
+  "ကြာသပတေးနေ့",
+  "သောကြာနေ့",
+  "စနေနေ့",
+];
+
 export default function LoveCounter({
   startDate = "2022-11-23T00:00:00.000Z",
   senderName,
@@ -24,10 +49,10 @@ export default function LoveCounter({
   });
 
   const parsedStart = new Date(startDate);
-  const monthLabel = parsedStart.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  const monthLabel = MYANMAR_MONTHS[parsedStart.getMonth()] || "";
   const yearLabel = parsedStart.getFullYear();
   const dayNum = parsedStart.getDate();
-  const weekdayLabel = parsedStart.toLocaleDateString("en-US", { weekday: "long" });
+  const weekdayLabel = MYANMAR_WEEKDAYS[parsedStart.getDay()] || "";
 
   useEffect(() => {
     const calculateTime = () => {
@@ -40,7 +65,6 @@ export default function LoveCounter({
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
-      // Calendar years/months/days breakdown
       let years = now.getFullYear() - start.getFullYear();
       let months = now.getMonth() - start.getMonth();
       let remDays = now.getDate() - start.getDate();
@@ -80,12 +104,12 @@ export default function LoveCounter({
 
       {/* Deckle-Edged Cotton Calendar Sheet */}
       <div className="cotton-paper rounded-2xl p-6 md:p-7 border border-[#DDD0BE] text-center relative overflow-hidden">
-        <div className="text-[10px] uppercase tracking-[0.26em] text-[#7A1E2E] font-semibold mb-1">
-          Our Date
+        <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+          တို့နှစ်ယောက်ရဲ့ အမှတ်တရနေ့ 📅
         </div>
 
-        <div className="text-xs font-mono tracking-[0.25em] text-[#6E5A47] uppercase mb-3">
-          {monthLabel} · {yearLabel}
+        <div className="text-xs font-medium text-[#6E5A47] mb-3">
+          {yearLabel} ခုနှစ် · {monthLabel}လ
         </div>
 
         {/* Day Number Framed Inside Rose Wreath */}
@@ -113,27 +137,28 @@ export default function LoveCounter({
           </span>
         </div>
 
-        <div className="font-script text-2xl text-[#7A1E2E] mb-3">
+        <div className="text-base font-bold text-[#7A1E2E] mb-3">
           {weekdayLabel}
         </div>
 
         {/* Together Duration Readout */}
         <div className="p-3.5 rounded-xl bg-[#EFE7DA]/80 border border-[#DFD3C3] mb-3">
-          <p className="font-editorial italic text-sm md:text-base text-[#1A110E] font-medium">
-            Together for{" "}
+          <p className="text-xs md:text-sm text-[#1A110E] font-medium leading-relaxed">
+            အတူရှိခဲ့တာ{" "}
             <span className="text-[#7A1E2E] font-bold">
-              {elapsed.years} years, {elapsed.months} months, and {elapsed.remDays} days
-            </span>
+              {elapsed.years} နှစ်၊ {elapsed.months} လ နဲ့ {elapsed.remDays} ရက်
+            </span>{" "}
+            ရှိပါပြီ
           </p>
           <p className="text-[11px] font-mono text-[#6E5A47] mt-1">
-            ({elapsed.totalDays.toLocaleString()} days • {String(elapsed.hours).padStart(2, "0")}h{" "}
-            {String(elapsed.minutes).padStart(2, "0")}m{" "}
-            {String(elapsed.seconds).padStart(2, "0")}s)
+            (စုစုပေါင်း {elapsed.totalDays.toLocaleString()} ရက် • {String(elapsed.hours).padStart(2, "0")} နာရီ{" "}
+            {String(elapsed.minutes).padStart(2, "0")} မိနစ်{" "}
+            {String(elapsed.seconds).padStart(2, "0")} စက္ကန့်)
           </p>
         </div>
 
         <p className="text-[11px] text-[#8B735B] italic">
-          {senderName} &amp; {recipientName} — &ldquo;စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ်&rdquo; 🤍
+          {senderName} နှင့် {recipientName} — &ldquo;စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ်&rdquo; 🤍
         </p>
       </div>
     </div>
