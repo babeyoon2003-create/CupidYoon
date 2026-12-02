@@ -59,6 +59,8 @@ export interface ToolsConfig {
 export interface ThemeConfig {
   preset: ThemePreset;
   flowerType?: "roses" | "peonies";
+  paymentStatus?: "paid" | "unpaid";
+  isPaused?: boolean;
 }
 
 export interface Gift {

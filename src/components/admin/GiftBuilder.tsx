@@ -330,12 +330,16 @@ export default function GiftBuilder({
       theme_config: {
         preset: themePreset,
         flowerType: "roses",
+        paymentStatus: initialGift?.theme_config?.paymentStatus || "unpaid",
+        isPaused: initialGift?.theme_config?.isPaused || false,
       },
-      is_active: true,
-      views_count: 0,
-      expires_at: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
+      is_active: initialGift?.is_active ?? true,
+      views_count: initialGift?.views_count ?? 0,
+      expires_at:
+        initialGift?.expires_at ||
+        new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
       created_at: initialGift?.created_at || new Date().toISOString(),
-      created_by: "yoon",
+      created_by: initialGift?.created_by || "yoon",
     };
 
     const res = await saveGift(newGift);
@@ -366,10 +370,12 @@ export default function GiftBuilder({
           </div>
           <div>
             <h2 className="text-lg font-bold text-[#1A110E]">
-              CupidYoon စာလွှာ ဖန်တီးရန် 💌
+              {initialGift ? "CupidYoon စာလွှာ ပြန်ပြင်ရန် ✏️" : "CupidYoon စာလွှာ ဖန်တီးရန် 💌"}
             </h2>
             <p className="text-xs text-[#6E5A47]">
-              Customer အတွက် အဆင့် (၃) ဆင့်ဖြင့် အမြန်ဆုံး ဖန်တီးပါ
+              {initialGift
+                ? "ပြင်ဆင်လိုသော အချက်အလက်များကို ပြောင်းပြီး သိမ်းဆည်းပါ"
+                : "Customer အတွက် အဆင့် (၃) ဆင့်ဖြင့် အမြန်ဆုံး ဖန်တီးပါ"}
             </p>
           </div>
         </div>
@@ -981,7 +987,7 @@ export default function GiftBuilder({
               disabled={isCompressing}
               className="px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-bold shadow-lg active:scale-95 transition cursor-pointer"
             >
-              လင့်ခ်နှင့် QR ထုတ်မည် ✨
+              {initialGift ? "ပြင်ဆင်ချက်များ သိမ်းမည် ✨" : "လင့်ခ်နှင့် QR ထုတ်မည် ✨"}
             </button>
           )}
         </div>

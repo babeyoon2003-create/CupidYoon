@@ -6,7 +6,7 @@ import { fetchGiftBySlug } from "@/lib/supabase";
 import { getDemoGiftBySlug } from "@/lib/occasions";
 import TeaserScreen from "@/components/gift/TeaserScreen";
 import FullGiftView from "@/components/gift/FullGiftView";
-import { Frown } from "lucide-react";
+import { Frown, PauseCircle } from "lucide-react";
 import Link from "next/link";
 
 interface GiftClientViewProps {
@@ -96,6 +96,28 @@ export default function GiftClientView({ slug }: GiftClientViewProps) {
         >
           မူလစာမျက်နှာသို့ သွားမည်
         </Link>
+      </div>
+    );
+  }
+
+  if (gift.theme_config?.isPaused || !gift.is_active) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-5 diorama-silk text-[#3A2324] text-center">
+        <div className="max-w-sm w-full diorama-3d-card rounded-[2rem] p-7 border-2 border-white">
+          <PauseCircle className="w-14 h-14 text-[#9E334B] mx-auto mb-3" />
+          <h2 className="text-xl font-bold mb-2">
+            လက်ဆောင်လင့်ခ် ယာယီပိတ်ထားပါသည်
+          </h2>
+          <p className="text-xs text-[#6E5A5B] leading-relaxed mb-5">
+            ဤစာလွှာလင့်ခ်ကို စီမံခန့်ခွဲသူမှ ခေတ္တပိတ်ထားပါသည်။ ပြန်လည်ဖွင့်ပေးရန် ပေးပို့သူ သို့မဟုတ် CupidYoon ထံ ဆက်သွယ်ပေးပါနော် 💌
+          </p>
+          <Link
+            href="/"
+            className="inline-block px-6 py-2.5 rounded-full bg-[#9E334B] hover:bg-[#7A1E2E] text-white font-semibold text-xs shadow-md transition"
+          >
+            မူလစာမျက်နှာသို့ သွားမည်
+          </Link>
+        </div>
       </div>
     );
   }
