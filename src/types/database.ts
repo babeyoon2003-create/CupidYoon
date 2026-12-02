@@ -59,6 +59,7 @@ export interface ToolsConfig {
 export interface ThemeConfig {
   preset: ThemePreset;
   flowerType?: "roses" | "peonies";
+  shortUrl?: string;
 }
 
 export interface Gift {

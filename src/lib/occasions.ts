@@ -32,9 +32,11 @@ export interface OccasionTemplate {
   photos: GiftPhoto[];
 }
 
-const TRACK_ROMANTIC = "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3";
-const TRACK_ACOUSTIC = "https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3";
-const TRACK_SERENE = "https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3";
+const TRACK_ROMANTIC = "/api/music/romantic-piano";
+const TRACK_ACOUSTIC = "/api/music/carefree-happy";
+const TRACK_SERENE = "/api/music/clean-soul";
+const TRACK_HEARTWARMING = "/api/music/heartwarming";
+const TRACK_DREAMY = "/api/music/winter-reflections";
 
 export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTemplate> = {
   "love-letter": {
@@ -169,7 +171,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "နောင်နှစ်ပေါင်းများစွာတိုင်အောင် အတူရှိသွားမယ် 💍",
       "နွေးထွေးပျော်ရွှင်ရတဲ့ ကိုယ်ပိုင်မိသားစုလေး တည်ဆောက်မယ် 🏡",
     ],
-    musicUrl: TRACK_ROMANTIC,
+    musicUrl: TRACK_HEARTWARMING,
     themePreset: "classic-bloom",
     toolsConfig: { letter: true, yearWrapped: true, virtualRoom: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
@@ -367,7 +369,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "အိပ်မက်ထဲက အလုပ်အကိုင်ကောင်း ရရှိပါစေ 💼",
       "အောင်မြင်ကျော်ကြားပြီး ပျော်ရွှင်ရပါစေ ✨",
     ],
-    musicUrl: TRACK_SERENE,
+    musicUrl: TRACK_DREAMY,
     themePreset: "golden-luxury",
     toolsConfig: { letter: true, magazineCover: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {

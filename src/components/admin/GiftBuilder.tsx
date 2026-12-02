@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Gift, EventType, ThemePreset, ToolsConfig, GiftPlace } from "@/types/database";
 import { saveGift, uploadMediaFile } from "@/lib/supabase";
 import { compressImage, compressVideo } from "@/lib/compression";
 import { OCCASION_LIST, OCCASION_TEMPLATES } from "@/lib/occasions";
+import { PRESET_MUSIC, shortenGiftUrl } from "@/lib/music";
 import {
   Sparkles,
   Upload,
@@ -16,6 +17,9 @@ import {
   ArrowLeft,
   X,
   QrCode,
+  Play,
+  Square,
+  Link2,
 } from "lucide-react";
 
 interface GiftBuilderProps {
@@ -24,12 +28,6 @@ interface GiftBuilderProps {
   initialGift?: Gift | null;
   currentUserRole?: "admin" | "agent";
 }
-
-const PRESET_MUSIC = [
-  { name: "နူးညံ့သော စန္ဒယားနှင့် တယောသံစဉ်", url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3" },
-  { name: "ချိုမြိန်သော ဂစ်တာသံစဉ်", url: "https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" },
-  { name: "အေးချမ်းသော Lofi Romantic", url: "https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" },
-];
 
 export default function GiftBuilder({
   onSuccess,
@@ -94,6 +92,9 @@ export default function GiftBuilder({
   const [musicUrl, setMusicUrl] = useState(
     initialGift?.background_music_url || PRESET_MUSIC[0].url
   );
+  const [customMusicName, setCustomMusicName] = useState<string>("");
+  const [previewPlayingUrl, setPreviewPlayingUrl] = useState<string | null>(null);
+  const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const [videoUrl, setVideoUrl] = useState(initialGift?.video_url || "");
 
   // Step 3: Send & Passcode
@@ -110,8 +111,83 @@ export default function GiftBuilder({
   const [statusMessage, setStatusMessage] = useState("");
   const [isSaved, setIsSaved] = useState(false);
   const [generatedLink, setGeneratedLink] = useState("");
+  const [originalLink, setOriginalLink] = useState("");
+  const [isShortened, setIsShortened] = useState(false);
+  const [isRetryingShorten, setIsRetryingShorten] = useState(false);
   const [copied, setCopied] = useState(false);
   const [templateNotice, setTemplateNotice] = useState("");
+
+  const stopAudioPreview = () => {
+    if (previewAudioRef.current) {
+      previewAudioRef.current.pause();
+      previewAudioRef.current.currentTime = 0;
+    }
+    setPreviewPlayingUrl(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (previewAudioRef.current) {
+        previewAudioRef.current.pause();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (step !== 2) {
+      stopAudioPreview();
+    }
+  }, [step]);
+
+  const togglePreviewTrack = (url: string) => {
+    if (!url) return;
+    if (previewPlayingUrl === url) {
+      stopAudioPreview();
+      return;
+    }
+    if (!previewAudioRef.current) {
+      previewAudioRef.current = new Audio();
+      previewAudioRef.current.onended = () => setPreviewPlayingUrl(null);
+    }
+    previewAudioRef.current.pause();
+    previewAudioRef.current.src = url;
+    previewAudioRef.current.currentTime = 0;
+    previewAudioRef.current
+      .play()
+      .then(() => setPreviewPlayingUrl(url))
+      .catch(() => {
+        setPreviewPlayingUrl(null);
+        alert("သီချင်း ဖွင့်မရပါ — ထပ်မံနှိပ်ကြည့်ပေးပါ");
+      });
+  };
+
+  // Handle Custom Music Upload (MP3 / M4A / WAV / OGG)
+  const handleMusicUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 12 * 1024 * 1024) {
+      alert("သီချင်းဖိုင်အရွယ်အစားသည် 12MB ထက် မကျော်ရပါခင်ဗျာ။");
+      return;
+    }
+
+    stopAudioPreview();
+    setIsCompressing(true);
+    setStatusMessage("ကိုယ်ပိုင်သီချင်းကို Upload တင်နေပါသည်...");
+
+    try {
+      const uploadedUrl = await uploadMediaFile(file, "music");
+      setMusicUrl(uploadedUrl);
+      setCustomMusicName(file.name);
+      setTools((prev) => ({ ...prev, ourSong: true }));
+    } catch (err) {
+      console.error(err);
+      alert("သီချင်း Upload တင်ရာတွင် အမှားဖြစ်ပွားပါသည်");
+    } finally {
+      setIsCompressing(false);
+      setStatusMessage("");
+    }
+  };
 
   // Auto-apply pre-format templates when switching Event type
   const handleEventChange = (newEvent: EventType) => {
@@ -133,6 +209,8 @@ export default function GiftBuilder({
     setPlacesText(tpl.places.map((p) => `${p.name} | ${p.note}`).join("\n"));
     setDreamsText(tpl.ourDreams.join("\n"));
     setMusicUrl(tpl.musicUrl);
+    setCustomMusicName("");
+    stopAudioPreview();
     setTeaserHeadline(tpl.teaserHeadline);
     setTemplateNotice(`✨ "${tpl.label}" အတွက် Pre-format စာသားများ အလိုအလျောက် ပြောင်းလဲပေးပြီးပါပြီ`);
     setTimeout(() => setTemplateNotice(""), 4000);
@@ -198,10 +276,11 @@ export default function GiftBuilder({
     }
   };
 
-  // Generate Gift Link
+  // Generate Gift Link + Automatic Short Link
   const handleGenerate = async () => {
+    stopAudioPreview();
     setIsCompressing(true);
-    setStatusMessage("စာလွှာလင့်ခ်နှင့် QR ကုဒ်ကို ထုတ်ပေးနေပါသည်...");
+    setStatusMessage("Short Link နှင့် QR ကုဒ်ကို ထုတ်ပေးနေပါသည်...");
 
     const parsedPlaces: GiftPlace[] = placesText
       .split("\n")
@@ -225,9 +304,20 @@ export default function GiftBuilder({
         };
       });
 
+    const cleanSlug = slug.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
+    const fullUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/${cleanSlug}`
+        : `/${cleanSlug}`;
+
+    // Automatically shorten the link so "onrender.com" is hidden
+    const shortened = fullUrl.startsWith("http")
+      ? await shortenGiftUrl(fullUrl)
+      : { shortUrl: fullUrl, isShortened: false };
+
     const newGift: Gift = {
       id: initialGift?.id || `gift-${Date.now()}`,
-      slug: slug.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-"),
+      slug: cleanSlug,
       title,
       recipient_name: recipientName,
       sender_name: senderName,
@@ -245,7 +335,11 @@ export default function GiftBuilder({
       video_url: videoUrl,
       photos,
       tools_config: tools,
-      theme_config: { preset: themePreset, flowerType: "roses" },
+      theme_config: {
+        preset: themePreset,
+        flowerType: "roses",
+        shortUrl: shortened.isShortened ? shortened.shortUrl : undefined,
+      },
       is_active: true,
       views_count: 0,
       expires_at: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),
@@ -258,15 +352,22 @@ export default function GiftBuilder({
 
     if (res.success) {
       setIsSaved(true);
-      const url =
-        typeof window !== "undefined"
-          ? `${window.location.origin}/${newGift.slug}`
-          : `/${newGift.slug}`;
-      setGeneratedLink(url);
+      setOriginalLink(fullUrl);
+      setGeneratedLink(shortened.shortUrl);
+      setIsShortened(shortened.isShortened);
       onSuccess?.(newGift);
     } else {
       alert("Error saving gift: " + res.error);
     }
+  };
+
+  const handleRetryShorten = async () => {
+    if (!originalLink) return;
+    setIsRetryingShorten(true);
+    const res = await shortenGiftUrl(originalLink);
+    setGeneratedLink(res.shortUrl);
+    setIsShortened(res.isShortened);
+    setIsRetryingShorten(false);
   };
 
   const copyToClipboard = () => {
@@ -610,24 +711,126 @@ export default function GiftBuilder({
             )}
           </div>
 
-          {/* Song & Optional 3-min Video */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-[#5C4938] mb-1">
-                ၀၈ · နောက်ခံသီချင်း 🎵
-              </label>
-              <select
-                value={musicUrl}
-                onChange={(e) => setMusicUrl(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-xs outline-none"
-              >
-                {PRESET_MUSIC.map((m) => (
-                  <option key={m.url} value={m.url}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
+          {/* Song (5 Previews + Custom Upload) & Optional 3-min Video */}
+          <div className="space-y-4">
+            <div className="p-3.5 rounded-2xl border border-[#DFD3C3] bg-[#FAF7F2] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#7A1E2E] flex items-center gap-1.5">
+                  <Music className="w-3.5 h-3.5" />
+                  <span>၀၈ · နောက်ခံသီချင်း ရွေးချယ်ရန် (အသင့်သုံး ၅ ပုဒ် + နားထောင်စမ်းရန်)</span>
+                </label>
+              </div>
+
+              <div className="space-y-1.5">
+                {PRESET_MUSIC.map((track) => {
+                  const isSelected = musicUrl === track.url;
+                  const isPlaying = previewPlayingUrl === track.url;
+                  return (
+                    <div
+                      key={track.id}
+                      onClick={() => {
+                        setMusicUrl(track.url);
+                        setCustomMusicName("");
+                      }}
+                      className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border transition cursor-pointer ${
+                        isSelected
+                          ? "border-[#7A1E2E] bg-[#7A1E2E]/10"
+                          : "border-[#E6DAC8] bg-white hover:border-[#C5A996]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? "border-[#7A1E2E] bg-[#7A1E2E] text-white"
+                              : "border-[#C5B4A5]"
+                          }`}
+                        >
+                          {isSelected && <Check className="w-2.5 h-2.5" />}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[#1A110E] truncate">
+                            {track.name}
+                          </div>
+                          <div className="text-[10px] text-[#6E5A47]">{track.mood}</div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setMusicUrl(track.url);
+                          setCustomMusicName("");
+                          togglePreviewTrack(track.url);
+                        }}
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 shrink-0 transition cursor-pointer ${
+                          isPlaying
+                            ? "bg-[#7A1E2E] text-white"
+                            : "bg-[#EFE7DA] text-[#5C4938] hover:bg-[#E4D6C3]"
+                        }`}
+                      >
+                        {isPlaying ? (
+                          <>
+                            <Square className="w-3 h-3 fill-current" />
+                            <span>ရပ်မယ်</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>နားထောင်</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Custom Audio Upload Option */}
+              <div className="pt-2 border-t border-[#E6DAC8]">
+                <label className="block text-[11px] font-bold text-[#5C4938] mb-1.5">
+                  ⬆️ အပေါ်က ၅ ပုဒ်ထဲက မကြိုက်ရင် ကိုယ်ပိုင်သီချင်း Upload တင်မည် (MP3 / M4A / WAV)
+                </label>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <input
+                    type="file"
+                    accept="audio/*"
+                    onChange={handleMusicUpload}
+                    disabled={isCompressing}
+                    className="flex-1 text-[11px] text-[#5C4938] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-semibold file:bg-[#7A1E2E] file:text-[#FAF7F2] file:cursor-pointer"
+                  />
+                  {customMusicName && (
+                    <button
+                      type="button"
+                      onClick={() => togglePreviewTrack(musicUrl)}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 shrink-0 cursor-pointer ${
+                        previewPlayingUrl === musicUrl
+                          ? "bg-[#7A1E2E] text-white"
+                          : "bg-emerald-600 text-white"
+                      }`}
+                    >
+                      {previewPlayingUrl === musicUrl ? (
+                        <>
+                          <Square className="w-3 h-3 fill-current" />
+                          <span>ရပ်မယ်</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>တင်ထားတဲ့သီချင်း စမ်းမယ်</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+                {customMusicName && (
+                  <p className="text-[11px] text-emerald-700 font-semibold mt-1.5">
+                    ✓ ကိုယ်ပိုင်သီချင်း ထည့်ပြီး: {customMusicName}
+                  </p>
+                )}
+              </div>
             </div>
+
             <div>
               <label className="block text-xs font-bold text-[#5C4938] mb-1">
                 အမှတ်တရ ဗီဒီယို (၃ မိနစ်အောက် - Optional) 🎬
@@ -709,28 +912,37 @@ export default function GiftBuilder({
             <Check className="w-7 h-7" />
           </div>
           <h3 className="text-xl font-bold mb-1">
-            လက်ဆောင်လင့်ခ်နှင့် QR ကုဒ် ထုတ်ပြီးပါပြီ! 🎉
+            Short Link နှင့် QR ကုဒ် ထုတ်ပြီးပါပြီ! 🎉
           </h3>
-          <p className="text-xs text-[#6E5A47] mb-5">
-            ဒီလင့်ခ် သို့မဟုတ် QR ကုဒ်ကို Customer ထံသို့ ပေးပို့နိုင်ပါပြီ
+          <p className="text-xs text-[#6E5A47] mb-3">
+            ဒီ Short Link သို့မဟုတ် QR ကုဒ်ကို Customer ထံသို့ တိုက်ရိုက် ပေးပို့နိုင်ပါပြီ
           </p>
 
+          {isShortened && (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-[11px] font-bold mb-4">
+              <Link2 className="w-3.5 h-3.5" />
+              <span>Short Link အလိုအလျောက် ပြောင်းပြီး (onrender မပါပါ) ✨</span>
+            </div>
+          )}
+
           {/* QR Code Card */}
-          <div className="inline-block p-4 rounded-2xl bg-white border border-[#DFD3C3] shadow-md mb-5">
-            <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=7A1E2E&data=${encodeURIComponent(
-                generatedLink
-              )}`}
-              alt="Gift QR Code"
-              className="w-36 h-36 mx-auto"
-            />
-            <span className="text-[10px] text-[#6E5A47] mt-2 flex items-center justify-center gap-1">
-              <QrCode className="w-3 h-3 text-[#7A1E2E]" />
-              <span>စကင်န်ဖတ်ပြီး ဖွင့်ကြည့်ရန်</span>
-            </span>
+          <div className="block mb-5">
+            <div className="inline-block p-4 rounded-2xl bg-white border border-[#DFD3C3] shadow-md">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=7A1E2E&data=${encodeURIComponent(
+                  generatedLink
+                )}`}
+                alt="Gift QR Code"
+                className="w-36 h-36 mx-auto"
+              />
+              <span className="text-[10px] text-[#6E5A47] mt-2 flex items-center justify-center gap-1">
+                <QrCode className="w-3 h-3 text-[#7A1E2E]" />
+                <span>စကင်န်ဖတ်ပြီး ဖွင့်ကြည့်ရန်</span>
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF7F2] border border-[#D8C9B8] max-w-md mx-auto mb-4">
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF7F2] border border-[#D8C9B8] max-w-md mx-auto mb-3">
             <input
               type="text"
               readOnly
@@ -745,6 +957,19 @@ export default function GiftBuilder({
               <span>{copied ? "ကူးပြီး" : "Copy"}</span>
             </button>
           </div>
+
+          {!isShortened && originalLink && !originalLink.includes("localhost") && (
+            <div className="mb-3">
+              <button
+                type="button"
+                onClick={handleRetryShorten}
+                disabled={isRetryingShorten}
+                className="text-[11px] font-semibold text-[#7A1E2E] underline underline-offset-2 cursor-pointer"
+              >
+                {isRetryingShorten ? "Short Link ထုတ်နေသည်..." : "Short Link ထပ်မံထုတ်ကြည့်မည်"}
+              </button>
+            </div>
+          )}
 
           <a
             href={generatedLink}
