@@ -151,6 +151,7 @@ export default function GiftBuilder({
     }
     previewAudioRef.current.pause();
     previewAudioRef.current.src = url;
+    previewAudioRef.current.load();
     previewAudioRef.current.currentTime = 0;
     previewAudioRef.current
       .play()

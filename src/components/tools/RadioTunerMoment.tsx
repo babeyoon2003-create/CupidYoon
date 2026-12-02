@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { Radio, Volume2, VolumeX, Heart, Sparkles } from "lucide-react";
+import { normalizeMusicUrl } from "@/lib/music";
 
 interface RadioTunerMomentProps {
   recipientName: string;
@@ -238,7 +239,7 @@ export default function RadioTunerMoment({
         </div>
       </div>
 
-      {musicUrl && <audio ref={audioRef} src={musicUrl} loop preload="none" />}
+      {musicUrl && <audio ref={audioRef} src={normalizeMusicUrl(musicUrl)} loop preload="none" />}
     </div>
   );
 }

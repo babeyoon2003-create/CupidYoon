@@ -32,11 +32,11 @@ export interface OccasionTemplate {
   photos: GiftPhoto[];
 }
 
-const TRACK_ROMANTIC = "/api/music/romantic-piano";
-const TRACK_ACOUSTIC = "/api/music/carefree-happy";
-const TRACK_SERENE = "/api/music/clean-soul";
-const TRACK_HEARTWARMING = "/api/music/heartwarming";
-const TRACK_DREAMY = "/api/music/winter-reflections";
+const TRACK_ROMANTIC = "/audio/romantic-piano.mp3";
+const TRACK_ACOUSTIC = "/audio/carefree-happy.mp3";
+const TRACK_SERENE = "/audio/clean-soul.mp3";
+const TRACK_HEARTWARMING = "/audio/heartwarming.mp3";
+const TRACK_DREAMY = "/audio/winter-reflections.mp3";
 
 export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTemplate> = {
   "love-letter": {

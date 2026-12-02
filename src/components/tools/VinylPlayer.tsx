@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { normalizeMusicUrl } from "@/lib/music";
 
 interface VinylPlayerProps {
   musicUrl?: string;
@@ -9,21 +10,23 @@ interface VinylPlayerProps {
 }
 
 export default function VinylPlayer({
-  musicUrl = "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
+  musicUrl = "/audio/romantic-piano.mp3",
   autoPlay = false,
 }: VinylPlayerProps) {
+  const safeUrl = normalizeMusicUrl(musicUrl);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    audio.load();
     if (autoPlay) {
       audio.play().then(() => setIsPlaying(true)).catch(() => {
         setIsPlaying(false);
       });
     }
-  }, [autoPlay]);
+  }, [autoPlay, safeUrl]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
@@ -40,7 +43,7 @@ export default function VinylPlayer({
 
   return (
     <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
-      <audio ref={audioRef} src={musicUrl} loop preload="auto" />
+      <audio ref={audioRef} src={safeUrl} loop preload="auto" />
 
       <button
         onClick={toggleMusic}

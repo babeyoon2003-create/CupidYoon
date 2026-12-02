@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Play, Pause, Music } from "lucide-react";
+import { normalizeMusicUrl } from "@/lib/music";
 
 interface TurntablePlayerProps {
   musicUrl?: string;
@@ -10,10 +11,11 @@ interface TurntablePlayerProps {
 }
 
 export default function TurntablePlayer({
-  musicUrl = "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
+  musicUrl = "/audio/romantic-piano.mp3",
   recipientName,
   senderName,
 }: TurntablePlayerProps) {
+  const safeUrl = normalizeMusicUrl(musicUrl);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -38,7 +40,7 @@ export default function TurntablePlayer({
 
   return (
     <div className="w-full max-w-lg mx-auto px-3 select-none">
-      <audio ref={audioRef} src={musicUrl} loop preload="metadata" />
+      <audio ref={audioRef} src={safeUrl} loop preload="metadata" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
         {/* Sleek Cream & Rose-Gold 3D Miniature Vinyl Turntable */}
