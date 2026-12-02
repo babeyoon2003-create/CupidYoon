@@ -16,6 +16,15 @@ import CakeWishMoment from "@/components/tools/CakeWishMoment";
 import BestieQuizMoment from "@/components/tools/BestieQuizMoment";
 import ApologyForgiveMoment from "@/components/tools/ApologyForgiveMoment";
 import ProposalRingMoment from "@/components/tools/ProposalRingMoment";
+import GachaponMoment from "@/components/tools/GachaponMoment";
+import BlindBoxMoment from "@/components/tools/BlindBoxMoment";
+import PhotoBoothMoment from "@/components/tools/PhotoBoothMoment";
+import YearWrappedMoment from "@/components/tools/YearWrappedMoment";
+import LoveReceiptMoment from "@/components/tools/LoveReceiptMoment";
+import MagazineCoverMoment from "@/components/tools/MagazineCoverMoment";
+import StarMapMoment from "@/components/tools/StarMapMoment";
+import RadioTunerMoment from "@/components/tools/RadioTunerMoment";
+import IsometricRoomMoment from "@/components/tools/IsometricRoomMoment";
 import {
   ArrowRight,
   ArrowLeft,
@@ -47,6 +56,36 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
   const moments: MomentItem[] = useMemo(() => {
     const list: MomentItem[] = [];
 
+    // Signature Creative Experiences (shown first when enabled so each occasion feels truly unique!)
+    if (tools_config?.blindBox) {
+      list.push({ id: "blindBox", title: "Mystery Blind Box", subtitle: "လျှို့ဝှက်ဘူး ဖောက်ကြည့်ပါ", icon: "🎁" });
+    }
+    if (tools_config?.magazineCover) {
+      list.push({ id: "magazineCover", title: "THE ICON မဂ္ဂဇင်း", subtitle: "အထူးမျက်နှာဖုံး စာစောင်", icon: "📰" });
+    }
+    if (tools_config?.photoBooth) {
+      list.push({ id: "photoBooth", title: "Photo Booth", subtitle: "3-2-1 ဓာတ်ပုံ ဖလင်လိပ်", icon: "📸" });
+    }
+    if (tools_config?.radioTuner) {
+      list.push({ id: "radioTuner", title: "FM ရေဒီယိုလှိုင်း", subtitle: "102.4 MHz ကို ညှိကြည့်ပါ", icon: "📻" });
+    }
+    if (tools_config?.starMap) {
+      list.push({ id: "starMap", title: "ကြယ်စုံညမြေပုံ", subtitle: "ကြယ်လေးတွေ နှိပ်ဖတ်ပါ", icon: "🌌" });
+    }
+    if (tools_config?.yearWrapped) {
+      list.push({ id: "yearWrapped", title: "Year Wrapped", subtitle: "အတူဖြတ်သန်းမှု မှတ်တမ်း", icon: "📊" });
+    }
+    if (tools_config?.gachapon) {
+      list.push({ id: "gachapon", title: "3D Gachapon စက်", subtitle: "လှည့်ပြီး ကူပွန်လှမ်းနှိုက်ပါ", icon: "🕹️" });
+    }
+    if (tools_config?.virtualRoom) {
+      list.push({ id: "virtualRoom", title: "3D အမှတ်တရ အခန်း", subtitle: "မီးအိမ်နဲ့ ဒိုင်ယာရီ နှိပ်ပါ", icon: "🏠" });
+    }
+    if (tools_config?.loveReceipt) {
+      list.push({ id: "loveReceipt", title: "အမှတ်တရ ဘောက်ချာ", subtitle: "စက္ကူဘောက်ချာ ပရင့်ထုတ်ပါ", icon: "🧾" });
+    }
+
+    // Classic & Occasion 3D Diorama Moments (all preserved intact)
     if (tools_config?.letter !== false) {
       list.push({ id: "letter", title: tpl.momentLabels.letter, subtitle: "နှလုံးသားထဲက စကားလုံးများ", icon: "💌" });
     }
@@ -235,6 +274,87 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
             key={currentMoment?.id}
             className="w-full flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-400"
           >
+            {currentMoment?.id === "blindBox" && (
+              <BlindBoxMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                photoUrl={gift.photos?.[0]?.url}
+              />
+            )}
+
+            {currentMoment?.id === "gachapon" && (
+              <GachaponMoment recipientName={gift.recipient_name} />
+            )}
+
+            {currentMoment?.id === "photoBooth" && (
+              <PhotoBoothMoment
+                photos={gift.photos}
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+              />
+            )}
+
+            {currentMoment?.id === "magazineCover" && (
+              <MagazineCoverMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                photoUrl={gift.photos?.[0]?.url}
+                headline={gift.title}
+                articleText={gift.letter_content}
+              />
+            )}
+
+            {currentMoment?.id === "radioTuner" && (
+              <RadioTunerMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                letterContent={gift.letter_content}
+                musicUrl={gift.background_music_url}
+                occasion={gift.event_type}
+              />
+            )}
+
+            {currentMoment?.id === "starMap" && (
+              <StarMapMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                specialDate={
+                  gift.love_start_date
+                    ? new Date(gift.love_start_date).toLocaleDateString("en-GB")
+                    : undefined
+                }
+                reasons={gift.reasons_list}
+              />
+            )}
+
+            {currentMoment?.id === "yearWrapped" && (
+              <YearWrappedMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                startDate={gift.love_start_date}
+                topPlace={gift.places?.[0]?.name}
+                highlightNote={gift.our_story?.[0]}
+              />
+            )}
+
+            {currentMoment?.id === "virtualRoom" && (
+              <IsometricRoomMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                photos={gift.photos}
+                letterContent={gift.letter_content}
+                ourStory={gift.our_story}
+              />
+            )}
+
+            {currentMoment?.id === "loveReceipt" && (
+              <LoveReceiptMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+                eventType={gift.event_type}
+              />
+            )}
+
             {currentMoment?.id === "letter" && (
               <UnfoldingLetter
                 recipientName={gift.recipient_name}

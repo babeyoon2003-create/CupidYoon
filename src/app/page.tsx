@@ -223,7 +223,10 @@ export default function Home() {
                   <div className="text-xs font-bold text-[#3A2324] group-hover:text-[#9E334B] transition">
                     {occ.label.replace(occ.emoji, "").trim()}
                   </div>
-                  <div className="text-[10px] text-[#8E6F73] mt-0.5 inline-flex items-center gap-1">
+                  <div className="mt-1 inline-block px-2 py-0.5 rounded-full bg-[#9E334B]/8 text-[#9E334B] text-[9.5px] font-semibold">
+                    {occ.signatureBadge}
+                  </div>
+                  <div className="text-[10px] text-[#8E6F73] mt-1.5 inline-flex items-center gap-1">
                     <span>နမူနာ ကြည့်ရန်</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </div>

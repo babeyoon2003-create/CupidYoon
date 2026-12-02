@@ -45,6 +45,15 @@ export interface ToolsConfig {
   bestieQuiz?: boolean;
   apologyMoment?: boolean;
   proposalRing?: boolean;
+  gachapon?: boolean;
+  blindBox?: boolean;
+  photoBooth?: boolean;
+  yearWrapped?: boolean;
+  loveReceipt?: boolean;
+  magazineCover?: boolean;
+  starMap?: boolean;
+  radioTuner?: boolean;
+  virtualRoom?: boolean;
 }
 
 export interface ThemeConfig {

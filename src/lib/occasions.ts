@@ -5,6 +5,7 @@ export interface OccasionTemplate {
   demoSlug: string;
   label: string;
   emoji: string;
+  signatureBadge: string;
   title: string;
   recipientName: string;
   senderName: string;
@@ -41,6 +42,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-love",
     label: "💌 အချစ်မေတ္တာစာလွှာ",
     emoji: "💌",
+    signatureBadge: "3D စာအိတ် + နှင်းဆီပန်းစည်း",
     title: "နှလုံးသားထဲက မေတ္တာစာလွှာ ✨",
     recipientName: "မေ",
     senderName: "ခန့်",
@@ -90,6 +92,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-birthday",
     label: "🎂 မွေးနေ့အမှတ်တရ",
     emoji: "🎂",
+    signatureBadge: "🎁 Blind Box + 🕹️ Gachapon + 🎂 ကိတ်",
     title: "ပျော်ရွှင်ဖွယ် မွေးနေ့လေး ဖြစ်ပါစေ 🎂",
     recipientName: "သော်တာ",
     senderName: "မင်းခန့်",
@@ -118,7 +121,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_ACOUSTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, cake: true, reasons: true, ourStory: false, memories: true, loveCounter: true, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, blindBox: true, cake: true, gachapon: true, reasons: true, ourStory: false, memories: true, loveCounter: true, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "မွေးနေ့စာလွှာ",
       reasons: "မွေးနေ့ဂုဏ်ပြုချက်",
@@ -140,6 +143,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-anniversary",
     label: "💍 ချစ်သူသက်တမ်းပြည့်",
     emoji: "💍",
+    signatureBadge: "📊 Year Wrapped + 🏠 3D အခန်း",
     title: "ချစ်သူသက်တမ်းပြည့် အမှတ်တရ ✨",
     recipientName: "မေ",
     senderName: "ခန့်",
@@ -167,7 +171,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_ROMANTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, yearWrapped: true, virtualRoom: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "နှစ်ပတ်လည်စာလွှာ",
       reasons: "ချစ်ရတဲ့အကြောင်း",
@@ -189,6 +193,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-valentine",
     label: "💖 ဗယ်လင်တိုင်းဒေး",
     emoji: "💖",
+    signatureBadge: "🕹️ Gachapon စက် + 🧾 Love ဘောက်ချာ",
     title: "Happy Valentine's Day 💖",
     recipientName: "မြတ်နိုး",
     senderName: "ဇွဲ",
@@ -215,7 +220,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_ROMANTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, gachapon: true, loveReceipt: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "ချစ်သူများနေ့စာလွှာ",
       reasons: "ချစ်ရတဲ့နှင်းဆီများ",
@@ -237,6 +242,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-proposal",
     label: "💐 လက်ထပ်ခွင့်တောင်းခြင်း",
     emoji: "💐",
+    signatureBadge: "🌌 ကြယ်စုံညမြေပုံ + 💍 လက်စွပ်ဘူး",
     title: "တစ်သက်လုံး လက်တွဲသွားချင်ပါတယ် 💐",
     recipientName: "ရတနာ",
     senderName: "သီဟ",
@@ -264,7 +270,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_ROMANTIC,
     themePreset: "golden-luxury",
-    toolsConfig: { letter: true, proposalRing: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, starMap: true, proposalRing: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "လက်ထပ်ခွင့်စာလွှာ",
       reasons: "လက်တွဲလိုရတဲ့အကြောင်း",
@@ -286,6 +292,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-apology",
     label: "🥺 တောင်းပန်စာ",
     emoji: "🥺",
+    signatureBadge: "📻 FM လှိုင်းညှိစက် + 🧾 တောင်းပန်ဘောက်ချာ",
     title: "စိတ်မဆိုးပါနဲ့တော့နော် 🥺",
     recipientName: "ချယ်ရီ",
     senderName: "ကောင်းထက်",
@@ -312,7 +319,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_SERENE,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, apologyMoment: true, reasons: true, ourStory: true, memories: true, loveCounter: false, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, radioTuner: true, loveReceipt: true, apologyMoment: true, reasons: true, ourStory: true, memories: true, loveCounter: false, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "တောင်းပန်စာလွှာ",
       reasons: "တန်ဖိုးထားရတဲ့အကြောင်း",
@@ -334,6 +341,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-graduation",
     label: "🎓 ဘွဲ့နှင်းသဘင်ဂုဏ်ပြု",
     emoji: "🎓",
+    signatureBadge: "📰 THE ICON မဂ္ဂဇင်းမျက်နှာဖုံး",
     title: "ဘွဲ့ရရှိခြင်းအတွက် ဂုဏ်ယူပါတယ် 🎓",
     recipientName: "စုမြတ်",
     senderName: "ညီမလေး ယွန်း",
@@ -361,7 +369,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_SERENE,
     themePreset: "golden-luxury",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, magazineCover: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "ဂုဏ်ပြုစာလွှာ",
       reasons: "ဂုဏ်ယူရတဲ့အကြောင်း",
@@ -383,6 +391,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     demoSlug: "demo-friendship",
     label: "🤝 သူငယ်ချင်းအမှတ်တရ",
     emoji: "🤝",
+    signatureBadge: "📸 Photo Booth + 🏆 Bestie ဂိမ်း",
     title: "အချစ်ဆုံး သူငယ်ချင်းကြီးအတွက် 🤝",
     recipientName: "သဲသဲ",
     senderName: "ဖြိုး",
@@ -410,7 +419,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     musicUrl: TRACK_ACOUSTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, bestieQuiz: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, photoBooth: true, bestieQuiz: true, yearWrapped: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "သူငယ်ချင်းစာလွှာ",
       reasons: "Bestie ဖြစ်ရတဲ့အကြောင်း",

@@ -435,41 +435,81 @@ export default function GiftBuilder({
       {/* ================= STEP 2: 8 MOMENTS & MEDIA ================= */}
       {step === 2 && (
         <div className="space-y-5 animate-in fade-in max-h-[60vh] overflow-y-auto pr-1">
-          {/* Toggle checkboxes for the 8 moments */}
-          <div>
-            <label className="block text-xs font-bold text-[#7A1E2E] mb-2">
-              ထည့်သွင်းမည့် အဆင့် (၈) ဆင့် ရွေးချယ်ရန်
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { key: "letter", label: "💌 စာလွှာ" },
-                { key: "reasons", label: "💐 ပန်းစည်း" },
-                { key: "ourStory", label: "📖 ပုံပြင်စာအုပ်" },
-                { key: "memories", label: "📸 ဓာတ်ပုံများ" },
-                { key: "loveCounter", label: "📅 နေ့ရက်" },
-                { key: "ourPlaces", label: "🗺️ မြေပုံ" },
-                { key: "ourDreams", label: "🌬️ အိပ်မက်" },
-                { key: "ourSong", label: "🎵 သီချင်း" },
-                { key: "cake", label: "🎂 မွေးနေ့ကိတ်" },
-                { key: "bestieQuiz", label: "🏆 Bestie ဂိမ်း" },
-                { key: "apologyMoment", label: "🕊️ တောင်းပန်ကတ်" },
-                { key: "proposalRing", label: "💍 လက်စွပ်ဘူး" },
-              ].map((tool) => (
-                <label
-                  key={tool.key}
-                  className="flex items-center gap-2 p-2.5 rounded-xl border border-[#DFD3C3] bg-[#FAF7F2] text-xs font-semibold cursor-pointer"
-                >
-                  <input
-                    type="checkbox"
-                    checked={(tools as any)[tool.key]}
-                    onChange={(e) =>
-                      setTools((prev) => ({ ...prev, [tool.key]: e.target.checked }))
-                    }
-                    className="accent-[#7A1E2E]"
-                  />
-                  <span>{tool.label}</span>
-                </label>
-              ))}
+          {/* Toggle checkboxes for Classic + New Creative moments */}
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-bold text-[#7A1E2E] mb-2">
+                ✨ Creative အထူးဒီဇိုင်းများ (အသစ်ထပ်တိုး ၉ မျိုး)
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {[
+                  { key: "blindBox", label: "🎁 Blind Box" },
+                  { key: "gachapon", label: "🕹️ Gachapon စက်" },
+                  { key: "photoBooth", label: "📸 Photo Booth" },
+                  { key: "yearWrapped", label: "📊 Year Wrapped" },
+                  { key: "loveReceipt", label: "🧾 ဘောက်ချာ" },
+                  { key: "magazineCover", label: "📰 Magazine" },
+                  { key: "starMap", label: "🌌 ကြယ်မြေပုံ" },
+                  { key: "radioTuner", label: "📻 FM ရေဒီယို" },
+                  { key: "virtualRoom", label: "🏠 3D အခန်း" },
+                ].map((tool) => (
+                  <label
+                    key={tool.key}
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${
+                      (tools as any)[tool.key]
+                        ? "border-[#7A1E2E] bg-[#7A1E2E]/10 text-[#7A1E2E]"
+                        : "border-[#DFD3C3] bg-[#FAF7F2] text-[#3A2324]"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!!(tools as any)[tool.key]}
+                      onChange={(e) =>
+                        setTools((prev) => ({ ...prev, [tool.key]: e.target.checked }))
+                      }
+                      className="accent-[#7A1E2E]"
+                    />
+                    <span>{tool.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#7A1E2E] mb-2">
+                💌 မူလ 3D Diorama & Event အဆင့်များ
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { key: "letter", label: "💌 စာလွှာ" },
+                  { key: "reasons", label: "💐 ပန်းစည်း" },
+                  { key: "ourStory", label: "📖 ပုံပြင်စာအုပ်" },
+                  { key: "memories", label: "📸 ဓာတ်ပုံများ" },
+                  { key: "loveCounter", label: "📅 နေ့ရက်" },
+                  { key: "ourPlaces", label: "🗺️ မြေပုံ" },
+                  { key: "ourDreams", label: "🌬️ အိပ်မက်" },
+                  { key: "ourSong", label: "🎵 သီချင်း" },
+                  { key: "cake", label: "🎂 မွေးနေ့ကိတ်" },
+                  { key: "bestieQuiz", label: "🏆 Bestie ဂိမ်း" },
+                  { key: "apologyMoment", label: "🕊️ တောင်းပန်ကတ်" },
+                  { key: "proposalRing", label: "💍 လက်စွပ်ဘူး" },
+                ].map((tool) => (
+                  <label
+                    key={tool.key}
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#DFD3C3] bg-[#FAF7F2] text-xs font-semibold cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!!(tools as any)[tool.key]}
+                      onChange={(e) =>
+                        setTools((prev) => ({ ...prev, [tool.key]: e.target.checked }))
+                      }
+                      className="accent-[#7A1E2E]"
+                    />
+                    <span>{tool.label}</span>
+                  </label>
+                ))}
+              </div>
             </div>
           </div>
 
