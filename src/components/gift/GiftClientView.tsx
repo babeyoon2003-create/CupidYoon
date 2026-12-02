@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { Gift } from "@/types/database";
-import { fetchGiftBySlug, INITIAL_DEMO_GIFTS } from "@/lib/supabase";
+import { fetchGiftBySlug } from "@/lib/supabase";
+import { getDemoGiftBySlug } from "@/lib/occasions";
 import TeaserScreen from "@/components/gift/TeaserScreen";
 import FullGiftView from "@/components/gift/FullGiftView";
 import { Frown } from "lucide-react";
@@ -13,11 +14,7 @@ interface GiftClientViewProps {
 }
 
 function getDemoFallback(slug: string): Gift | null {
-  const s = slug.toLowerCase().trim();
-  if (s === "may" || s === "demo" || s === "koko") {
-    return INITIAL_DEMO_GIFTS[0];
-  }
-  return null;
+  return getDemoGiftBySlug(slug);
 }
 
 export default function GiftClientView({ slug }: GiftClientViewProps) {

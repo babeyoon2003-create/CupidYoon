@@ -253,6 +253,11 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
             </h3>
             <p className="text-[11px] text-[#6E5A5B] mb-4 leading-relaxed">
               {gift.teaser_headline || "စာအိတ်ကို ဖွင့်ကြည့်ရန် Passcode ထည့်ပါ"}
+              {gift.id.startsWith("demo-") && (
+                <span className="block mt-1 text-[#9E334B] font-semibold">
+                  (နမူနာ စမ်းသပ်ရန် Passcode: {gift.passcode})
+                </span>
+              )}
             </p>
 
             {/* 3D Glass PIN Slots */}

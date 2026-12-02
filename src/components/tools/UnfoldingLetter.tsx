@@ -6,12 +6,14 @@ interface UnfoldingLetterProps {
   recipientName: string;
   senderName: string;
   letterContent?: string;
+  eyebrowLabel?: string;
 }
 
 export default function UnfoldingLetter({
   recipientName,
   senderName,
   letterContent = "ဒီစာလေးကို အထူးအမှတ်တရအနေနဲ့ စကားလုံးတစ်လုံးချင်းစီကို ဖြည်းဖြည်းချင်း ဂရုတစိုက် ရေးသားပေးထားတာပါ။ အတူရှိခဲ့တဲ့ နေ့ရက်တိုင်းဟာ အလှပဆုံး လက်ဆောင်ပါပဲ 🤍",
+  eyebrowLabel = "သင့်အတွက် မေတ္တာစာလွှာ",
 }: UnfoldingLetterProps) {
   const firstChar = letterContent.charAt(0);
   const restText = letterContent.slice(1);
@@ -34,7 +36,7 @@ export default function UnfoldingLetter({
 
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9E334B]/10 text-[#9E334B] text-[11px] font-semibold mb-3">
-          <span>💌 သင့်အတွက် မေတ္တာစာလွှာ</span>
+          <span>💌 {eyebrowLabel}</span>
         </div>
 
         {/* Salutation */}

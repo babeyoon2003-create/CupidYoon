@@ -6,6 +6,7 @@ import { ArrowRight, RotateCcw } from "lucide-react";
 interface BouquetReasonsProps {
   reasons?: string[];
   recipientName: string;
+  headingLabel?: string;
 }
 
 const DEFAULT_REASONS = [
@@ -28,6 +29,7 @@ const ROSE_POSITIONS = [
 
 export default function BouquetReasons({
   reasons = DEFAULT_REASONS,
+  headingLabel = "ဘာကြောင့် အများကြီး ချစ်ရသလဲဆိုတော့...",
 }: BouquetReasonsProps) {
   const list = reasons && reasons.length > 0 ? reasons : DEFAULT_REASONS;
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -45,7 +47,7 @@ export default function BouquetReasons({
         💐 3D နှင်းဆီပန်းစည်း
       </div>
       <h2 className="text-xl md:text-2xl font-bold text-[#3A2324] mb-3 text-center leading-snug">
-        ဘာကြောင့် အများကြီး ချစ်ရသလဲဆိုတော့...
+        {headingLabel}
       </h2>
 
       {/* 3D Sculpted Pastel Rose Bouquet in Frosted Vellum */}

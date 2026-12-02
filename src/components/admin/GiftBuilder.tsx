@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Gift, EventType, ThemePreset, ToolsConfig, GiftPlace } from "@/types/database";
 import { saveGift, uploadMediaFile } from "@/lib/supabase";
 import { compressImage, compressVideo } from "@/lib/compression";
+import { OCCASION_LIST, OCCASION_TEMPLATES } from "@/lib/occasions";
 import {
   Sparkles,
   Upload,
@@ -110,6 +111,31 @@ export default function GiftBuilder({
   const [isSaved, setIsSaved] = useState(false);
   const [generatedLink, setGeneratedLink] = useState("");
   const [copied, setCopied] = useState(false);
+  const [templateNotice, setTemplateNotice] = useState("");
+
+  // Auto-apply pre-format templates when switching Event type
+  const handleEventChange = (newEvent: EventType) => {
+    setEventType(newEvent);
+    if (newEvent === "custom") return;
+
+    const tpl = OCCASION_TEMPLATES[newEvent];
+    if (!tpl) return;
+
+    setTitle(tpl.title);
+    setRecipientName(tpl.recipientName);
+    setSenderName(tpl.senderName);
+    setLoveStartDate(tpl.loveStartDate);
+    setThemePreset(tpl.themePreset);
+    setTools(tpl.toolsConfig);
+    setLetterContent(tpl.letterContent);
+    setReasonsText(tpl.reasonsList.join("\n"));
+    setStoryText(tpl.ourStory.join("\n"));
+    setPlacesText(tpl.places.map((p) => `${p.name} | ${p.note}`).join("\n"));
+    setDreamsText(tpl.ourDreams.join("\n"));
+    setTeaserHeadline(tpl.teaserHeadline);
+    setTemplateNotice(`✨ "${tpl.label}" အတွက် Pre-format စာသားများ အလိုအလျောက် ပြောင်းလဲပေးပြီးပါပြီ`);
+    setTimeout(() => setTemplateNotice(""), 4000);
+  };
 
   // Handle Photo Upload (10~15 photos, client-side WebP compression)
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -348,14 +374,14 @@ export default function GiftBuilder({
               </label>
               <select
                 value={eventType}
-                onChange={(e) => setEventType(e.target.value as EventType)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm outline-none"
+                onChange={(e) => handleEventChange(e.target.value as EventType)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#D8C9B8] bg-[#FAF7F2] text-sm outline-none focus:ring-2 focus:ring-[#9E334B]"
               >
-                <option value="anniversary">ချစ်သူသက်တမ်းပြည့် 💍</option>
-                <option value="birthday">မွေးနေ့အမှတ်တရ 🎂</option>
-                <option value="valentine">ဗယ်လင်တိုင်းဒေး 💖</option>
-                <option value="apology">တောင်းပန်စာ 🥺</option>
-                <option value="proposal">လက်ထပ်ခွင့်တောင်းခြင်း 💐</option>
+                {OCCASION_LIST.map((occ) => (
+                  <option key={occ.eventType} value={occ.eventType}>
+                    {occ.label}
+                  </option>
+                ))}
               </select>
             </div>
             <div>
@@ -370,6 +396,12 @@ export default function GiftBuilder({
               />
             </div>
           </div>
+
+          {templateNotice && (
+            <div className="p-2.5 rounded-xl bg-[#9E334B]/10 border border-[#9E334B]/25 text-[#9E334B] text-[11px] font-semibold text-center animate-in fade-in">
+              {templateNotice}
+            </div>
+          )}
 
           <div>
             <label className="block text-xs font-semibold text-[#5C4938] mb-1.5">

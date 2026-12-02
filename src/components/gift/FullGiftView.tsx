@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { Gift } from "@/types/database";
+import { OCCASION_TEMPLATES } from "@/lib/occasions";
 import VinylPlayer from "@/components/tools/VinylPlayer";
 import LoveCounter from "@/components/tools/LoveCounter";
 import UnfoldingLetter from "@/components/tools/UnfoldingLetter";
@@ -34,40 +35,44 @@ interface MomentItem {
 
 export default function FullGiftView({ gift }: FullGiftViewProps) {
   const { tools_config } = gift;
+  const tpl =
+    gift.event_type && gift.event_type !== "custom"
+      ? OCCASION_TEMPLATES[gift.event_type]
+      : OCCASION_TEMPLATES.anniversary;
 
   const moments: MomentItem[] = useMemo(() => {
     const list: MomentItem[] = [];
 
     if (tools_config?.letter !== false) {
-      list.push({ id: "letter", title: "မေတ္တာစာလွှာ", subtitle: "နှလုံးသားထဲက စကားလုံးများ", icon: "💌" });
+      list.push({ id: "letter", title: tpl.momentLabels.letter, subtitle: "နှလုံးသားထဲက စကားလုံးများ", icon: "💌" });
     }
     if (tools_config?.reasons !== false) {
-      list.push({ id: "reasons", title: "ချစ်ရတဲ့အကြောင်း", subtitle: "3D နှင်းဆီပန်းစည်း", icon: "💐" });
+      list.push({ id: "reasons", title: tpl.momentLabels.reasons, subtitle: "3D နှင်းဆီပန်းစည်း", icon: "💐" });
     }
     if (tools_config?.ourStory !== false) {
-      list.push({ id: "story", title: "တို့နှစ်ယောက်ပုံပြင်", subtitle: "Pop-up ပုံပြင်စာအုပ်", icon: "📖" });
+      list.push({ id: "story", title: tpl.momentLabels.story, subtitle: "Pop-up ပုံပြင်စာအုပ်", icon: "📖" });
     }
     if (tools_config?.memories !== false && gift.photos && gift.photos.length > 0) {
       list.push({ id: "photos", title: "အမှတ်တရဓာတ်ပုံ", subtitle: "မှန်သား Polaroid ပုံများ", icon: "📸" });
     }
     if (tools_config?.loveCounter !== false && gift.love_start_date) {
-      list.push({ id: "date", title: "တို့နှစ်ယောက်နေ့ရက်", subtitle: "3D အမှတ်တရ ပြက္ခဒိန်", icon: "📅" });
+      list.push({ id: "date", title: tpl.momentLabels.date, subtitle: "3D အမှတ်တရ ပြက္ခဒိန်", icon: "📅" });
     }
     if (tools_config?.ourPlaces !== false) {
       list.push({ id: "places", title: "အမှတ်တရနေရာများ", subtitle: "3D မြေပုံပေါ်က ခြေရာများ", icon: "🗺️" });
     }
     if (tools_config?.ourDreams !== false) {
-      list.push({ id: "dreams", title: "အနာဂတ်အိပ်မက်", subtitle: "တောက်ပသော Dandelion", icon: "🌬️" });
+      list.push({ id: "dreams", title: tpl.momentLabels.dreams, subtitle: "တောက်ပသော Dandelion", icon: "🌬️" });
     }
     if (tools_config?.ourSong !== false && gift.background_music_url) {
-      list.push({ id: "song", title: "တို့နှစ်ယောက်သီချင်း", subtitle: "Rose-Gold ဓာတ်ပြားစက်", icon: "🎵" });
+      list.push({ id: "song", title: "တို့သီချင်း", subtitle: "Rose-Gold ဓာတ်ပြားစက်", icon: "🎵" });
     }
     if (tools_config?.video && gift.video_url) {
       list.push({ id: "video", title: "အမှတ်တရဗီဒီယို", subtitle: "ဗီဒီယို ကြည့်ရှုရန်", icon: "🎬" });
     }
 
     return list;
-  }, [gift, tools_config]);
+  }, [gift, tools_config, tpl]);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [visitedIds, setVisitedIds] = useState<Record<string, boolean>>({
@@ -205,6 +210,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                 recipientName={gift.recipient_name}
                 senderName={gift.sender_name}
                 letterContent={gift.letter_content}
+                eyebrowLabel={tpl.momentLabels.letter}
               />
             )}
 
@@ -212,6 +218,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               <BouquetReasons
                 reasons={gift.reasons_list}
                 recipientName={gift.recipient_name}
+                headingLabel={tpl.momentLabels.reasons}
               />
             )}
 

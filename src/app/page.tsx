@@ -5,6 +5,7 @@ import {
   InteractiveTabletopShowcase,
   FaqAccordion,
 } from "@/components/landing/LandingShowcase";
+import { OCCASION_LIST } from "@/lib/occasions";
 
 export default function Home() {
   return (
@@ -204,26 +205,30 @@ export default function Home() {
           <div className="text-[11px] text-[#9E334B] font-semibold mb-2">
             မည်သည့် အချိန်အခါမျိုးအတွက်မဆို
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#3A2324] mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#3A2324] mb-3">
             အထူးနေ့ရက်တိုင်းအတွက် သင့်တော်သော လက်ဆောင်များ
           </h2>
-          <div className="flex flex-wrap justify-center gap-3">
-            {[
-              "💌 အချစ်မေတ္တာစာလွှာ",
-              "🎂 မွေးနေ့အမှတ်တရ",
-              "💍 ချစ်သူသက်တမ်းပြည့်",
-              "💖 ဗယ်လင်တိုင်းဒေး",
-              "💐 လက်ထပ်ခွင့်တောင်းခြင်း",
-              "🥺 တောင်းပန်စာ",
-              "🎓 ဘွဲ့နှင်းသဘင်ဂုဏ်ပြု",
-              "🤝 သူငယ်ချင်းအမှတ်တရ",
-            ].map((occ) => (
-              <span
-                key={occ}
-                className="px-4 py-2.5 rounded-full diorama-3d-card border border-white text-xs font-semibold text-[#5C3D42]"
+          <p className="text-xs md:text-sm text-[#6E5A5B] mb-8">
+            ကြိုက်နှစ်သက်ရာ ခေါင်းစဉ်ကို နှိပ်ပြီး သက်ဆိုင်ရာ နမူနာ စာလွှာကို တိုက်ရိုက် စမ်းကြည့်နိုင်ပါသည် ✨
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {OCCASION_LIST.map((occ) => (
+              <Link
+                key={occ.eventType}
+                href={`/${occ.demoSlug}`}
+                className="group p-4 rounded-[1.5rem] diorama-3d-card border border-white hover:border-[#9E334B] transition-all hover:-translate-y-1 flex flex-col items-center justify-between text-center gap-2"
               >
-                {occ}
-              </span>
+                <span className="text-3xl">{occ.emoji}</span>
+                <div>
+                  <div className="text-xs font-bold text-[#3A2324] group-hover:text-[#9E334B] transition">
+                    {occ.label.replace(occ.emoji, "").trim()}
+                  </div>
+                  <div className="text-[10px] text-[#8E6F73] mt-0.5 inline-flex items-center gap-1">
+                    <span>နမူနာ ကြည့်ရန်</span>
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>

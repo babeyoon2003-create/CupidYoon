@@ -1,4 +1,13 @@
-export type EventType = "birthday" | "anniversary" | "valentine" | "apology" | "proposal" | "custom";
+export type EventType =
+  | "love-letter"
+  | "birthday"
+  | "anniversary"
+  | "valentine"
+  | "proposal"
+  | "apology"
+  | "graduation"
+  | "friendship"
+  | "custom";
 
 export type ThemePreset =
   | "classic-bloom"
