@@ -377,7 +377,7 @@ export default function GiftBuilder({
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { id: "classic-bloom", name: "Classic စားပွဲခုံ 🌹" },
+                { id: "classic-bloom", name: "3D Tactile Diorama 🧸" },
                 { id: "starry-night", name: "ညကောင်းကင် 🌌" },
                 { id: "golden-luxury", name: "ရွှေရောင် Luxury ✨" },
               ].map((t) => (

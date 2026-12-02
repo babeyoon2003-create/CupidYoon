@@ -41,61 +41,92 @@ export default function TurntablePlayer({
       <audio ref={audioRef} src={musicUrl} loop preload="metadata" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-        {/* Left: Gold-Rimmed Vinyl Turntable */}
-        <div className="relative w-56 h-56 mx-auto rounded-3xl bg-[#1A110E] p-4 shadow-[0_24px_45px_-12px_rgba(26,17,14,0.45)] border-2 border-[#C9A461]/50 flex items-center justify-center">
-          <div
-            onClick={togglePlay}
-            className={`relative w-44 h-44 rounded-full bg-gradient-to-br from-[#191919] via-[#0c0c0c] to-[#1f1f1f] border-2 border-[#C9A461]/40 shadow-inner flex items-center justify-center cursor-pointer ${
-              isPlaying ? "animate-spin-slow" : ""
-            }`}
-          >
-            <div className="absolute inset-2 rounded-full border border-white/10" />
-            <div className="absolute inset-5 rounded-full border border-white/5" />
-            <div className="absolute inset-8 rounded-full border border-white/10" />
+        {/* Sleek Cream & Rose-Gold 3D Miniature Vinyl Turntable */}
+        <div
+          className="relative w-60 h-56 mx-auto rounded-[1.8rem] p-4 border-2 border-white flex items-center justify-between"
+          style={{
+            background: "linear-gradient(155deg, #FFFFFF 0%, #F7EAE2 65%, #EAD5CB 100%)",
+            boxShadow:
+              "0 26px 48px -12px rgba(105, 60, 62, 0.28), inset 0 3px 6px rgba(255,255,255,0.95), inset 0 -6px 12px rgba(185, 145, 135, 0.2)",
+          }}
+        >
+          {/* Rose-Gold Platter Ring & Vinyl Record */}
+          <div className="relative w-40 h-40 rounded-full rose-gold-metal p-1.5 flex items-center justify-center shadow-lg">
+            <div
+              onClick={togglePlay}
+              className={`relative w-full h-full rounded-full bg-gradient-to-br from-[#282223] via-[#120F10] to-[#221C1D] flex items-center justify-center cursor-pointer ${
+                isPlaying ? "animate-spin-slow" : ""
+              }`}
+            >
+              <div className="absolute inset-2 rounded-full border border-white/10" />
+              <div className="absolute inset-5 rounded-full border border-white/5" />
+              <div className="absolute inset-8 rounded-full border border-white/10" />
 
-            <div className="w-20 h-20 rounded-full cotton-paper border-2 border-[#C9A461] flex flex-col items-center justify-center text-center p-1.5 shadow">
-              <span className="text-[7px] text-[#7A1E2E] font-bold truncate max-w-[64px]">
-                {recipientName} အတွက်
-              </span>
-              <span className="text-sm my-0.5">🌹</span>
-              <span className="text-[6px] text-[#6E5A47] truncate max-w-[64px]">
-                {senderName} ရွေးချယ်မှု
-              </span>
-              <div className="w-2 h-2 rounded-full bg-[#1A110E] mt-0.5" />
+              {/* Center Blush Label */}
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FFF5F7] to-[#F4CBD3] border-2 border-[#DFA495] flex flex-col items-center justify-center text-center p-1 shadow">
+                <span className="text-[7px] text-[#9E334B] font-bold truncate max-w-[54px]">
+                  {recipientName}
+                </span>
+                <span className="text-xs">🌹</span>
+                <div className="w-2 h-2 rounded-full rose-gold-metal mt-0.5" />
+              </div>
             </div>
           </div>
 
-          <div
-            className={`absolute top-4 right-4 origin-top-right transition-transform duration-500 pointer-events-none ${
-              isPlaying ? "rotate-[22deg]" : "rotate-0"
-            }`}
-          >
-            <div className="w-4 h-4 rounded-full bg-[#C9A461] border-2 border-[#8F6D32] shadow" />
-            <div className="w-1 h-24 bg-gradient-to-b from-[#D9B87A] to-[#9E7B3B] mx-auto -mt-1 rounded-full shadow" />
-            <div className="w-3 h-4 bg-[#7A1E2E] mx-auto -mt-1 rounded-sm" />
+          {/* Right Control Deck: Rose-Gold Tonearm, Knob & Pitch Slider */}
+          <div className="h-full flex flex-col items-center justify-between py-2 pr-1">
+            {/* Rose-Gold Tonearm Pivot */}
+            <div className="relative">
+              <div className="w-6 h-6 rounded-full rose-gold-metal border border-white flex items-center justify-center">
+                <div className="w-2 h-2 rounded-full bg-[#FFF5F0]" />
+              </div>
+              <div
+                className={`absolute top-3 right-2.5 origin-top transition-transform duration-500 pointer-events-none ${
+                  isPlaying ? "rotate-[28deg]" : "rotate-0"
+                }`}
+              >
+                <div className="w-1.5 h-20 rounded-full rose-gold-metal" />
+                <div className="w-3 h-4 bg-[#9E334B] rounded-sm -ml-[3px] -mt-1" />
+              </div>
+            </div>
+
+            {/* 3D Pitch Slider & Knob */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-2 h-12 rounded-full bg-[#E5D2CB] shadow-inner relative flex items-center justify-center">
+                <div
+                  className={`w-4 h-2.5 rounded-sm rose-gold-metal transition-all duration-500 ${
+                    isPlaying ? "-translate-y-3" : "translate-y-3"
+                  }`}
+                />
+              </div>
+              <div className="w-5 h-5 rounded-full rose-gold-metal border border-white" />
+            </div>
           </div>
         </div>
 
-        {/* Right: Cotton Paper Song Card */}
-        <div className="cotton-paper rounded-2xl p-6 border border-[#DFD3C3] text-center md:text-left">
-          <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+        {/* Right: 3D Ceramic Song Card */}
+        <div className="diorama-3d-card rounded-[1.8rem] p-6 border-2 border-white text-center md:text-left">
+          <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
             {recipientName} အတွက် သီချင်းလက်ဆောင်
           </div>
-          <h3 className="text-xl font-bold text-[#1A110E] mb-1">
+          <h3 className="text-xl font-bold text-[#3A2324] mb-1">
             တို့နှစ်ယောက်ရဲ့ သီချင်း 🎵
           </h3>
-          <p className="text-xs text-[#6E5A47] mb-4 leading-relaxed">
+          <p className="text-xs text-[#6E5A5B] mb-4 leading-relaxed">
             &ldquo;စကားလုံးတွေနဲ့ မပြောနိုင်တဲ့ ခံစားချက်တွေကို သီချင်းလေးက ပြောပြပေးပါလိမ့်မယ်&rdquo;
           </p>
 
-          <div className="text-[11px] text-[#8B735B] mb-5 flex items-center justify-center md:justify-start gap-1.5">
-            <Music className="w-3.5 h-3.5 text-[#7A1E2E]" />
+          <div className="text-[11px] text-[#8E6F73] mb-5 flex items-center justify-center md:justify-start gap-1.5">
+            <Music className="w-3.5 h-3.5 text-[#9E334B]" />
             <span>{senderName} ရွေးချယ်ပေးထားသော သီချင်း</span>
           </div>
 
           <button
             onClick={togglePlay}
-            className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-lg active:scale-95 transition cursor-pointer"
+            className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-white text-xs font-bold shadow-lg active:scale-95 transition cursor-pointer"
+            style={{
+              background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+            }}
           >
             {isPlaying ? (
               <>

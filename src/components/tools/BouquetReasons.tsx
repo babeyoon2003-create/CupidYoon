@@ -17,13 +17,13 @@ const DEFAULT_REASONS = [
 ];
 
 const ROSE_POSITIONS = [
-  { x: 0, y: -12, scale: 1.08, color: "#9F1D35", inner: "#D45D73", rot: -4 },
-  { x: -34, y: 4, scale: 0.95, color: "#E899A8", inner: "#F7CFD6", rot: -18 },
-  { x: 34, y: 6, scale: 0.96, color: "#B82942", inner: "#E57A8D", rot: 16 },
-  { x: -18, y: -32, scale: 0.88, color: "#F2C6CE", inner: "#FFF1F3", rot: -10 },
-  { x: 22, y: -28, scale: 0.9, color: "#7A1E2E", inner: "#C1475B", rot: 12 },
-  { x: -46, y: -16, scale: 0.84, color: "#C9485E", inner: "#F4A4B2", rot: -26 },
-  { x: 46, y: -14, scale: 0.84, color: "#E8A5B2", inner: "#FCE6EA", rot: 25 },
+  { x: 0, y: -14, scale: 1.12, grad: "roseGradDeep", rot: -4 },
+  { x: -36, y: 4, scale: 0.96, grad: "roseGradBlush", rot: -18 },
+  { x: 36, y: 6, scale: 0.96, grad: "roseGradCream", rot: 16 },
+  { x: -18, y: -36, scale: 0.88, grad: "roseGradCream", rot: -10 },
+  { x: 22, y: -32, scale: 0.9, grad: "roseGradDeep", rot: 12 },
+  { x: -48, y: -16, scale: 0.84, grad: "roseGradBlush", rot: -26 },
+  { x: 48, y: -14, scale: 0.84, grad: "roseGradDeep", rot: 25 },
 ];
 
 export default function BouquetReasons({
@@ -36,76 +36,123 @@ export default function BouquetReasons({
   const isLast = currentIdx >= list.length - 1;
 
   const handleNextReason = () => {
-    if (isLast) {
-      setCurrentIdx(0);
-    } else {
-      setCurrentIdx((prev) => prev + 1);
-    }
+    setCurrentIdx((prev) => (isLast ? 0 : prev + 1));
   };
 
   return (
     <div className="w-full max-w-md mx-auto flex flex-col items-center px-3 select-none">
-      {/* Eyebrow */}
-      <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
-        ချစ်ရတဲ့ အကြောင်းပြချက် ပန်းစည်း
+      <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
+        💐 3D နှင်းဆီပန်းစည်း
       </div>
-      <h2 className="text-xl md:text-2xl font-bold text-[#1A110E] mb-4 text-center leading-snug">
+      <h2 className="text-xl md:text-2xl font-bold text-[#3A2324] mb-3 text-center leading-snug">
         ဘာကြောင့် အများကြီး ချစ်ရသလဲဆိုတော့...
       </h2>
 
-      {/* Tactile Kraft-Paper Rose Bouquet */}
-      <div className="relative w-56 h-52 flex items-center justify-center mb-3">
-        <svg viewBox="0 0 220 210" className="w-full h-full drop-shadow-xl overflow-visible">
-          <ellipse cx="75" cy="85" rx="18" ry="34" transform="rotate(-32 75 85)" fill="#627860" />
-          <ellipse cx="145" cy="85" rx="18" ry="34" transform="rotate(32 145 85)" fill="#566C54" />
-          <ellipse cx="110" cy="60" rx="16" ry="32" fill="#6F866D" />
+      {/* 3D Sculpted Pastel Rose Bouquet in Frosted Vellum */}
+      <div className="relative w-60 h-56 flex items-center justify-center mb-2 animate-float-gentle">
+        <svg viewBox="0 0 240 220" className="w-full h-full overflow-visible">
+          <defs>
+            <filter id="soft3dShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#7A3A46" floodOpacity="0.22" />
+            </filter>
+            <radialGradient id="roseGradDeep" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#F5B8C4" />
+              <stop offset="55%" stopColor="#D67C90" />
+              <stop offset="100%" stopColor="#A6465C" />
+            </radialGradient>
+            <radialGradient id="roseGradBlush" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFF0F3" />
+              <stop offset="55%" stopColor="#F2C2CB" />
+              <stop offset="100%" stopColor="#D4929F" />
+            </radialGradient>
+            <radialGradient id="roseGradCream" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="60%" stopColor="#F7ECE4" />
+              <stop offset="100%" stopColor="#DFCBBF" />
+            </radialGradient>
+            <linearGradient id="vellumCone" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
+              <stop offset="60%" stopColor="#F4EAE5" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#E4D2CC" stopOpacity="0.82" />
+            </linearGradient>
+            <linearGradient id="satinBow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FCE4E8" />
+              <stop offset="50%" stopColor="#E6B3BD" />
+              <stop offset="100%" stopColor="#C98D99" />
+            </linearGradient>
+          </defs>
 
+          {/* Back Translucent Vellum Fan */}
+          <polygon
+            points="120,20 48,108 192,108"
+            fill="url(#vellumCone)"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            filter="url(#soft3dShadow)"
+          />
+
+          {/* Sculpted Sage Leaves */}
+          <ellipse cx="72" cy="86" rx="18" ry="34" transform="rotate(-35 72 86)" fill="#9EB6A0" />
+          <ellipse cx="168" cy="86" rx="18" ry="34" transform="rotate(35 168 86)" fill="#8FA891" />
+          <ellipse cx="120" cy="54" rx="16" ry="30" fill="#ABC2AD" />
+
+          {/* 3D Sculpted Blooming Roses */}
           {ROSE_POSITIONS.slice(0, visibleRoses).map((rose, i) => (
             <g
               key={i}
-              transform={`translate(${110 + rose.x}, ${88 + rose.y}) scale(${rose.scale}) rotate(${rose.rot})`}
+              transform={`translate(${120 + rose.x}, ${94 + rose.y}) scale(${rose.scale}) rotate(${rose.rot})`}
+              filter="url(#soft3dShadow)"
               className="transition-all duration-500 origin-center"
             >
-              <circle cx="0" cy="0" r="21" fill={rose.color} />
-              <circle cx="-5" cy="-4" r="14" fill={rose.inner} opacity="0.55" />
+              <circle cx="0" cy="0" r="22" fill={`url(#${rose.grad})`} />
+              {/* Sculpted Spiral Petals */}
               <path
-                d="M-10,-2 C-8,-12 8,-12 10,-2 C12,8 -4,12 -10,4 C-13,0 -8,-8 0,-8 C6,-8 8,-2 3,3 C-1,6 -6,3 -4,-2"
+                d="M-12,-2 C-10,-14 10,-14 12,-2 C14,10 -5,14 -12,5 C-15,0 -9,-10 0,-10 C8,-10 10,-2 4,4 C-1,8 -7,4 -5,-2"
                 fill="none"
-                stroke="#FFF7F8"
-                strokeOpacity="0.65"
-                strokeWidth="1.6"
+                stroke="#FFFFFF"
+                strokeOpacity="0.72"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
+              <ellipse cx="-6" cy="-8" rx="6" ry="3" fill="#FFFFFF" fillOpacity="0.35" transform="rotate(-25 -6 -8)" />
             </g>
           ))}
 
-          <polygon points="56,96 164,96 124,195 96,195" fill="#C9A882" />
-          <polygon points="56,96 112,114 96,195" fill="#B8946E" opacity="0.8" />
-          <polygon points="164,96 112,114 124,195" fill="#D5B792" opacity="0.9" />
+          {/* Frosted Vellum Front Cone Wrap */}
+          <g filter="url(#soft3dShadow)">
+            <polygon points="56,104 184,104 134,208 106,208" fill="url(#vellumCone)" stroke="#FFFFFF" strokeWidth="1.5" />
+            <polygon points="56,104 122,126 106,208" fill="#FFFFFF" fillOpacity="0.28" />
+          </g>
 
-          <rect x="92" y="138" width="36" height="8" rx="3" fill="#7A1E2E" />
-          <path d="M108,142 C92,130 82,146 104,146 Z" fill="#922638" />
-          <path d="M112,142 C128,130 138,146 116,146 Z" fill="#922638" />
-          <path d="M106,145 L98,172 L106,167 Z" fill="#631523" />
-          <path d="M114,145 L122,172 L114,167 Z" fill="#631523" />
+          {/* Sculpted Satin Blush Ribbon Bow */}
+          <g transform="translate(120, 152)" filter="url(#soft3dShadow)">
+            <path d="M-4,0 C-28,-16 -34,12 -4,6 Z" fill="url(#satinBow)" stroke="#FFFFFF" strokeWidth="0.8" />
+            <path d="M4,0 C28,-16 34,12 4,6 Z" fill="url(#satinBow)" stroke="#FFFFFF" strokeWidth="0.8" />
+            <path d="M-4,6 L-14,36 L-3,30 Z" fill="url(#satinBow)" />
+            <path d="M4,6 L14,36 L3,30 Z" fill="url(#satinBow)" />
+            <rect x="-7" y="-5" width="14" height="12" rx="5" fill="url(#satinBow)" stroke="#FFFFFF" strokeWidth="1" />
+          </g>
         </svg>
       </div>
 
-      {/* Tied Cream Gift Tag Card */}
-      <div className="relative w-full cotton-paper rounded-2xl p-5 border border-[#DFD3C3] text-center">
-        <div className="w-3 h-3 rounded-full bg-[#EFE8DC] border border-[#C9A461] mx-auto -mt-2 mb-2 shadow-inner" />
+      {/* 3D Frosted Gift Tag Card */}
+      <div className="relative w-full diorama-3d-card rounded-[1.8rem] p-5 border-2 border-white text-center">
+        <div className="w-3.5 h-3.5 rounded-full rose-gold-metal mx-auto -mt-2 mb-2" />
 
-        <div className="text-[11px] font-mono text-[#8B735B] mb-2">
+        <div className="text-[11px] font-mono text-[#9E334B] font-semibold mb-2">
           အကြောင်းပြချက် {currentIdx + 1} / {list.length}
         </div>
 
-        <p className="text-sm md:text-base font-medium text-[#1A110E] leading-relaxed min-h-[64px] flex items-center justify-center px-1">
+        <p className="text-sm md:text-base font-medium text-[#3A2324] leading-relaxed min-h-[60px] flex items-center justify-center px-1">
           &ldquo;{list[currentIdx]}&rdquo;
         </p>
 
         <button
           onClick={handleNextReason}
-          className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md active:scale-95 transition cursor-pointer"
+          className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-white text-xs font-bold shadow-lg active:scale-95 transition cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+          }}
         >
           {isLast ? (
             <>

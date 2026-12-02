@@ -5,15 +5,15 @@
   --font-serif: var(--font-cormorant), var(--font-myanmar), Georgia, serif;
   --font-script: var(--font-great-vibes), var(--font-myanmar), cursive;
 
-  --color-parchment: #FAF7F2;
-  --color-parchment-deep: #F3EDE2;
-  --color-espresso: #1A110E;
+  --color-parchment: #FBF6F0;
+  --color-parchment-deep: #F3E8DC;
+  --color-espresso: #3A2324;
   --color-mahogany: #2B1B17;
-  --color-burgundy: #7A1E2E;
-  --color-burgundy-dark: #5B1320;
-  --color-champagne: #E8D5B5;
-  --color-gold-brass: #C9A461;
-  --color-sage-cloth: #7D8E79;
+  --color-burgundy: #9E334B;
+  --color-burgundy-dark: #7A2136;
+  --color-champagne: #F4D8CE;
+  --color-gold-brass: #D89B8B;
+  --color-sage-cloth: #829A81;
 }
 
 :root {
@@ -28,60 +28,73 @@
   font-family: var(--font-cormorant), var(--font-myanmar), Georgia, serif;
 }
 
-/* Tactile Cotton Paper Texture */
-.cotton-paper {
-  background-color: #FCF9F2;
-  background-image:
-    radial-gradient(rgba(122, 30, 46, 0.025) 1px, transparent 0),
-    radial-gradient(rgba(139, 107, 74, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
-  box-shadow:
-    0 20px 50px -15px rgba(26, 17, 14, 0.28),
-    0 2px 10px rgba(26, 17, 14, 0.08),
-    inset 0 0 40px rgba(214, 195, 165, 0.25);
+/* Silky Pastel Cream 3D Diorama Surface */
+.diorama-silk,
+.linen-table {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(246, 210, 215, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #FBF6F0 0%, #F4E9DF 100%);
 }
 
-/* Dusty-Rose Diagonal Striped Envelope Liner */
+/* Soft 3D Sculpted Ceramic / Plush Card */
+.diorama-3d-card,
+.cotton-paper {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(251, 243, 236, 0.92) 100%);
+  box-shadow:
+    0 24px 48px -14px rgba(110, 65, 68, 0.22),
+    0 8px 18px -6px rgba(110, 65, 68, 0.1),
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -6px 14px rgba(205, 165, 160, 0.16);
+}
+
+/* Frosted Glass Polaroid / Card */
+.diorama-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 248, 246, 0.45) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 22px 44px -12px rgba(95, 55, 60, 0.22),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+
+/* Plump 3D Blush Clay Envelope Surface */
+.diorama-blush-3d {
+  background: linear-gradient(150deg, #FCE3E7 0%, #F5C7CF 55%, #EBACB7 100%);
+  box-shadow:
+    0 26px 50px -12px rgba(140, 65, 80, 0.34),
+    inset 0 4px 10px rgba(255, 255, 255, 0.78),
+    inset 0 -8px 18px rgba(175, 95, 110, 0.28);
+}
+
+/* Rose-Gold Metallic Accent */
+.rose-gold-metal {
+  background: linear-gradient(135deg, #F7DFD6 0%, #DFA495 45%, #B87667 100%);
+  box-shadow:
+    0 6px 14px rgba(160, 95, 85, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+/* Rose-Blush Envelope Interior Liner */
 .envelope-liner-stripes {
-  background-color: #F6E6E8;
+  background-color: #FDF0F2;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(190, 118, 130, 0.16),
-    rgba(190, 118, 130, 0.16) 8px,
+    rgba(218, 130, 148, 0.14),
+    rgba(218, 130, 148, 0.14) 8px,
     transparent 8px,
     transparent 16px
   );
 }
 
-/* Linen Tabletop Texture */
-.linen-table {
-  background-color: #EFE8DC;
-  background-image:
-    linear-gradient(90deg, rgba(160, 140, 115, 0.06) 1px, transparent 1px),
-    linear-gradient(rgba(160, 140, 115, 0.06) 1px, transparent 1px);
-  background-size: 6px 6px;
-}
-
 /* Custom Romantic Animations */
-@keyframes flame-flicker {
+@keyframes float-gentle {
   0%, 100% {
-    transform: scale(1) rotate(-1deg);
-    opacity: 0.95;
-    filter: drop-shadow(0 0 10px #fbbf24) drop-shadow(0 0 20px #f97316);
-  }
-  25% {
-    transform: scale(1.08, 0.92) rotate(2deg);
-    opacity: 1;
-    filter: drop-shadow(0 0 14px #fbbf24) drop-shadow(0 0 25px #f97316);
+    transform: translateY(0px);
   }
   50% {
-    transform: scale(0.94, 1.06) rotate(-2deg);
-    opacity: 0.9;
-  }
-  75% {
-    transform: scale(1.04, 0.98) rotate(1deg);
-    opacity: 0.98;
+    transform: translateY(-7px);
   }
 }
 
@@ -96,21 +109,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 18px rgba(122, 30, 46, 0.35), 0 0 36px rgba(201, 164, 97, 0.2);
+    box-shadow: 0 10px 24px rgba(176, 72, 95, 0.38), 0 0 0 0 rgba(235, 160, 175, 0.45);
   }
   50% {
-    box-shadow: 0 0 28px rgba(122, 30, 46, 0.6), 0 0 50px rgba(201, 164, 97, 0.35);
-  }
-}
-
-@keyframes lantern-ascend {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-800px) scale(0.2) translateX(40px);
-    opacity: 0;
+    box-shadow: 0 14px 32px rgba(176, 72, 95, 0.52), 0 0 0 10px rgba(235, 160, 175, 0);
   }
 }
 
@@ -125,8 +127,8 @@
   }
 }
 
-.animate-flame {
-  animation: flame-flicker 1.2s infinite ease-in-out;
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
 }
 
 .animate-spin-slow {
@@ -141,21 +143,6 @@
   animation: seed-drift 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-}
-
-.glass-panel-dark {
-  background: rgba(26, 17, 14, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(232, 213, 181, 0.16);
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -165,9 +152,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(122, 30, 46, 0.25);
+  background: rgba(158, 51, 75, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(122, 30, 46, 0.5);
+  background: rgba(158, 51, 75, 0.5);
 }

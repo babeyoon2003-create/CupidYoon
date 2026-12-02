@@ -13,7 +13,7 @@ const DEFAULT_PLACES: GiftPlace[] = [
   {
     id: "pl-1",
     name: "ပထမဆုံး ဆုံတွေ့ခဲ့တဲ့ ကော်ဖီဆိုင်",
-    date: "မေ ၁၈၊ ၂၀၂၂",
+    date: "မေ ၁၈၊ ၂၀၂၁",
     note: "မိုးဖွဲဖွဲလေးရွာနေတဲ့ ညနေခင်းမှာ စကားတွေ အကြာကြီး ပြောဖြစ်ခဲ့ကြတဲ့ နေရာလေး ☕",
     x: 28,
     y: 38,
@@ -21,7 +21,7 @@ const DEFAULT_PLACES: GiftPlace[] = [
   {
     id: "pl-2",
     name: "အင်းလျားကန်ဘောင် ညနေခင်း",
-    date: "ဩဂုတ် ၁၂၊ ၂၀၂၃",
+    date: "ဩဂုတ် ၁၂၊ ၂၀၂၂",
     note: "နေဝင်ချိန်ကို အတူကြည့်ရင်း လက်ချင်းဆက်တွဲခဲ့ကြတဲ့ အမှတ်တရ 🌅",
     x: 56,
     y: 58,
@@ -47,59 +47,60 @@ export default function OurPlacesMap({
   return (
     <div className="w-full max-w-md mx-auto px-3 select-none">
       <div className="text-center mb-3">
-        <div className="text-[11px] text-[#7A1E2E] font-semibold mb-0.5">
-          အမှတ်တရ နေရာများ 🗺️
+        <div className="text-[11px] text-[#9E334B] font-semibold mb-0.5">
+          🗺️ 3D အမှတ်တရ မြေပုံ
         </div>
-        <h2 className="text-xl md:text-2xl font-bold text-[#1A110E]">
+        <h2 className="text-xl md:text-2xl font-bold text-[#3A2324]">
           {recipientName} နဲ့အတူ ခြေရာချခဲ့ဖူးတဲ့ နေရာများ
         </h2>
       </div>
 
-      {/* Folded Antique Parchment Map */}
-      <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#C9B79C] shadow-[0_24px_45px_-12px_rgba(26,17,14,0.35)] bg-[#EFE4D1]">
-        {/* Fold Crease Lines */}
-        <div className="absolute inset-y-0 left-1/3 w-px bg-[#1A110E]/10 shadow-[1px_0_4px_rgba(26,17,14,0.1)] pointer-events-none z-10" />
-        <div className="absolute inset-y-0 left-2/3 w-px bg-[#1A110E]/10 shadow-[1px_0_4px_rgba(26,17,14,0.1)] pointer-events-none z-10" />
-        <div className="absolute inset-x-0 top-1/2 h-px bg-[#1A110E]/10 pointer-events-none z-10" />
-
-        {/* Subtle Cartography Grid & Dotted Route SVG */}
-        <svg viewBox="0 0 400 300" className="w-full h-full opacity-75">
+      {/* 3D Sculpted Cream & Rose-Gold Map Board */}
+      <div className="relative w-full aspect-[4/3] rounded-[1.8rem] overflow-hidden border-2 border-white diorama-3d-card">
+        <svg viewBox="0 0 400 300" className="w-full h-full">
           <defs>
-            <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#CBB799" strokeWidth="0.6" />
-            </pattern>
+            <linearGradient id="terrain3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFF7F2" />
+              <stop offset="100%" stopColor="#F2DFD8" />
+            </linearGradient>
+            <filter id="islandShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#B88488" floodOpacity="0.25" />
+            </filter>
           </defs>
-          <rect width="400" height="300" fill="url(#mapGrid)" />
 
-          {/* Decorative Landmass Contours */}
+          <rect width="400" height="300" fill="#F9EFEA" />
+
+          {/* Soft 3D Raised Landmass Diorama */}
           <path
             d="M35,85 Q95,45 155,95 T280,80 T365,140 L350,240 Q250,265 160,220 T45,235 Z"
-            fill="#E3D2B7"
-            stroke="#C2AC8C"
-            strokeWidth="1.2"
+            fill="url(#terrain3d)"
+            stroke="#FFFFFF"
+            strokeWidth="2.5"
+            filter="url(#islandShadow)"
           />
 
-          {/* Dashed Journey Path Connecting Pins */}
+          {/* Dashed Journey Path */}
           {list.length > 1 && (
             <polyline
               fill="none"
-              stroke="#7A1E2E"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              strokeOpacity="0.6"
+              stroke="#B84A62"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              strokeOpacity="0.65"
+              strokeLinecap="round"
               points={list.map((p) => `${p.x * 4},${p.y * 3}`).join(" ")}
             />
           )}
         </svg>
 
-        {/* Antique Brass Compass (Bottom Right) */}
-        <div className="absolute bottom-3 right-3 w-12 h-12 rounded-full bg-gradient-to-br from-[#DFC07C] via-[#C9A461] to-[#8F6D32] p-0.5 shadow-lg border border-[#745622] flex items-center justify-center z-10 pointer-events-none">
-          <div className="w-full h-full rounded-full bg-[#FAF5EC] flex items-center justify-center">
-            <Compass className="w-6 h-6 text-[#7A1E2E]" />
+        {/* 3D Rose-Gold Compass */}
+        <div className="absolute bottom-3 right-3 w-12 h-12 rounded-full rose-gold-metal p-0.5 shadow-lg border border-white flex items-center justify-center z-10 pointer-events-none">
+          <div className="w-full h-full rounded-full bg-[#FFF9F6] flex items-center justify-center">
+            <Compass className="w-6 h-6 text-[#9E334B]" />
           </div>
         </div>
 
-        {/* Interactive Pins */}
+        {/* 3D Interactive Pins */}
         {list.map((place, idx) => {
           const isSelected = place.id === activePlace?.id;
           return (
@@ -107,21 +108,21 @@ export default function OurPlacesMap({
               key={place.id}
               onClick={() => setSelectedId(place.id)}
               style={{ left: `${place.x}%`, top: `${place.y}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-full z-20 transition-all cursor-pointer group ${
-                isSelected ? "scale-125" : "hover:scale-110 opacity-85"
+              className={`absolute -translate-x-1/2 -translate-y-full z-20 transition-all cursor-pointer ${
+                isSelected ? "scale-125" : "hover:scale-110 opacity-90"
               }`}
               title={place.name}
             >
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center shadow-lg border-2 ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center shadow-lg border-2 border-white ${
                   isSelected
-                    ? "bg-[#7A1E2E] text-[#FAF7F2] border-[#FAF7F2]"
-                    : "bg-[#FAF7F2] text-[#7A1E2E] border-[#7A1E2E]"
+                    ? "bg-gradient-to-br from-[#B84A62] to-[#8E2940] text-white"
+                    : "diorama-3d-card text-[#9E334B]"
                 }`}
               >
                 <MapPin className="w-4 h-4" />
               </div>
-              <span className="mt-0.5 block px-1.5 py-0.5 rounded bg-[#1A110E]/85 text-[#FAF7F2] text-[9px] font-bold whitespace-nowrap shadow">
+              <span className="mt-0.5 block px-2 py-0.5 rounded-full bg-[#3A2324]/85 text-white text-[9px] font-bold whitespace-nowrap shadow">
                 {idx + 1}
               </span>
             </button>
@@ -129,18 +130,18 @@ export default function OurPlacesMap({
         })}
       </div>
 
-      {/* Selected Place Detail Card */}
+      {/* Selected Place Frosted Card */}
       {activePlace && (
-        <div className="mt-3 cotton-paper rounded-2xl p-4 border border-[#DFD3C3] text-center animate-in fade-in">
+        <div className="mt-3 diorama-3d-card rounded-[1.5rem] p-4 border-2 border-white text-center animate-in fade-in">
           {activePlace.date && (
-            <span className="text-[10px] text-[#7A1E2E] font-semibold block mb-0.5">
+            <span className="text-[10px] text-[#9E334B] font-semibold block mb-0.5">
               {activePlace.date}
             </span>
           )}
-          <h3 className="text-sm md:text-base font-bold text-[#1A110E] mb-1">
+          <h3 className="text-sm md:text-base font-bold text-[#3A2324] mb-1">
             📍 {activePlace.name}
           </h3>
-          <p className="text-xs text-[#5C4938] leading-relaxed">
+          <p className="text-xs text-[#6E5A5B] leading-relaxed">
             {activePlace.note}
           </p>
         </div>

@@ -34,7 +34,7 @@ const MYANMAR_WEEKDAYS = [
 ];
 
 export default function LoveCounter({
-  startDate = "2022-11-23T00:00:00.000Z",
+  startDate = "2021-05-18T00:00:00.000Z",
   senderName,
   recipientName,
 }: LoveCounterProps) {
@@ -97,22 +97,27 @@ export default function LoveCounter({
 
   return (
     <div className="w-full max-w-sm mx-auto px-3 select-none">
-      {/* Brass Clip at Top */}
-      <div className="relative z-10 w-16 h-6 mx-auto -mb-3 rounded-t-lg bg-gradient-to-b from-[#DFC07C] via-[#C9A461] to-[#9E7B3B] border border-[#8A682B] shadow-md flex items-center justify-center">
-        <div className="w-8 h-1.5 rounded-full bg-[#1A110E]/30" />
+      {/* 3D Rose-Gold Spiral Rings */}
+      <div className="relative z-10 flex justify-center gap-6 -mb-3">
+        {[0, 1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="w-3.5 h-7 rounded-full rose-gold-metal border border-white/70"
+          />
+        ))}
       </div>
 
-      {/* Deckle-Edged Cotton Calendar Sheet */}
-      <div className="cotton-paper rounded-2xl p-6 md:p-7 border border-[#DDD0BE] text-center relative overflow-hidden">
-        <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
+      {/* 3D Sculpted Ceramic Desk Calendar Plaque */}
+      <div className="diorama-3d-card rounded-[2rem] p-6 md:p-7 border-2 border-white text-center relative overflow-hidden">
+        <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
           တို့နှစ်ယောက်ရဲ့ အမှတ်တရနေ့ 📅
         </div>
 
-        <div className="text-xs font-medium text-[#6E5A47] mb-3">
+        <div className="text-xs font-medium text-[#7D6366] mb-3">
           {yearLabel} ခုနှစ် · {monthLabel}လ
         </div>
 
-        {/* Day Number Framed Inside Rose Wreath */}
+        {/* Sculpted 3D Pastel Floral Wreath & Day Number */}
         <div className="relative w-32 h-32 mx-auto flex items-center justify-center mb-2">
           <svg viewBox="0 0 120 120" className="w-full h-full">
             <circle
@@ -120,44 +125,44 @@ export default function LoveCounter({
               cy="60"
               r="48"
               fill="none"
-              stroke="#6B7E68"
-              strokeWidth="1.5"
-              strokeDasharray="4 3"
-              opacity="0.7"
+              stroke="#9EB6A0"
+              strokeWidth="2.5"
+              strokeDasharray="5 4"
+              opacity="0.8"
             />
-            <circle cx="60" cy="12" r="5" fill="#9F1D35" />
-            <circle cx="24" cy="30" r="4" fill="#D47484" />
-            <circle cx="96" cy="30" r="4" fill="#D47484" />
-            <circle cx="24" cy="90" r="4" fill="#E8A5B2" />
-            <circle cx="96" cy="90" r="4" fill="#E8A5B2" />
-            <circle cx="60" cy="108" r="5" fill="#7A1E2E" />
+            <circle cx="60" cy="12" r="6" fill="#D67C90" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="24" cy="30" r="5" fill="#F2C2CB" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="96" cy="30" r="5" fill="#F2C2CB" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="24" cy="90" r="5" fill="#E8D7D1" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="96" cy="90" r="5" fill="#E8D7D1" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="60" cy="108" r="6" fill="#9E334B" stroke="#FFFFFF" strokeWidth="1" />
           </svg>
-          <span className="absolute font-editorial text-5xl font-bold text-[#1A110E]">
+          <span className="absolute font-editorial text-5xl font-bold text-[#3A2324]">
             {dayNum}
           </span>
         </div>
 
-        <div className="text-base font-bold text-[#7A1E2E] mb-3">
+        <div className="text-base font-bold text-[#9E334B] mb-3">
           {weekdayLabel}
         </div>
 
-        {/* Together Duration Readout */}
-        <div className="p-3.5 rounded-xl bg-[#EFE7DA]/80 border border-[#DFD3C3] mb-3">
-          <p className="text-xs md:text-sm text-[#1A110E] font-medium leading-relaxed">
+        {/* Frosted-Glass Together Duration Readout */}
+        <div className="p-3.5 rounded-2xl diorama-glass mb-3">
+          <p className="text-xs md:text-sm text-[#3A2324] font-medium leading-relaxed">
             အတူရှိခဲ့တာ{" "}
-            <span className="text-[#7A1E2E] font-bold">
+            <span className="text-[#9E334B] font-bold">
               {elapsed.years} နှစ်၊ {elapsed.months} လ နဲ့ {elapsed.remDays} ရက်
             </span>{" "}
             ရှိပါပြီ
           </p>
-          <p className="text-[11px] font-mono text-[#6E5A47] mt-1">
+          <p className="text-[11px] font-mono text-[#6E5A5B] mt-1">
             (စုစုပေါင်း {elapsed.totalDays.toLocaleString()} ရက် • {String(elapsed.hours).padStart(2, "0")} နာရီ{" "}
             {String(elapsed.minutes).padStart(2, "0")} မိနစ်{" "}
             {String(elapsed.seconds).padStart(2, "0")} စက္ကန့်)
           </p>
         </div>
 
-        <p className="text-[11px] text-[#8B735B] italic">
+        <p className="text-[11px] text-[#8E6F73] italic">
           {senderName} နှင့် {recipientName} — &ldquo;စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ်&rdquo; 🤍
         </p>
       </div>

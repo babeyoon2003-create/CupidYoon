@@ -49,9 +49,9 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
     try {
       confetti({
         particleCount: 90,
-        spread: 70,
+        spread: 75,
         origin: { y: 0.6 },
-        colors: ["#7A1E2E", "#E8A5B2", "#C9A461", "#FAF7F2"],
+        colors: ["#9E334B", "#F5C7CF", "#DFA495", "#FDE68A"],
       });
     } catch {}
     setTimeout(() => {
@@ -77,18 +77,18 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
 
   if (isExpired) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 linen-table text-[#1A110E]">
-        <div className="max-w-md w-full cotton-paper p-8 rounded-3xl text-center border border-[#DDD0BE]">
-          <Clock className="w-14 h-14 text-[#7A1E2E] mx-auto mb-4 animate-pulse" />
+      <div className="min-h-screen flex items-center justify-center p-4 diorama-silk text-[#3A2324]">
+        <div className="max-w-md w-full diorama-glass p-8 rounded-[2rem] text-center">
+          <Clock className="w-14 h-14 text-[#9E334B] mx-auto mb-4 animate-pulse" />
           <h2 className="text-xl font-bold mb-2 leading-snug">
             လက်ဆောင်လင့်ခ် သက်တမ်း ကုန်ဆုံးသွားပါပြီ ⏳
           </h2>
-          <p className="text-xs text-[#6E5A47] mb-6 leading-relaxed">
+          <p className="text-xs text-[#6E5A5B] mb-6 leading-relaxed">
             ဤလက်ဆောင်လင့်ခ်သည် ၁၀ ရက်ပြည့်မြောက်သွားပြီ ဖြစ်သဖြင့် သက်တမ်းကုန်ဆုံးသွားပါပြီ။
             ဆက်လက်ကြည့်ရှုလိုပါက လက်ဆောင်ဖန်တီးသူထံသို့ ဆက်သွယ်ပေးပါခင်ဗျာ။
           </p>
-          <div className="inline-block px-4 py-1.5 rounded-full bg-[#7A1E2E]/10 text-[#7A1E2E] text-xs font-semibold">
-            CupidYoon ဒစ်ဂျစ်တယ် အမှတ်တရလက်ဆောင်
+          <div className="inline-block px-4 py-1.5 rounded-full bg-[#9E334B]/10 text-[#9E334B] text-xs font-semibold">
+            CupidYoon 3D ဒစ်ဂျစ်တယ် လက်ဆောင်
           </div>
         </div>
       </div>
@@ -96,166 +96,174 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
   }
 
   return (
-    <div className="min-h-[100dvh] w-full linen-table flex flex-col items-center justify-between p-5 relative overflow-hidden select-none">
-      {/* Subtle Warm Radial Blush Glows */}
-      <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#E8A5B2]/25 rounded-full blur-[90px] pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[#C9A461]/20 rounded-full blur-[90px] pointer-events-none" />
+    <div className="min-h-[100dvh] w-full diorama-silk flex flex-col items-center justify-between p-5 relative overflow-hidden select-none">
+      {/* Studio Soft Lighting Orbs */}
+      <div className="absolute -top-28 -left-20 w-96 h-96 bg-[#F8C8D2]/40 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute -bottom-28 -right-20 w-96 h-96 bg-[#F7DFD6]/50 rounded-full blur-[110px] pointer-events-none" />
 
-      {/* Corner Botanical Accents */}
-      <div className="absolute top-4 left-4 text-3xl opacity-30 pointer-events-none rotate-[-20deg]">
-        🌿
-      </div>
-      <div className="absolute top-4 right-4 text-3xl opacity-30 pointer-events-none rotate-[20deg]">
-        🌹
-      </div>
-      <div className="absolute bottom-4 left-4 text-3xl opacity-25 pointer-events-none rotate-[15deg]">
-        🌸
-      </div>
-      <div className="absolute bottom-4 right-4 text-3xl opacity-25 pointer-events-none rotate-[-15deg]">
-        🌿
-      </div>
-
-      {/* Top Minimal Brand Pill */}
+      {/* Top Frosted Glass Pill */}
       <header className="relative z-10 pt-2">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF7F2]/90 border border-[#DFD3C3] shadow-sm">
-          <span className="w-5 h-5 rounded-full bg-[#7A1E2E] text-[#FAF7F2] font-editorial italic font-bold text-[10px] flex items-center justify-center">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full diorama-glass shadow-sm">
+          <span className="w-5 h-5 rounded-full rose-gold-metal text-white font-editorial italic font-bold text-[10px] flex items-center justify-center">
             CY
           </span>
-          <span className="text-[11px] text-[#6E5A47] font-semibold">
-            CupidYoon · အထူးမေတ္တာစာလွှာ
+          <span className="text-[11px] text-[#5C3D42] font-semibold">
+            CupidYoon · 3D အထူးမေတ္တာစာလွှာ
           </span>
         </div>
       </header>
 
-      {/* Center: Tactile Sealed Cotton-Paper Envelope */}
+      {/* Center: Plump 3D Sculpted Blush Clay Envelope */}
       <main className="relative z-10 w-full max-w-md flex flex-col items-center my-auto py-4">
         <div
           onClick={handleOpenClick}
-          className="relative w-full max-w-[360px] aspect-[4/3] cursor-pointer group perspective-[1000px]"
+          className="relative w-full max-w-[350px] aspect-[4/3] cursor-pointer group perspective-[1200px] animate-float-gentle"
         >
-          {/* Envelope Back / Interior */}
-          <div className="absolute inset-0 rounded-2xl envelope-liner-stripes border border-[#D8C9B8] shadow-[0_28px_55px_-15px_rgba(26,17,14,0.32)] overflow-hidden">
-            {/* Sliding Letter Card Preview (Glides Up When Unwrapping) */}
+          {/* Floating Ambient Shadow Beneath 3D Envelope */}
+          <div className="absolute -bottom-7 inset-x-8 h-8 bg-[#8C4654]/25 rounded-full blur-xl pointer-events-none transition-transform group-hover:scale-105" />
+
+          {/* Envelope Body & Sliding Frosted Card */}
+          <div className="absolute inset-0 rounded-[1.8rem] diorama-blush-3d border-2 border-white/75 overflow-hidden">
+            {/* Inner Striped Liner Visible When Flap Opens */}
             <div
-              className={`absolute inset-x-5 bottom-3 h-4/5 cotton-paper rounded-xl border border-[#DDD0BE] p-4 flex flex-col items-center justify-center text-center transition-all duration-700 ease-out ${
-                isUnwrapping ? "-translate-y-24 shadow-2xl opacity-100" : "translate-y-4 opacity-95"
+              className={`absolute inset-0 envelope-liner-stripes transition-opacity duration-500 ${
+                isUnwrapping ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {/* Sliding Frosted-Glass Letter Preview */}
+            <div
+              className={`absolute inset-x-4 bottom-3 h-[84%] diorama-3d-card rounded-[1.4rem] p-4 flex flex-col items-center justify-center text-center transition-all duration-700 ease-out z-10 ${
+                isUnwrapping ? "-translate-y-24 scale-105 opacity-100" : "translate-y-6 opacity-0"
               }`}
             >
-              <span className="text-[10px] text-[#7A1E2E] font-semibold mb-1">
+              <span className="text-[10px] text-[#9E334B] font-semibold mb-1">
                 သင့်အတွက် မေတ္တာစာလွှာ
               </span>
-              <p className="text-xl font-bold text-[#1A110E]">{gift.recipient_name},</p>
-              <p className="text-xs text-[#6E5A47] mt-1 line-clamp-2 leading-relaxed">
+              <p className="text-xl font-bold text-[#3A2324]">{gift.recipient_name}</p>
+              <p className="text-xs text-[#6E5A5B] mt-1 line-clamp-2 leading-relaxed">
                 {gift.teaser_headline || "အမှတ်တရ လက်ဆောင်များ စီစဉ်ထားပါသည်"}
               </p>
             </div>
           </div>
 
-          {/* Envelope Front Pocket (Cotton Paper) */}
+          {/* 3D Front Cushion Pocket */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[62%] cotton-paper rounded-b-2xl border-x border-b border-[#DDD0BE] z-10 flex flex-col items-center justify-end pb-5 px-6 text-center"
+            className="absolute inset-x-0 bottom-0 h-[66%] diorama-blush-3d rounded-b-[1.8rem] border-x-2 border-b-2 border-white/70 z-20 flex flex-col items-center justify-end pb-5 px-6 text-center"
             style={{
-              clipPath: "polygon(0 0, 50% 28%, 100% 0, 100% 100%, 0 100%)",
+              clipPath: "polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%)",
             }}
           >
-            <span className="text-[10px] text-[#7A1E2E] font-semibold mb-0.5">
+            <span className="text-[10px] text-[#8E354A] font-semibold mb-0.5">
               အထူးပေးပို့သော စာလွှာ
             </span>
-            <h1 className="text-xl md:text-2xl font-bold text-[#1A110E] leading-snug">
+            <h1 className="text-xl md:text-2xl font-bold text-[#3A2324] leading-snug drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
               {gift.recipient_name} အတွက်
             </h1>
-            <p className="text-sm font-semibold text-[#7A1E2E] mt-1">
+            <p className="text-xs font-semibold text-[#9E334B] mt-0.5">
               ချစ်ခြင်းများစွာဖြင့် — {gift.sender_name}
             </p>
           </div>
 
-          {/* Top Triangular Envelope Flap (Flips Open on Unwrap) */}
+          {/* 3D Top Rounded Flap */}
           <div
-            className={`absolute inset-x-0 top-0 h-[56%] origin-top transition-transform duration-700 ease-in-out z-20 ${
-              isUnwrapping ? "[transform:rotateX(175deg)] opacity-75" : "[transform:rotateX(0deg)]"
+            className={`absolute inset-x-0 top-0 h-[58%] origin-top transition-transform duration-700 ease-in-out z-30 ${
+              isUnwrapping ? "[transform:rotateX(175deg)] opacity-70" : "[transform:rotateX(0deg)]"
             }`}
           >
             <div
-              className="w-full h-full cotton-paper rounded-t-2xl border-t border-x border-[#DDD0BE] shadow-md"
+              className="w-full h-full rounded-t-[1.8rem] border-t-2 border-x-2 border-white/80"
               style={{
+                background: "linear-gradient(170deg, #FFEBF0 0%, #F7CDD6 65%, #EEB5C2 100%)",
+                boxShadow: "0 10px 24px rgba(140, 65, 80, 0.22)",
                 clipPath: "polygon(0 0, 100% 0, 50% 100%)",
               }}
             />
           </div>
 
-          {/* Realistic 3D Crimson Floral Wax Seal */}
+          {/* 3D Sculpted Glossy Rose-Pink Heart Wax Seal */}
           <div
-            className={`absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-500 ${
-              isUnwrapping
-                ? "scale-0 opacity-0"
-                : "group-hover:scale-110 active:scale-95"
+            className={`absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-500 ${
+              isUnwrapping ? "scale-0 opacity-0" : "group-hover:scale-110 active:scale-95"
             }`}
           >
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#A61C34] via-[#7A1E2E] to-[#4D0E19] p-1 shadow-[0_10px_24px_rgba(122,30,46,0.5)] border-2 border-[#C43E54]/50 flex items-center justify-center animate-pulse-glow">
-              <div className="w-full h-full rounded-full border border-[#E8A5B2]/40 flex flex-col items-center justify-center text-[#FAF7F2]">
-                <span className="text-sm leading-none">🌹</span>
-                <span className="font-editorial italic text-[9px] font-bold tracking-wider mt-0.5">
-                  CY
-                </span>
+            <div className="w-[74px] h-[74px] rounded-full p-1 animate-pulse-glow flex items-center justify-center relative"
+              style={{
+                background: "radial-gradient(circle at 32% 28%, #E57A93 0%, #B8425E 58%, #83223A 100%)",
+                boxShadow: "0 14px 28px rgba(130, 34, 58, 0.45), inset 0 3px 6px rgba(255,255,255,0.6), inset 0 -4px 8px rgba(85,15,32,0.5)",
+              }}
+            >
+              {/* Inner Embossed Ring */}
+              <div className="w-12 h-12 rounded-full border-2 border-[#FFD2DC]/45 flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 32 32" className="w-7 h-7 drop-shadow">
+                  <path
+                    d="M16 27s-9.5-6.1-11.7-12C2.8 10.9 5.5 6.5 9.8 6.5c2.5 0 4.8 1.4 6.2 3.4 1.4-2 3.7-3.4 6.2-3.4 4.3 0 7 4.4 5.5 8.5C25.5 20.9 16 27 16 27z"
+                    fill="#FFE8EE"
+                    fillOpacity="0.92"
+                  />
+                </svg>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Open Letter Pill CTA */}
+        {/* 3D Pill CTA */}
         <button
           onClick={handleOpenClick}
           disabled={isUnwrapping}
-          className="mt-8 px-7 py-3 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-[0_12px_28px_-6px_rgba(122,30,46,0.5)] active:scale-95 transition flex items-center gap-2 cursor-pointer"
+          className="mt-10 px-8 py-3.5 rounded-full text-white text-xs font-bold active:scale-95 transition flex items-center gap-2 cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+            boxShadow: "0 14px 30px -6px rgba(142, 41, 64, 0.48), inset 0 2px 4px rgba(255,255,255,0.4)",
+          }}
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#E8D5B5]" />
+          <Sparkles className="w-4 h-4 text-[#FDE68A]" />
           <span>{isUnwrapping ? "စာအိတ်ကို ဖွင့်လှစ်နေပါသည်..." : "စာအိတ်ကို ဖွင့်ကြည့်မည် 💌"}</span>
         </button>
 
-        <p className="text-xs text-[#6E5A47] mt-3 text-center max-w-xs leading-relaxed">
-          {gift.teaser_note || "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး အမှတ်တရများကို ဖွင့်ကြည့်ပါ ✨"}
+        <p className="text-xs text-[#6E5A5B] mt-3 text-center max-w-xs leading-relaxed">
+          {gift.teaser_note || "3D ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး အမှတ်တရများကို ဖွင့်ကြည့်ပါ ✨"}
         </p>
       </main>
 
-      {/* Bottom Subtle Footer */}
-      <footer className="relative z-10 pb-2 text-[11px] text-[#8B735B]">
-        CupidYoon ဖြင့် ဖန်တီးထားပါသည်
+      <footer className="relative z-10 pb-2 text-[11px] text-[#8E6F73]">
+        CupidYoon 3D Diorama ဖြင့် ဖန်တီးထားပါသည်
       </footer>
 
-      {/* ================= PASSCODE UNLOCK MODAL (TEASER GATE) ================= */}
+      {/* ================= PASSCODE UNLOCK MODAL ================= */}
       {showPasscodeModal && (
-        <div className="fixed inset-0 z-50 bg-[#1A110E]/75 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="relative w-full max-w-sm cotton-paper rounded-3xl p-6 border border-[#DDD0BE] text-center text-[#1A110E] shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#3A2324]/45 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
+          <div className="relative w-full max-w-sm diorama-3d-card rounded-[2rem] p-6 border-2 border-white text-center text-[#3A2324]">
             <button
               onClick={() => setShowPasscodeModal(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-[#EFE7DA] text-[#6E5A47] transition"
+              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-[#F5E8E4] text-[#6E5A5B] transition"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-full bg-[#7A1E2E]/10 text-[#7A1E2E] mx-auto flex items-center justify-center mb-3">
+            <div className="w-12 h-12 rounded-2xl rose-gold-metal text-white mx-auto flex items-center justify-center mb-3">
               <Lock className="w-5 h-5" />
             </div>
 
-            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-1">
-              လျှို့ဝှက် အမှတ်တရ စာအိတ်
+            <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
+              လျှို့ဝှက် 3D စာအိတ်
             </div>
             <h3 className="text-lg font-bold mb-1">
               လျှို့ဝှက်ကုဒ် ရိုက်ထည့်ပါ
             </h3>
-            <p className="text-[11px] text-[#6E5A47] mb-4 leading-relaxed">
-              {gift.teaser_headline || "ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖွင့်ရန် Passcode ထည့်ပါ"}
+            <p className="text-[11px] text-[#6E5A5B] mb-4 leading-relaxed">
+              {gift.teaser_headline || "စာအိတ်ကို ဖွင့်ကြည့်ရန် Passcode ထည့်ပါ"}
             </p>
 
-            {/* PIN Slots */}
+            {/* 3D Glass PIN Slots */}
             <div className="flex justify-center gap-2.5 mb-3">
               {[0, 1, 2, 3].map((idx) => (
                 <div
                   key={idx}
-                  className={`w-11 h-12 rounded-xl border flex items-center justify-center text-lg font-mono font-bold transition-all ${
+                  className={`w-11 h-12 rounded-2xl border flex items-center justify-center text-lg font-mono font-bold transition-all ${
                     passcode.length > idx
-                      ? "bg-[#7A1E2E]/10 border-[#7A1E2E] text-[#7A1E2E]"
-                      : "bg-[#EFE7DA]/60 border-[#D4C4B0] text-[#8B735B]"
+                      ? "bg-[#9E334B]/12 border-[#9E334B] text-[#9E334B] shadow-inner"
+                      : "bg-white/70 border-[#E8D7D2] text-[#8E6F73]"
                   }`}
                 >
                   {passcode[idx] ? "●" : ""}
@@ -264,13 +272,13 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
             </div>
 
             {errorMsg && (
-              <p className="text-[11px] text-[#7A1E2E] flex items-center justify-center gap-1 mb-3 font-medium">
+              <p className="text-[11px] text-[#9E334B] flex items-center justify-center gap-1 mb-3 font-medium">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>{errorMsg}</span>
               </p>
             )}
 
-            {/* Virtual Keypad */}
+            {/* 3D Tactile Keypad */}
             <div className="grid grid-cols-3 gap-2 max-w-[240px] mx-auto mb-4">
               {["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((key) => (
                 <button
@@ -280,7 +288,7 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
                     else if (key === "⌫") handleDelete();
                     else handleKeyPress(key);
                   }}
-                  className="h-10 rounded-xl bg-[#EFE7DA] hover:bg-[#E4D7C5] active:scale-95 border border-[#D8C9B8] text-sm font-semibold text-[#1A110E] transition flex items-center justify-center cursor-pointer"
+                  className="h-10 rounded-2xl diorama-glass hover:bg-white active:scale-95 text-sm font-semibold text-[#3A2324] transition flex items-center justify-center cursor-pointer"
                 >
                   {key === "C" ? "ဖျက်" : key}
                 </button>
@@ -290,10 +298,13 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
             <button
               onClick={() => handleSubmit()}
               disabled={isVerifying || passcode.length === 0}
-              className="w-full py-3 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-bold shadow-lg flex items-center justify-center gap-2 active:scale-95 transition disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 rounded-full text-white text-xs font-bold shadow-lg flex items-center justify-center gap-2 active:scale-95 transition disabled:opacity-50 cursor-pointer"
+              style={{
+                background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+              }}
             >
               {isVerifying ? (
-                <div className="w-4 h-4 border-2 border-[#FAF7F2] border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
                   <Unlock className="w-3.5 h-3.5" />

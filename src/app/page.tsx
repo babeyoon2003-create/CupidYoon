@@ -8,35 +8,35 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1A110E] selection:bg-[#7A1E2E] selection:text-[#FAF7F2]">
-      {/* ================= TOP STICKY NAVIGATION ================= */}
-      <header className="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E6DAC8]">
+    <div className="min-h-screen diorama-silk text-[#3A2324] selection:bg-[#9E334B] selection:text-white">
+      {/* ================= TOP STICKY FROSTED GLASS NAVIGATION ================= */}
+      <header className="sticky top-0 z-40 bg-[#FBF6F0]/80 backdrop-blur-xl border-b border-white/80">
         <div className="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#7A1E2E] text-[#FAF7F2] font-editorial italic font-bold text-xs flex items-center justify-center shadow">
+            <span className="w-8 h-8 rounded-full rose-gold-metal text-white font-editorial italic font-bold text-xs flex items-center justify-center">
               CY
             </span>
             <div>
-              <span className="font-editorial font-bold text-lg tracking-tight text-[#1A110E]">
+              <span className="font-editorial font-bold text-lg tracking-tight text-[#3A2324]">
                 CupidYoon
               </span>
-              <span className="block text-[9px] text-[#7A1E2E] font-semibold leading-none">
-                ဒစ်ဂျစ်တယ် အမှတ်တရစာလွှာ
+              <span className="block text-[9px] text-[#9E334B] font-semibold leading-none">
+                3D ဒစ်ဂျစ်တယ် လက်ဆောင်
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#5C4938]">
-            <a href="#whatis" className="hover:text-[#7A1E2E] transition">
-              ပါဝင်သောအရာများ
+          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#5C3D42]">
+            <a href="#whatis" className="hover:text-[#9E334B] transition">
+              ပါဝင်သော 3D ပစ္စည်းများ
             </a>
-            <a href="#howitworks" className="hover:text-[#7A1E2E] transition">
-              ဖွင့်ကြည့်ပုံ
+            <a href="#howitworks" className="hover:text-[#9E334B] transition">
+              စမ်းသပ်ကြည့်ရန်
             </a>
-            <a href="#occasions" className="hover:text-[#7A1E2E] transition">
+            <a href="#occasions" className="hover:text-[#9E334B] transition">
               အချိန်အခါများ
             </a>
-            <a href="#faq" className="hover:text-[#7A1E2E] transition">
+            <a href="#faq" className="hover:text-[#9E334B] transition">
               မေးခွန်းများ
             </a>
           </nav>
@@ -44,13 +44,16 @@ export default function Home() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/may"
-              className="hidden sm:inline-flex px-4 py-2 rounded-full border border-[#D8C9B8] hover:border-[#7A1E2E] text-xs font-semibold text-[#5C4938] hover:text-[#7A1E2E] transition"
+              className="hidden sm:inline-flex px-4 py-2 rounded-full diorama-glass text-xs font-semibold text-[#5C3D42] hover:text-[#9E334B] transition"
             >
               နမူနာ ကြည့်မည်
             </Link>
             <Link
               href="/admin"
-              className="px-4 py-2 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold shadow-md transition active:scale-95"
+              className="px-4 py-2 rounded-full text-white text-xs font-semibold shadow-md transition active:scale-95"
+              style={{
+                background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+              }}
             >
               စီမံခန့်ခွဲသူ ဝင်ရန်
             </Link>
@@ -58,84 +61,96 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ================= HERO SECTION (DAY PARCHMENT) ================= */}
-      <section className="relative overflow-hidden linen-table py-14 md:py-22 px-5">
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#E8A5B2]/25 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#C9A461]/20 rounded-full blur-[110px] pointer-events-none" />
+      {/* ================= HERO SECTION (3D TACTILE DIORAMA SHOWCASE) ================= */}
+      <section className="relative overflow-hidden py-14 md:py-20 px-5">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#F8C8D2]/35 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#F7DFD6]/50 rounded-full blur-[110px] pointer-events-none" />
 
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           {/* Left Copy */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1E2E]/10 border border-[#7A1E2E]/20 text-[#7A1E2E] text-[11px] font-semibold mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full diorama-glass text-[#9E334B] text-[11px] font-semibold mb-5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>အွန်လိုင်း မေတ္တာစာလွှာ · ဒစ်ဂျစ်တယ် လက်ဆောင်</span>
+              <span>3D Tactile Diorama · ဒစ်ဂျစ်တယ် အမှတ်တရလက်ဆောင်</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1A110E] leading-[1.3] mb-5">
-              လက်ဆောင်တစ်ခုလို ဖွင့်ကြည့်ရမယ့်{" "}
-              <span className="text-[#7A1E2E]">ဒစ်ဂျစ်တယ် မေတ္တာစာလွှာ</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#3A2324] leading-[1.3] mb-5">
+              3D လက်ဆောင်လေးလို ဖွင့်ကြည့်ရမယ့်{" "}
+              <span className="text-[#9E334B]">ဒစ်ဂျစ်တယ် မေတ္တာစာလွှာ</span>
             </h1>
 
-            <p className="text-sm md:text-base text-[#5C4938] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              ဖယောင်းတံဆိပ်ခတ်ထားသော စာအိတ်ကို ဖုန်းပေါ်မှာ ဖွင့်ပြီး စာလွှာ၊ နှင်းဆီပန်းစည်း၊
-              အမှတ်တရ ပုံပြင်စာအုပ်၊ ဓာတ်ပုံများ၊ မြေပုံနှင့် သီချင်းတို့ကို အဆင့် (၈) ဆင့်ဖြင့်
-              ဖွင့်ဖောက်ကြည့်ရှုနိုင်သော CupidYoon ဒစ်ဂျစ်တယ် လက်ဆောင်။
+            <p className="text-sm md:text-base text-[#5C3D42] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              ဖောင်းကြွ 3D စာအိတ်လေးကို ဖုန်းပေါ်မှာ ဖွင့်ပြီး 3D နှင်းဆီပန်းစည်း၊
+              Pop-up ပုံပြင်စာအုပ်၊ မှန်သား Polaroid ဓာတ်ပုံဘောင်များ၊ 3D မြေပုံနှင့်
+              Rose-Gold ဓာတ်ပြားစက်တို့ကို အဆင့် (၈) ဆင့်ဖြင့် ဖွင့်ဖောက်ကြည့်ရှုနိုင်ပါပြီ။
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-8">
               <Link
                 href="/admin"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] text-xs font-semibold tracking-wide shadow-[0_14px_30px_-8px_rgba(122,30,46,0.5)] inline-flex items-center justify-center gap-2 transition active:scale-95"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full text-white text-xs font-bold shadow-[0_14px_30px_-8px_rgba(142,41,64,0.45)] inline-flex items-center justify-center gap-2 transition active:scale-95"
+                style={{
+                  background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+                }}
               >
                 <span>စာလွှာ ဖန်တီးမည်</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/may"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#7A1E2E] text-[#7A1E2E] hover:bg-[#7A1E2E]/5 text-xs font-semibold inline-flex items-center justify-center gap-2 transition"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full diorama-glass text-[#9E334B] hover:bg-white text-xs font-bold inline-flex items-center justify-center gap-2 transition"
               >
-                <span>နမူနာ စာလွှာ ဖွင့်ကြည့်မည် ✨</span>
+                <span>3D နမူနာ ဖွင့်ကြည့်မည် ✨</span>
               </Link>
             </div>
 
             {/* Trust Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-[11px] text-[#6E5A47] font-medium">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-[11px] text-[#6E5A5B] font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
+                <Check className="w-3.5 h-3.5 text-[#9E334B]" />
                 App ဒေါင်းလုဒ်လုပ်ရန် မလိုပါ
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
+                <Check className="w-3.5 h-3.5 text-[#9E334B]" />
                 လင့်ခ် နှင့် QR ကုဒ် စနစ်
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#7A1E2E]" />
+                <Check className="w-3.5 h-3.5 text-[#9E334B]" />
                 ငွေမရှင်းမီ အမြည်းကြည့်နိုင်သည်
               </span>
             </div>
           </div>
 
-          {/* Right Inline Interactive Phone Envelope Demo */}
-          <div id="howitworks" className="lg:col-span-5">
-            <InlineEnvelopeDemo />
+          {/* Right: 3D Diorama Visual Artwork Frame */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-[360px] diorama-glass p-3 rounded-[2.2rem] animate-float-gentle">
+              <img
+                src="/images/diorama-hero.jpg"
+                alt="CupidYoon 3D Tactile Diorama"
+                className="w-full rounded-[1.7rem] object-cover shadow-lg"
+              />
+              <div className="absolute bottom-6 inset-x-6 diorama-glass rounded-2xl px-4 py-2.5 text-center">
+                <span className="text-[11px] font-bold text-[#9E334B] block">
+                  ✨ 3D Tactile Diorama Experience
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= NIGHT SECTION: WHAT GOES INSIDE (MAHOGANY TABLETOP) ================= */}
-      <section id="whatis" className="bg-[#1A110E] text-[#FAF7F2] py-20 px-5 relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#C9A461]/40 to-transparent" />
-
+      {/* ================= WHAT GOES INSIDE (3D OBJECTS SHOWCASE) ================= */}
+      <section id="whatis" className="py-18 px-5 border-y border-white/80 bg-[#F7EDE5]/70">
         <div className="max-w-5xl mx-auto text-center mb-10">
-          <div className="text-[11px] text-[#E8D5B5] font-semibold mb-2">
-            လက်ဆောင်ထဲတွင် ပါဝင်သော အဆင့် (၈) ဆင့်
+          <div className="text-[11px] text-[#9E334B] font-semibold mb-2">
+            လက်ဆောင်ထဲတွင် ပါဝင်သော 3D အဆင့် (၈) ဆင့်
           </div>
-          <h2 className="text-2xl md:text-4xl font-bold mb-3 leading-snug">
-            ဒီစားပွဲပေါ်က အရာအားလုံးကို{" "}
-            <span className="text-[#E8D5B5]">စိတ်ကြိုက် ဖန်တီးနိုင်ပါတယ်</span>
+          <h2 className="text-2xl md:text-4xl font-bold text-[#3A2324] mb-3 leading-snug">
+            ဒီစားပွဲပေါ်က 3D ပစ္စည်းအားလုံးကို{" "}
+            <span className="text-[#9E334B]">စိတ်ကြိုက် ဖန်တီးနိုင်ပါတယ်</span>
           </h2>
-          <p className="text-xs md:text-sm text-[#D5C6B3]/80 max-w-lg mx-auto">
-            စားပွဲပေါ်က ပစ္စည်းတစ်ခုချင်းစီကို နှိပ်ကြည့်ပြီး လက်ဆောင်ထဲမှာ ဘာတွေပါဝင်လဲဆိုတာ လေ့လာကြည့်ပါ။
+          <p className="text-xs md:text-sm text-[#6E5A5B] max-w-lg mx-auto">
+            ပစ္စည်းတစ်ခုချင်းစီကို နှိပ်ကြည့်ပြီး လက်ဆောင်ထဲမှာ ဘာတွေပါဝင်လဲဆိုတာ လေ့လာကြည့်ပါ။
           </p>
         </div>
 
@@ -144,21 +159,52 @@ export default function Home() {
         <div className="text-center mt-12">
           <Link
             href="/may"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#E8D5B5] hover:bg-[#DFC69C] text-[#1A110E] text-xs font-bold shadow-lg transition active:scale-95"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-white text-xs font-bold shadow-lg transition active:scale-95"
+            style={{
+              background: "linear-gradient(135deg, #B84A62 0%, #8E2940 100%)",
+            }}
           >
-            <span>နမူနာ စားပွဲခုံကို အပြည့်အစုံ စမ်းကြည့်မည်</span>
+            <span>3D နမူနာ စားပွဲခုံကို အပြည့်အစုံ စမ်းကြည့်မည်</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
+      {/* ================= HOW IT WORKS (INTERACTIVE 3D ENVELOPE DEMO) ================= */}
+      <section id="howitworks" className="py-18 px-5">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="md:col-span-6 text-center md:text-left">
+            <div className="text-[11px] text-[#9E334B] font-semibold mb-2">
+              ဖုန်းပေါ်တွင် ဖွင့်ကြည့်ပုံ
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#3A2324] mb-3 leading-snug">
+              ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး စာအိတ်ဖွင့်ကြည့်ပါ 💌
+            </h2>
+            <p className="text-xs md:text-sm text-[#5C3D42] leading-relaxed mb-6">
+              လက်ခံမည့်သူက ဖုန်းထဲမှ လင့်ခ်ကို ဖွင့်လိုက်သည်နှင့် ဖောင်းကြွနေသော 3D စာအိတ်လေးကို မြင်တွေ့ရမည်ဖြစ်ပြီး၊
+              တံဆိပ်ကို နှိပ်ဖွင့်လိုက်သည်နှင့် အထဲမှ စာလွှာနှင့် အမှတ်တရ (၈) ဆင့် ပွင့်ထွက်လာပါမည်။
+            </p>
+            <Link
+              href="/may"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full diorama-glass text-[#9E334B] hover:bg-white text-xs font-bold transition"
+            >
+              <span>နမူနာ အပြည့်အစုံ ကြည့်ရန်</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="md:col-span-6">
+            <InlineEnvelopeDemo />
+          </div>
+        </div>
+      </section>
+
       {/* ================= OCCASIONS SECTION ================= */}
-      <section id="occasions" className="bg-[#FAF7F2] py-16 px-5 border-b border-[#E6DAC8]">
+      <section id="occasions" className="py-16 px-5 border-y border-white/80 bg-[#F7EDE5]/60">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="text-[11px] text-[#7A1E2E] font-semibold mb-2">
+          <div className="text-[11px] text-[#9E334B] font-semibold mb-2">
             မည်သည့် အချိန်အခါမျိုးအတွက်မဆို
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#1A110E] mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#3A2324] mb-8">
             အထူးနေ့ရက်တိုင်းအတွက် သင့်တော်သော လက်ဆောင်များ
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
@@ -174,7 +220,7 @@ export default function Home() {
             ].map((occ) => (
               <span
                 key={occ}
-                className="px-4 py-2.5 rounded-full cotton-paper border border-[#DFD3C3] text-xs font-semibold text-[#5C4938]"
+                className="px-4 py-2.5 rounded-full diorama-3d-card border border-white text-xs font-semibold text-[#5C3D42]"
               >
                 {occ}
               </span>
@@ -184,17 +230,17 @@ export default function Home() {
       </section>
 
       {/* ================= FAQ SECTION ================= */}
-      <section id="faq" className="linen-table py-18 px-5">
+      <section id="faq" className="py-18 px-5">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5">
-            <div className="text-[11px] text-[#7A1E2E] font-semibold mb-2">
+            <div className="text-[11px] text-[#9E334B] font-semibold mb-2">
               မေးလေ့ရှိသော မေးခွန်းများ
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1A110E] mb-3 leading-snug">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#3A2324] mb-3 leading-snug">
               သိလိုသမျှ အချက်အလက်များ
             </h2>
-            <p className="text-xs md:text-sm text-[#5C4938] leading-relaxed">
-              CupidYoon လက်ဆောင်စာလွှာ ဖန်တီးပုံ၊ ပေးပို့ပုံနှင့် သက်တမ်းသတ်မှတ်ချက်များကို ဤနေရာတွင် ဖတ်ရှုနိုင်ပါသည်။
+            <p className="text-xs md:text-sm text-[#5C3D42] leading-relaxed">
+              CupidYoon 3D လက်ဆောင်စာလွှာ ဖန်တီးပုံ၊ ပေးပို့ပုံနှင့် သက်တမ်းသတ်မှတ်ချက်များကို ဤနေရာတွင် ဖတ်ရှုနိုင်ပါသည်။
             </p>
           </div>
           <div className="md:col-span-7">
@@ -204,12 +250,12 @@ export default function Home() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="bg-[#FAF7F2] border-t border-[#E6DAC8] py-10 px-5 text-center">
-        <div className="font-script text-3xl text-[#7A1E2E] mb-1">CupidYoon</div>
-        <p className="text-xs text-[#8B735B] mb-2">
-          ယွန်း ကိုယ်တိုင် လက်ရာမြောက်စွာ ဖန်တီးပေးသော ဒစ်ဂျစ်တယ် လက်ဆောင်များ
+      <footer className="bg-[#FAF4EE] border-t border-white py-10 px-5 text-center">
+        <div className="font-script text-3xl text-[#9E334B] mb-1">CupidYoon</div>
+        <p className="text-xs text-[#7D6366] mb-2">
+          ယွန်း ကိုယ်တိုင် လက်ရာမြောက်စွာ ဖန်တီးပေးသော 3D ဒစ်ဂျစ်တယ် လက်ဆောင်များ
         </p>
-        <p className="text-[11px] text-[#6E5A47]">
+        <p className="text-[11px] text-[#8E6F73]">
           © {new Date().getFullYear()} CupidYoon Studio — မေ့မရနိုင်သော အမှတ်တရများအတွက် ✨
         </p>
       </footer>

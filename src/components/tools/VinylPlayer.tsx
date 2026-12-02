@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Music, Volume2, VolumeX, Disc } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 
 interface VinylPlayerProps {
   musicUrl?: string;
@@ -20,7 +20,6 @@ export default function VinylPlayer({
     if (!audio) return;
     if (autoPlay) {
       audio.play().then(() => setIsPlaying(true)).catch(() => {
-        // Autoplay policy prevented
         setIsPlaying(false);
       });
     }
@@ -43,31 +42,31 @@ export default function VinylPlayer({
     <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
       <audio ref={audioRef} src={musicUrl} loop preload="auto" />
 
-      {/* Floating Vinyl Button */}
       <button
         onClick={toggleMusic}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel shadow-xl border border-white/30 text-rose-500 hover:text-rose-600 active:scale-95 transition-all cursor-pointer backdrop-blur-md"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full diorama-glass hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
         title={isPlaying ? "သီချင်းခဏရပ်မည်" : "သီချင်းဖွင့်မည်"}
       >
-        {/* Spinning Vinyl Disc */}
         <div
-          className={`relative w-7 h-7 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center transition-transform ${
+          className={`relative w-6 h-6 rounded-full rose-gold-metal p-0.5 flex items-center justify-center transition-transform ${
             isPlaying ? "animate-spin-slow" : ""
           }`}
         >
-          <div className="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white/50" />
+          <div className="w-full h-full rounded-full bg-[#241C1D] flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-[#F5C7CF]" />
+          </div>
         </div>
 
         <div className="flex items-center gap-1 text-xs font-semibold">
           {isPlaying ? (
             <>
-              <Volume2 className="w-3.5 h-3.5 text-[#7A1E2E] animate-pulse" />
-              <span className="text-[11px] text-[#1A110E]">သီချင်းဖွင့်ထား</span>
+              <Volume2 className="w-3.5 h-3.5 text-[#9E334B] animate-pulse" />
+              <span className="text-[11px] text-[#3A2324]">သီချင်းဖွင့်ထား</span>
             </>
           ) : (
             <>
-              <VolumeX className="w-3.5 h-3.5 text-gray-500" />
-              <span className="text-[11px] text-gray-500">အသံပိတ်ထား</span>
+              <VolumeX className="w-3.5 h-3.5 text-[#7D6366]" />
+              <span className="text-[11px] text-[#7D6366]">အသံပိတ်ထား</span>
             </>
           )}
         </div>
