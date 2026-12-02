@@ -6,6 +6,8 @@ interface LoveCounterProps {
   startDate?: string;
   senderName: string;
   recipientName: string;
+  titleLabel?: string;
+  footerQuote?: string;
 }
 
 const MYANMAR_MONTHS = [
@@ -37,6 +39,8 @@ export default function LoveCounter({
   startDate = "2021-05-18T00:00:00.000Z",
   senderName,
   recipientName,
+  titleLabel = "တို့နှစ်ယောက်ရဲ့ အမှတ်တရနေ့ 📅",
+  footerQuote = "စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ် 🤍",
 }: LoveCounterProps) {
   const [elapsed, setElapsed] = useState({
     years: 0,
@@ -110,7 +114,7 @@ export default function LoveCounter({
       {/* 3D Sculpted Ceramic Desk Calendar Plaque */}
       <div className="diorama-3d-card rounded-[2rem] p-6 md:p-7 border-2 border-white text-center relative overflow-hidden">
         <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
-          တို့နှစ်ယောက်ရဲ့ အမှတ်တရနေ့ 📅
+          {titleLabel}
         </div>
 
         <div className="text-xs font-medium text-[#7D6366] mb-3">
@@ -149,7 +153,7 @@ export default function LoveCounter({
         {/* Frosted-Glass Together Duration Readout */}
         <div className="p-3.5 rounded-2xl diorama-glass mb-3">
           <p className="text-xs md:text-sm text-[#3A2324] font-medium leading-relaxed">
-            အတူရှိခဲ့တာ{" "}
+            အမှတ်တရ ဖြတ်သန်းလာခဲ့တာ{" "}
             <span className="text-[#9E334B] font-bold">
               {elapsed.years} နှစ်၊ {elapsed.months} လ နဲ့ {elapsed.remDays} ရက်
             </span>{" "}
@@ -163,7 +167,7 @@ export default function LoveCounter({
         </div>
 
         <p className="text-[11px] text-[#8E6F73] italic">
-          {senderName} နှင့် {recipientName} — &ldquo;စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ်&rdquo; 🤍
+          {senderName} နှင့် {recipientName} — &ldquo;{footerQuote}&rdquo;
         </p>
       </div>
     </div>

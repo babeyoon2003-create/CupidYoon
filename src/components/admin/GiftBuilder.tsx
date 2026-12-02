@@ -132,6 +132,7 @@ export default function GiftBuilder({
     setStoryText(tpl.ourStory.join("\n"));
     setPlacesText(tpl.places.map((p) => `${p.name} | ${p.note}`).join("\n"));
     setDreamsText(tpl.ourDreams.join("\n"));
+    setMusicUrl(tpl.musicUrl);
     setTeaserHeadline(tpl.teaserHeadline);
     setTemplateNotice(`✨ "${tpl.label}" အတွက် Pre-format စာသားများ အလိုအလျောက် ပြောင်းလဲပေးပြီးပါပြီ`);
     setTimeout(() => setTemplateNotice(""), 4000);
@@ -449,6 +450,10 @@ export default function GiftBuilder({
                 { key: "ourPlaces", label: "🗺️ မြေပုံ" },
                 { key: "ourDreams", label: "🌬️ အိပ်မက်" },
                 { key: "ourSong", label: "🎵 သီချင်း" },
+                { key: "cake", label: "🎂 မွေးနေ့ကိတ်" },
+                { key: "bestieQuiz", label: "🏆 Bestie ဂိမ်း" },
+                { key: "apologyMoment", label: "🕊️ တောင်းပန်ကတ်" },
+                { key: "proposalRing", label: "💍 လက်စွပ်ဘူး" },
               ].map((tool) => (
                 <label
                   key={tool.key}

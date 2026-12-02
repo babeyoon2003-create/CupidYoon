@@ -41,6 +41,10 @@ export interface ToolsConfig {
   ourDreams: boolean;
   ourSong: boolean;
   video: boolean;
+  cake?: boolean;
+  bestieQuiz?: boolean;
+  apologyMoment?: boolean;
+  proposalRing?: boolean;
 }
 
 export interface ThemeConfig {

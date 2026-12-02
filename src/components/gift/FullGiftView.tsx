@@ -12,6 +12,10 @@ import StoryBook from "@/components/tools/StoryBook";
 import OurPlacesMap from "@/components/tools/OurPlacesMap";
 import DandelionDreams from "@/components/tools/DandelionDreams";
 import TurntablePlayer from "@/components/tools/TurntablePlayer";
+import CakeWishMoment from "@/components/tools/CakeWishMoment";
+import BestieQuizMoment from "@/components/tools/BestieQuizMoment";
+import ApologyForgiveMoment from "@/components/tools/ApologyForgiveMoment";
+import ProposalRingMoment from "@/components/tools/ProposalRingMoment";
 import {
   ArrowRight,
   ArrowLeft,
@@ -46,6 +50,18 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
     if (tools_config?.letter !== false) {
       list.push({ id: "letter", title: tpl.momentLabels.letter, subtitle: "နှလုံးသားထဲက စကားလုံးများ", icon: "💌" });
     }
+    if (tools_config?.cake) {
+      list.push({ id: "cake", title: "3D မွေးနေ့ကိတ်", subtitle: "ဖယောင်းတိုင် မီးမှုတ်ပါ", icon: "🎂" });
+    }
+    if (tools_config?.proposalRing) {
+      list.push({ id: "proposalRing", title: "လက်စွပ်ဘူးလေး", subtitle: "ဖွင့်ကြည့်ပေးပါ 💍", icon: "💍" });
+    }
+    if (tools_config?.apologyMoment) {
+      list.push({ id: "apologyMoment", title: "စိတ်ပြေပေးပါနော်", subtitle: "ခွင့်လွှတ်ပေးနိုင်မလား?", icon: "🕊️" });
+    }
+    if (tools_config?.bestieQuiz) {
+      list.push({ id: "bestieQuiz", title: "Bestie ဉာဏ်စမ်း", subtitle: "တို့နှစ်ယောက် ဂိမ်းလေး", icon: "🏆" });
+    }
     if (tools_config?.reasons !== false) {
       list.push({ id: "reasons", title: tpl.momentLabels.reasons, subtitle: "3D နှင်းဆီပန်းစည်း", icon: "💐" });
     }
@@ -58,14 +74,14 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
     if (tools_config?.loveCounter !== false && gift.love_start_date) {
       list.push({ id: "date", title: tpl.momentLabels.date, subtitle: "3D အမှတ်တရ ပြက္ခဒိန်", icon: "📅" });
     }
-    if (tools_config?.ourPlaces !== false) {
+    if (tools_config?.ourPlaces !== false && gift.places && gift.places.length > 0) {
       list.push({ id: "places", title: "အမှတ်တရနေရာများ", subtitle: "3D မြေပုံပေါ်က ခြေရာများ", icon: "🗺️" });
     }
     if (tools_config?.ourDreams !== false) {
       list.push({ id: "dreams", title: tpl.momentLabels.dreams, subtitle: "တောက်ပသော Dandelion", icon: "🌬️" });
     }
     if (tools_config?.ourSong !== false && gift.background_music_url) {
-      list.push({ id: "song", title: "တို့သီချင်း", subtitle: "Rose-Gold ဓာတ်ပြားစက်", icon: "🎵" });
+      list.push({ id: "song", title: "အမှတ်တရသီချင်း", subtitle: "Rose-Gold ဓာတ်ပြားစက်", icon: "🎵" });
     }
     if (tools_config?.video && gift.video_url) {
       list.push({ id: "video", title: "အမှတ်တရဗီဒီယို", subtitle: "ဗီဒီယို ကြည့်ရှုရန်", icon: "🎬" });
@@ -99,21 +115,36 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
     goToMoment(nextIdx);
   };
 
-  const isDarkTheme =
-    gift.theme_config?.preset === "starry-night" ||
-    gift.theme_config?.preset === "golden-luxury";
-
-  const surfaceClass = isDarkTheme
-    ? "bg-gradient-to-b from-[#1E1315] via-[#2B191E] to-[#140B0D] text-[#FAF7F2]"
-    : "diorama-silk text-[#3A2324]";
+  // Occasion-appropriate surface atmosphere
+  const getSurfaceBg = () => {
+    if (gift.event_type === "birthday") {
+      return "bg-gradient-to-b from-[#FFF5EC] via-[#FFE9DF] to-[#FCE0D6] text-[#3A2324]";
+    }
+    if (gift.event_type === "graduation") {
+      return "bg-gradient-to-b from-[#FAF7F0] via-[#F4ECE0] to-[#EDE1CB] text-[#1E293B]";
+    }
+    if (gift.event_type === "friendship") {
+      return "bg-gradient-to-b from-[#F4FBF7] via-[#E8F6EE] to-[#DCF0E4] text-[#1E3A2F]";
+    }
+    if (gift.event_type === "apology") {
+      return "bg-gradient-to-b from-[#F8F5FC] via-[#F1EAF9] to-[#E9DFF6] text-[#3B2A47]";
+    }
+    if (gift.theme_config?.preset === "starry-night") {
+      return "bg-gradient-to-b from-[#1A162B] via-[#261D3D] to-[#120D1F] text-[#FAF7F2]";
+    }
+    if (gift.theme_config?.preset === "golden-luxury") {
+      return "bg-gradient-to-b from-[#FBF6EE] via-[#F4E9D8] to-[#EBDBC2] text-[#3A2324]";
+    }
+    return "diorama-silk text-[#3A2324]";
+  };
 
   return (
     <div
-      className={`h-[100dvh] w-full flex flex-col justify-between overflow-hidden relative select-none ${surfaceClass}`}
+      className={`h-[100dvh] w-full flex flex-col justify-between overflow-hidden relative select-none ${getSurfaceBg()}`}
     >
       {/* Studio Soft Lighting Orbs */}
-      <div className="absolute -top-28 -left-20 w-96 h-96 bg-[#F8C8D2]/35 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute -bottom-28 -right-20 w-96 h-96 bg-[#F7DFD6]/45 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute -top-28 -left-20 w-96 h-96 bg-white/45 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute -bottom-28 -right-20 w-96 h-96 bg-[#F8C8D2]/30 rounded-full blur-[110px] pointer-events-none" />
 
       {/* Floating Vinyl Music Player */}
       {gift.background_music_url && (
@@ -151,10 +182,9 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
       {/* ================= MAIN 3D DIORAMA STAGE ================= */}
       <main className="flex-1 flex flex-col items-center justify-center px-3 py-2 relative z-10 w-full max-w-2xl mx-auto overflow-y-auto">
         {viewMode === "table" ? (
-          /* 3D DIORAMA TABLETOP SHELF HUB */
           <div className="w-full max-w-lg mx-auto text-center py-2 animate-in fade-in zoom-in duration-300">
             <div className="text-[11px] text-[#9E334B] font-semibold mb-1">
-              3D အမှတ်တရ စားပွဲခုံ
+              {tpl.emoji} {tpl.label.replace(tpl.emoji, "").trim()}
             </div>
             <h2 className="text-xl md:text-2xl font-bold mb-1 leading-snug">
               ဖွင့်ကြည့်လိုသော 3D ပစ္စည်းလေးများကို နှိပ်ပါ
@@ -214,6 +244,28 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               />
             )}
 
+            {currentMoment?.id === "cake" && (
+              <CakeWishMoment recipientName={gift.recipient_name} />
+            )}
+
+            {currentMoment?.id === "proposalRing" && (
+              <ProposalRingMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+              />
+            )}
+
+            {currentMoment?.id === "apologyMoment" && (
+              <ApologyForgiveMoment
+                recipientName={gift.recipient_name}
+                senderName={gift.sender_name}
+              />
+            )}
+
+            {currentMoment?.id === "bestieQuiz" && (
+              <BestieQuizMoment recipientName={gift.recipient_name} />
+            )}
+
             {currentMoment?.id === "reasons" && (
               <BouquetReasons
                 reasons={gift.reasons_list}
@@ -227,6 +279,8 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                 pages={gift.our_story}
                 senderName={gift.sender_name}
                 recipientName={gift.recipient_name}
+                storyTitle={tpl.momentLabels.story}
+                storyEmoji={tpl.momentLabels.storyEmoji}
               />
             )}
 
@@ -239,6 +293,8 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
                 startDate={gift.love_start_date}
                 senderName={gift.sender_name}
                 recipientName={gift.recipient_name}
+                titleLabel={tpl.momentLabels.date}
+                footerQuote={tpl.momentLabels.dateFooter}
               />
             )}
 
@@ -253,6 +309,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               <DandelionDreams
                 dreams={gift.our_dreams}
                 recipientName={gift.recipient_name}
+                headingLabel={tpl.momentLabels.dreams}
               />
             )}
 
@@ -435,7 +492,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               {gift.letter_content && (
                 <section>
                   <h4 className="text-xs text-[#9E334B] font-bold mb-2">
-                    ၀၁ · မေတ္တာစာလွှာ
+                    ၀၁ · {tpl.momentLabels.letter}
                   </h4>
                   <p className="whitespace-pre-line">{gift.letter_content}</p>
                 </section>
@@ -444,7 +501,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               {gift.reasons_list && gift.reasons_list.length > 0 && (
                 <section className="border-t border-[#EFE0DC] pt-4">
                   <h4 className="text-xs text-[#9E334B] font-bold mb-2">
-                    ၀၂ · ချစ်ရတဲ့ အကြောင်းပြချက်များ
+                    ၀၂ · {tpl.momentLabels.reasons}
                   </h4>
                   <ul className="space-y-1.5 list-disc pl-5">
                     {gift.reasons_list.map((r, i) => (
@@ -457,7 +514,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               {gift.our_story && gift.our_story.length > 0 && (
                 <section className="border-t border-[#EFE0DC] pt-4">
                   <h4 className="text-xs text-[#9E334B] font-bold mb-2">
-                    ၀၃ · တို့နှစ်ယောက်ရဲ့ ပုံပြင်
+                    ၀၃ · {tpl.momentLabels.story}
                   </h4>
                   <div className="space-y-2">
                     {gift.our_story.map((p, i) => (
@@ -470,7 +527,7 @@ export default function FullGiftView({ gift }: FullGiftViewProps) {
               {gift.our_dreams && gift.our_dreams.length > 0 && (
                 <section className="border-t border-[#EFE0DC] pt-4">
                   <h4 className="text-xs text-[#9E334B] font-bold mb-2">
-                    ၀၄ · အနာဂတ် အိပ်မက်များ
+                    ၀၄ · {tpl.momentLabels.dreams}
                   </h4>
                   <ul className="space-y-1.5 list-disc pl-5">
                     {gift.our_dreams.map((d, i) => (

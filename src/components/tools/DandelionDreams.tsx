@@ -6,6 +6,7 @@ import { Wind, Sparkles, ArrowRight } from "lucide-react";
 interface DandelionDreamsProps {
   dreams?: string[];
   recipientName: string;
+  headingLabel?: string;
 }
 
 const DEFAULT_DREAMS = [
@@ -28,6 +29,7 @@ const SEED_VECTORS = [
 export default function DandelionDreams({
   dreams = DEFAULT_DREAMS,
   recipientName,
+  headingLabel = "အနာဂတ်အတွက် ဆုတောင်းလိုက်ပါ ✨",
 }: DandelionDreamsProps) {
   const dreamList = dreams && dreams.length > 0 ? dreams : DEFAULT_DREAMS;
   const [blown, setBlown] = useState(false);
@@ -49,7 +51,7 @@ export default function DandelionDreams({
         🌬️ တောက်ပသော 3D Dandelion
       </div>
       <h2 className="text-xl md:text-2xl font-bold text-[#3A2324] mb-3 text-center leading-snug">
-        အနာဂတ်အတွက် ဆုတောင်းလိုက်ပါ ✨
+        {headingLabel}
       </h2>
 
       {/* Glowing 3D Dandelion Puff */}

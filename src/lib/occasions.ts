@@ -16,44 +16,24 @@ export interface OccasionTemplate {
   ourStory: string[];
   places: GiftPlace[];
   ourDreams: string[];
+  musicUrl: string;
   themePreset: ThemePreset;
   toolsConfig: ToolsConfig;
   momentLabels: {
     letter: string;
     reasons: string;
     story: string;
+    storyEmoji: string;
     date: string;
+    dateFooter: string;
     dreams: string;
   };
   photos: GiftPhoto[];
 }
 
-const SHARED_PHOTOS: GiftPhoto[] = [
-  {
-    id: "p1",
-    url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80",
-    caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰",
-    date: "မေ ၁၈၊ ၂၀၂၂",
-  },
-  {
-    id: "p2",
-    url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800&auto=format&fit=crop&q=80",
-    caption: "ပျော်ရွှင်ဖွယ် အပြုံးလေးတွေ 😊",
-    date: "ဖေဖော်ဝါရီ ၁၄၊ ၂၀၂၃",
-  },
-  {
-    id: "p3",
-    url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&auto=format&fit=crop&q=80",
-    caption: "အမှတ်တရ နေ့ရက်တိုင်းမှာ အမြဲတူတူ 🌸",
-    date: "ဩဂုတ် ၀၈၊ ၂၀၂၄",
-  },
-  {
-    id: "p4",
-    url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&auto=format&fit=crop&q=80",
-    caption: "တစ်သက်လုံး မမေ့နိုင်မယ့် အခိုက်အတန့် 🌿",
-    date: "နိုဝင်ဘာ ၂၃၊ ၂၀၂၆",
-  },
-];
+const TRACK_ROMANTIC = "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3";
+const TRACK_ACOUSTIC = "https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3";
+const TRACK_SERENE = "https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3";
 
 export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTemplate> = {
   "love-letter": {
@@ -86,16 +66,23 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "အေးချမ်းတဲ့ နေ့ရက်တိုင်းကို အတူတူ ဖြတ်သန်းသွားမယ် 🤍",
       "နှစ်ယောက်အတူ ခရီးတွေ အများကြီး ထွက်ကြမယ် ✈️",
     ],
+    musicUrl: TRACK_ROMANTIC,
     themePreset: "classic-bloom",
     toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "မေတ္တာစာလွှာ",
       reasons: "ချစ်ရတဲ့အကြောင်း",
       story: "တို့နှစ်ယောက်ပုံပြင်",
+      storyEmoji: "🏡",
       date: "အမှတ်တရနေ့ရက်",
+      dateFooter: "စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ် 🤍",
       dreams: "အနာဂတ်အိပ်မက်",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "lv-1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1000&auto=format&fit=crop&q=80", caption: "အတူတူ စတွေ့ခဲ့တဲ့ နေ့ရက်လေး 🥰", date: "မေ ၁၈၊ ၂၀၂၂" },
+      { id: "lv-2", url: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?w=1000&auto=format&fit=crop&q=80", caption: "မေ့အတွက် နှင်းဆီပန်းလေးများ 🌹", date: "ဖေဖော်ဝါရီ ၁၄" },
+      { id: "lv-3", url: "https://images.unsplash.com/photo-1529519195486-16945f0fb37f?w=1000&auto=format&fit=crop&q=80", caption: "လက်ချင်းဆက်တွဲထားမယ့် အချိန်တိုင်း 🤍", date: "အမှတ်တရ" },
+    ],
   },
 
   birthday: {
@@ -107,8 +94,8 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     recipientName: "သော်တာ",
     senderName: "မင်းခန့်",
     loveStartDate: "2002-12-02",
-    teaserHeadline: "ဒီနေ့လို ထူးခြားတဲ့ မွေးနေ့လေးအတွက် အထူးလက်ဆောင် 🎁",
-    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး မွေးနေ့ဆုတောင်း စာလွှာကို ဖွင့်ကြည့်ပါ 🎂",
+    teaserHeadline: "ဒီနေ့လို ထူးခြားတဲ့ မွေးနေ့လေးအတွက် 3D မွေးနေ့ကိတ်နှင့် လက်ဆောင် 🎂",
+    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး မွေးနေ့ကိတ် ဖယောင်းတိုင်မှုတ်ဖို့ ဖွင့်ကြည့်ပါ 🎉",
     letterContent:
       "ပျော်ရွှင်ဖွယ် မွေးနေ့ပါ သော်တာ...\n\nဒီနေ့ကတော့ လောကကြီးထဲကို သော်တာ စတင်ရောက်ရှိလာခဲ့တဲ့ အလှပဆုံး နေ့ရက်လေးပါပဲ။\n\nမွေးနေ့မှစပြီး နောင်နှစ်ပေါင်းများစွာတိုင်အောင် စိတ်ချမ်းသာခြင်း၊ ကျန်းမာခြင်းတွေနဲ့အတူ မျှော်လင့်ထားတဲ့ အိပ်မက်တွေ အားလုံး ပြည့်ဝပါစေလို့ ဆုမွန်ကောင်း တောင်းပေးလိုက်ပါတယ် 🎂✨",
     reasonsList: [
@@ -122,23 +109,30 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     places: [
       { id: "pl-1", name: "မွေးနေ့ကိတ် အတူခွဲခဲ့တဲ့ ဆိုင်လေး", date: "ဒီဇင်ဘာ ၂", note: "ဖယောင်းတိုင်မီးမှုတ်ပြီး ဆုတောင်းခဲ့ကြတဲ့ ညနေခင်း 🎂", x: 35, y: 42 },
-      { id: "pl-2", name: "ပျော်ရွှင်စွာ ဓာတ်ပုံရိုက်ခဲ့တဲ့ ပန်းခြံ", date: "မွေးနေ့အမှတ်တရ", note: "ရယ်မောသံတွေ ပြည့်နှက်နေခဲ့တဲ့ နေရာ 🌸", x: 68, y: 52 },
+      { id: "pl-2", name: "မွေးနေ့ပါတီ ကျင်းပရာ ဥယျာဉ်", date: "မွေးနေ့အမှတ်တရ", note: "ပူဖောင်းတွေနဲ့ ပျော်ရွှင်ခဲ့ကြတဲ့ နေရာ 🎈", x: 68, y: 52 },
     ],
     ourDreams: [
       "ဒီနှစ် မွေးနေ့မှစပြီး ကျန်းမာပျော်ရွှင်ပါစေ 🌿",
       "စိတ်ကူးထားတဲ့ ခရီးစဉ်တွေ အကုန်သွားနိုင်ပါစေ ✈️",
       "အလုပ်အကိုင်နဲ့ ဘဝလမ်းကြောင်းတိုင်း အောင်မြင်ပါစေ 🌟",
     ],
+    musicUrl: TRACK_ACOUSTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, cake: true, reasons: true, ourStory: false, memories: true, loveCounter: true, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "မွေးနေ့စာလွှာ",
       reasons: "မွေးနေ့ဂုဏ်ပြုချက်",
       story: "မွေးနေ့အမှတ်တရ",
+      storyEmoji: "🎂",
       date: "မွေးဖွားသည့်နေ့ရက်",
+      dateFooter: "ပျော်ရွှင်ဖွယ် မွေးနေ့ပေါင်းများစွာ ဖြတ်သန်းနိုင်ပါစေ 🎂",
       dreams: "မွေးနေ့ဆုတောင်း",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "bd-1", url: "https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=1000&auto=format&fit=crop&q=80", caption: "အလှပဆုံး မွေးနေ့ကိတ်လေး 🎂", date: "Happy Birthday" },
+      { id: "bd-2", url: "https://images.unsplash.com/photo-1774290686682-ac824d987a9e?w=1000&auto=format&fit=crop&q=80", caption: "မွေးနေ့ ဖယောင်းတိုင်မီးလေးများ 🕯️", date: "Make a Wish" },
+      { id: "bd-3", url: "https://images.unsplash.com/photo-1761296152332-88ada22be48a?w=1000&auto=format&fit=crop&q=80", caption: "ချိုမြိန်ပျော်ရွှင်ရသော မွေးနေ့ပွဲ 🎉", date: "Celebration" },
+    ],
   },
 
   anniversary: {
@@ -171,16 +165,23 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "နောင်နှစ်ပေါင်းများစွာတိုင်အောင် အတူရှိသွားမယ် 💍",
       "နွေးထွေးပျော်ရွှင်ရတဲ့ ကိုယ်ပိုင်မိသားစုလေး တည်ဆောက်မယ် 🏡",
     ],
+    musicUrl: TRACK_ROMANTIC,
     themePreset: "classic-bloom",
     toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "နှစ်ပတ်လည်စာလွှာ",
       reasons: "ချစ်ရတဲ့အကြောင်း",
       story: "တို့နှစ်ယောက်ပုံပြင်",
+      storyEmoji: "🏡",
       date: "အတူရှိခဲ့သောရက်",
+      dateFooter: "စက္ကန့်တိုင်းမှာ ပိုချစ်လာတယ် 🤍",
       dreams: "အနာဂတ်အိပ်မက်",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "an-1", url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1000&auto=format&fit=crop&q=80", caption: "စတင်လက်တွဲခဲ့တဲ့ နေ့ရက် 🥰", date: "မေ ၁၈၊ ၂၀၂၁" },
+      { id: "an-2", url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1000&auto=format&fit=crop&q=80", caption: "အတူတူ ရယ်မောခဲ့တဲ့ နှစ်များ 😊", date: "၂၀၂၃" },
+      { id: "an-3", url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1000&auto=format&fit=crop&q=80", caption: "ထာဝရ အတူတူရှိသွားမယ် 🤍", date: "၂၀၂၆" },
+    ],
   },
 
   valentine: {
@@ -212,16 +213,23 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "Valentine နေ့တိုင်းကို အတူတူ ဖြတ်သန်းမယ် 💖",
       "အမြဲတမ်း လက်တွဲမဖြုတ်ဘဲ ချစ်သွားမယ် 🌹",
     ],
+    musicUrl: TRACK_ROMANTIC,
     themePreset: "classic-bloom",
     toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "ချစ်သူများနေ့စာလွှာ",
       reasons: "ချစ်ရတဲ့နှင်းဆီများ",
       story: "တို့နှစ်ယောက်ပုံပြင်",
+      storyEmoji: "🌹",
       date: "ချစ်သူများနေ့ရက်",
+      dateFooter: "နေ့ရက်တိုင်းဟာ Valentine's Day ပါပဲ 💖",
       dreams: "ချစ်ခြင်းဆုတောင်း",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "vl-1", url: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?w=1000&auto=format&fit=crop&q=80", caption: "Valentine နှင်းဆီပန်းလေးများ 🌹", date: "ဖေဖော်ဝါရီ ၁၄" },
+      { id: "vl-2", url: "https://images.unsplash.com/photo-1523693916903-027d144a2b7d?w=1000&auto=format&fit=crop&q=80", caption: "ချစ်ခြင်းမေတ္တာ ပန်းစည်း 💐", date: "Happy Valentine" },
+      { id: "vl-3", url: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=1000&auto=format&fit=crop&q=80", caption: "အတူတူ ဖြတ်သန်းခဲ့သော ညနေခင်း 💖", date: "Forever" },
+    ],
   },
 
   proposal: {
@@ -234,7 +242,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     senderName: "သီဟ",
     loveStartDate: "2020-09-10",
     teaserHeadline: "ဘဝတစ်ခုလုံးအတွက် အရေးကြီးဆုံး မေးခွန်းလေးတစ်ခု 💍",
-    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး စာလွှာအဆုံးအထိ ဖတ်ကြည့်ပေးပါ 💐",
+    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး ကတ္တီပါလက်စွပ်ဘူးလေးကို ဖွင့်ကြည့်ပေးပါ 💐",
     letterContent:
       "ချစ်ရတဲ့ ရတနာ...\n\nဒီနေ့အထိ အတူတူ ဖြတ်သန်းလာခဲ့ကြတဲ့ အချိန်တွေအတွင်းမှာ ရတနာဟာ ကိုယ့်ဘဝရဲ့ တစ်ဦးတည်းသော လက်တွဲဖော် ဖြစ်တယ်ဆိုတာ အကြွင်းမဲ့ သေချာသွားခဲ့ပါပြီ။\n\nမနက်တိုင်း အတူနိုးထပြီး ဘဝရဲ့ ကျန်ရှိနေတဲ့ နေ့ရက်အားလုံးကို အတူတူ လျှောက်လှမ်းချင်ပါတယ်။ ကိုယ့်ကို လက်ထပ်ခွင့်ပြုနိုင်မလား ရတနာ 💍💐",
     reasonsList: [
@@ -254,16 +262,23 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "တစ်သက်လုံး မခွဲမခွာ အတူနေထိုင်သွားမယ် 💍",
       "ကိုယ်ပိုင် အိမ်လေးတစ်လုံးမှာ ပျော်ရွှင်စွာ နေထိုင်မယ် 🏡",
     ],
+    musicUrl: TRACK_ROMANTIC,
     themePreset: "golden-luxury",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, proposalRing: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "လက်ထပ်ခွင့်စာလွှာ",
       reasons: "လက်တွဲလိုရတဲ့အကြောင်း",
       story: "တို့နှစ်ယောက်ခရီး",
+      storyEmoji: "💍",
       date: "အတူရှိခဲ့သောရက်",
+      dateFooter: "တစ်သက်တာ လက်တွဲသွားကြမယ် 💍",
       dreams: "တစ်သက်တာအိပ်မက်",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "pr-1", url: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=1000&auto=format&fit=crop&q=80", caption: "ရတနာ့အတွက် စိန်လက်စွပ်လေး 💍", date: "Forever Yes" },
+      { id: "pr-2", url: "https://images.unsplash.com/photo-1738025274101-1010cb32553f?w=1000&auto=format&fit=crop&q=80", caption: "မင်္ဂလာပန်းစည်းနှင့် လက်စွပ် 💐", date: "Will You Marry Me?" },
+      { id: "pr-3", url: "https://images.unsplash.com/photo-1529519195486-16945f0fb37f?w=1000&auto=format&fit=crop&q=80", caption: "တစ်သက်လုံး တွဲထားမယ့် လက်လေး 🤍", date: "Always" },
+    ],
   },
 
   apology: {
@@ -276,7 +291,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     senderName: "ကောင်းထက်",
     loveStartDate: "2023-03-15",
     teaserHeadline: "ရင်ထဲကနေ လေးလေးနက်နက် တောင်းပန်ချင်တဲ့ စာလွှာလေး 🥺",
-    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး ခွင့်လွှတ်ပေးဖို့ ဖတ်ကြည့်ပေးပါနော် 🤍",
+    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး ခွင့်လွှတ်ပေးဖို့ ဖတ်ကြည့်ပေးပါနော် 🕊️",
     letterContent:
       "ချစ်ရတဲ့ ချယ်ရီ...\n\nပြီးခဲ့တဲ့ အမှားလေးအတွက် ကိုယ့်ဘက်က တကယ်ကို စိတ်မကောင်း ဖြစ်ရပါတယ်။ ချယ်ရီ ဝမ်းနည်းစိတ်ညစ်သွားရတာကို မြင်ရတာ ကိုယ့်အတွက် အခက်ခဲဆုံးပါပဲ။\n\nနောက်တစ်ခါ ဒီလိုမျိုး ထပ်မဖြစ်စေရပါဘူးလို့ ကတိပေးပါတယ်။ စိတ်ဆိုးပြေပြီး ပြန်ပြုံးပြပါတော့နော် 🥺🤍",
     reasonsList: [
@@ -285,7 +300,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "ချယ်ရီ့ရဲ့ အပြုံးလေးကိုပဲ အမြဲတမ်း မြင်ချင်မိလို့ 🌹",
     ],
     ourStory: [
-      "တစ်ခါတလေ နားလည်မှုလွဲတာလေးတွေ ရှိတတ်ပေမယ့် အချစ်တွေကတော့ ဘယ်တော့မှ မလျော့သွားပါဘူး။",
+      "တစ်ခါတလေ နားလည်မှုလွဲတာလေးတွေ ရှိတတ်ပေမယ့် ချစ်ခြင်းတွေကတော့ ဘယ်တော့မှ မလျော့သွားပါဘူး။",
       "နောက်ဆိုရင် ပိုပြီး ဂရုစိုက်နားလည်ပေးပါ့မယ်နော်... ခွင့်လွှတ်ပေးပါ 🤍",
     ],
     places: [
@@ -295,16 +310,23 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "နားလည်မှုအပြည့်နဲ့ အမြဲတမ်း အတူရှိသွားမယ် 🤍",
       "စိတ်ညစ်စရာတွေအစား အပြုံးတွေပဲ ဖန်တီးပေးမယ် 😊",
     ],
+    musicUrl: TRACK_SERENE,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: false, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, apologyMoment: true, reasons: true, ourStory: true, memories: true, loveCounter: false, ourPlaces: false, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "တောင်းပန်စာလွှာ",
       reasons: "တန်ဖိုးထားရတဲ့အကြောင်း",
       story: "ပြန်လည်သင့်မြတ်ခြင်း",
+      storyEmoji: "🕊️",
       date: "အမှတ်တရနေ့",
+      dateFooter: "နားလည်မှုအပြည့်နဲ့ အတူရှိသွားမယ် 🤍",
       dreams: "ကတိသစ္စာများ",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "ap-1", url: "https://images.unsplash.com/photo-1523693916903-027d144a2b7d?w=1000&auto=format&fit=crop&q=80", caption: "စိတ်ပြေစေဖို့ နှင်းဆီပန်းဖြူနဲ့ ပန်းရောင်စည်း 💐", date: "I'm Sorry" },
+      { id: "ap-2", url: "https://images.unsplash.com/photo-1763073064881-9bf81eadd3e2?w=1000&auto=format&fit=crop&q=80", caption: "စိတ်အေးချမ်းစေမယ့် ပန်းအိုးလေး 🌸", date: "Peace Offering" },
+      { id: "ap-3", url: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?w=1000&auto=format&fit=crop&q=80", caption: "အမြဲတမ်း ချစ်ခင်တန်ဖိုးထားပါတယ် 🤍", date: "Forgive Me" },
+    ],
   },
 
   graduation: {
@@ -317,7 +339,7 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     senderName: "ညီမလေး ယွန်း",
     loveStartDate: "2026-11-20",
     teaserHeadline: "ကြိုးစားမှုတွေ အောင်မြင်ခဲ့ပြီ! ဘွဲ့နှင်းသဘင် ဂုဏ်ပြုစာလွှာ 🎓✨",
-    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး ဂုဏ်ပြုစာလွှာနဲ့ အမှတ်တရများကို ဖွင့်ကြည့်ပါ 💐",
+    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး ဂုဏ်ပြုစာလွှာနဲ့ ဘွဲ့နှင်းသဘင် အမှတ်တရများကို ဖွင့်ကြည့်ပါ 🎓",
     letterContent:
       "ဂုဏ်ယူပါတယ် မမစုမြတ်...\n\nနှစ်ပေါင်းများစွာ မနေမနား ကြိုးစားအားထုတ်ခဲ့သမျှတွေ ဒီနေ့မှာ လှပတဲ့ အသီးအပွင့်အဖြစ် ဘွဲ့ဝတ်စုံလေးနဲ့ မြင်တွေ့ရလို့ အရမ်းကို ဝမ်းသာဂုဏ်ယူမိပါတယ်။\n\nရှေ့ဆက်ရမယ့် အသက်မွေးဝမ်းကျောင်း လမ်းကြောင်းတိုင်းမှာလည်း အောင်မြင်မှုတွေ အမြဲဆွတ်ခူးနိုင်ပါစေ 🎓✨",
     reasonsList: [
@@ -331,21 +353,29 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     ],
     places: [
       { id: "pl-1", name: "တက္ကသိုလ် ဘွဲ့နှင်းသဘင်ခန်းမ", date: "နိုဝင်ဘာ ၂၀၊ ၂၀၂၆", note: "ဘွဲ့ဝတ်စုံနဲ့ အမှတ်တရ ဓာတ်ပုံရိုက်ခဲ့တဲ့ နေရာ 🎓", x: 48, y: 42 },
+      { id: "pl-2", name: "တက္ကသိုလ် စာကြည့်တိုက်", date: "ကျောင်းသားဘဝ", note: "စာမေးပွဲအတွက် ကြိုးစားခဲ့ရတဲ့ နေရာ 📚", x: 30, y: 58 },
     ],
     ourDreams: [
       "အိပ်မက်ထဲက အလုပ်အကိုင်ကောင်း ရရှိပါစေ 💼",
       "အောင်မြင်ကျော်ကြားပြီး ပျော်ရွှင်ရပါစေ ✨",
     ],
+    musicUrl: TRACK_SERENE,
     themePreset: "golden-luxury",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: false, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "ဂုဏ်ပြုစာလွှာ",
       reasons: "ဂုဏ်ယူရတဲ့အကြောင်း",
       story: "ကြိုးစားခဲ့ပုံများ",
+      storyEmoji: "🎓",
       date: "ဘွဲ့ယူသည့်နေ့",
+      dateFooter: "အောင်မြင်မှုတွေ အမြဲဆွတ်ခူးနိုင်ပါစေ 🎓✨",
       dreams: "အနာဂတ်အောင်မြင်မှု",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "gr-1", url: "https://images.unsplash.com/photo-1623461487986-9400110de28e?w=1000&auto=format&fit=crop&q=80", caption: "ဘွဲ့ဝတ်စုံနဲ့ ဂုဏ်ယူဖွယ် အခိုက်အတန့် 🎓", date: "Graduation Day" },
+      { id: "gr-2", url: "https://images.unsplash.com/photo-1627556704302-624286467c65?w=1000&auto=format&fit=crop&q=80", caption: "ကြိုးစားမှုတွေရဲ့ အသီးအပွင့် ✨", date: "Class of 2026" },
+      { id: "gr-3", url: "https://images.unsplash.com/photo-1761781342506-821be95168c5?w=1000&auto=format&fit=crop&q=80", caption: "သူငယ်ချင်းများနှင့် အောင်ပွဲခံနေ့ 🎉", date: "Congrats!" },
+    ],
   },
 
   friendship: {
@@ -357,8 +387,8 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
     recipientName: "သဲသဲ",
     senderName: "ဖြိုး",
     loveStartDate: "2018-06-05",
-    teaserHeadline: "နှစ်တွေဘယ်လောက်ကြာကြာ မပြောင်းလဲတဲ့ Bestie အတွက် လက်ဆောင် 🤝✨",
-    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး တို့နှစ်ယောက်ရဲ့ အမှတ်တရတွေကို ဖွင့်ကြည့်ပါ 💖",
+    teaserHeadline: "နှစ်တွေဘယ်လောက်ကြာကြာ မပြောင်းလဲတဲ့ Bestie အတွက် ဉာဏ်စမ်းဂိမ်းနှင့် စာလွှာ 🤝✨",
+    teaserNote: "ဖယောင်းတံဆိပ်လေးကို နှိပ်ပြီး Bestie ဉာဏ်စမ်းဂိမ်းနဲ့ အမှတ်တရတွေကို ဖွင့်ကြည့်ပါ 💛",
     letterContent:
       "အချစ်ဆုံး Bestie သဲသဲရေ...\n\nငယ်ငယ်လေးကတည်းကနေ အခုချိန်အထိ ပျော်စရာတွေ၊ ဝမ်းနည်းစရာတွေ အကုန်လုံးကို အတူတူ မျှဝေခံစားပေးလာတဲ့အတွက် ကျေးဇူးအများကြီး တင်ပါတယ်။\n\nဘယ်နေရာပဲ ရောက်နေပါစေ နင်က ငါ့အတွက် အမြဲတမ်း အကောင်းဆုံး သူငယ်ချင်း ဖြစ်နေမှာပါ 🤝💛",
     reasonsList: [
@@ -371,23 +401,30 @@ export const OCCASION_TEMPLATES: Record<Exclude<EventType, "custom">, OccasionTe
       "အသက်ကြီးတဲ့အထိ ဒီလိုပဲ မုန့်အတူစား၊ ခရီးအတူသွားကြမယ်နော် Bestie 💛",
     ],
     places: [
-      { id: "pl-1", name: "အမြဲထိုင်နေကျ မုန့်ဟင်းခါးဆိုင်", date: "ကျောင်းသားဘဝ", note: "အတူမုန့်စားရင်း စကားတွေဖောင်ဖွဲ့ခဲ့ရာ 🍜", x: 34, y: 50 },
-      { id: "pl-2", name: "ကမ်းခြေ အမှတ်တရ ခရီး", date: "နွေရာသီ", note: "သူငယ်ချင်းတွေ စုပြီး ပျော်ခဲ့ကြတဲ့ ခရီးစဉ် 🏖️", x: 68, y: 38 },
+      { id: "pl-1", name: "အမြဲထိုင်နေကျ ကော်ဖီဆိုင်", date: "ကျောင်းသားဘဝ", note: "အတူမုန့်စားရင်း စကားတွေဖောင်ဖွဲ့ခဲ့ရာ ☕", x: 34, y: 50 },
+      { id: "pl-2", name: "တောင်တက် အမှတ်တရ ခရီး", date: "နွေရာသီ", note: "သူငယ်ချင်းတွေ စုပြီး ပျော်ခဲ့ကြတဲ့ ခရီးစဉ် ⛰️", x: 68, y: 38 },
     ],
     ourDreams: [
       "နှစ်ယောက်အတူ ခရီးတွေ ထပ်ထွက်ကြမယ် ✈️",
       "အသက်ကြီးတဲ့အထိ Bestie တွေအဖြစ် အမြဲရှိနေမယ် 🤝",
     ],
+    musicUrl: TRACK_ACOUSTIC,
     themePreset: "classic-bloom",
-    toolsConfig: { letter: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
+    toolsConfig: { letter: true, bestieQuiz: true, reasons: true, ourStory: true, memories: true, loveCounter: true, ourPlaces: true, ourDreams: true, ourSong: true, video: false },
     momentLabels: {
       letter: "သူငယ်ချင်းစာလွှာ",
       reasons: "Bestie ဖြစ်ရတဲ့အကြောင်း",
       story: "တို့နှစ်ယောက်အမှတ်တရ",
+      storyEmoji: "🤝",
       date: "ခင်မင်ခဲ့သောရက်",
+      dateFooter: "တစ်သက်လုံး မခွဲမခွာ Bestie တွေအဖြစ် ရှိနေမယ် 💛",
       dreams: "အတူလုပ်ချင်တာများ",
     },
-    photos: SHARED_PHOTOS,
+    photos: [
+      { id: "fr-1", url: "https://images.unsplash.com/photo-1582298538104-fe2e74c27f59?w=1000&auto=format&fit=crop&q=80", caption: "ကော်ဖီသောက်ရင်း ရယ်မောနေကြတဲ့ Besties ☕😂", date: "Best Friends" },
+      { id: "fr-2", url: "https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?w=1000&auto=format&fit=crop&q=80", caption: "သူငယ်ချင်းတွေအတူ တောင်တက်ခရီး ⛰️", date: "Adventure" },
+      { id: "fr-3", url: "https://images.unsplash.com/photo-1761206532410-f0042edbeb9b?w=1000&auto=format&fit=crop&q=80", caption: "နေဝင်ချိန်အတူ ငေးခဲ့ကြတဲ့ ညနေခင်း 🌅", date: "Forever Friends" },
+    ],
   },
 };
 
@@ -411,7 +448,7 @@ export function buildDemoGiftFromTemplate(tpl: OccasionTemplate): Gift {
     our_story: tpl.ourStory,
     places: tpl.places,
     our_dreams: tpl.ourDreams,
-    background_music_url: "https://assets.mixkit.co/music/preview/mixkit-romantic-moment-114.mp3",
+    background_music_url: tpl.musicUrl,
     video_url: "",
     photos: tpl.photos,
     tools_config: tpl.toolsConfig,

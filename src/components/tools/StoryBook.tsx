@@ -7,6 +7,8 @@ interface StoryBookProps {
   pages?: string[];
   senderName: string;
   recipientName: string;
+  storyTitle?: string;
+  storyEmoji?: string;
 }
 
 const DEFAULT_PAGES = [
@@ -19,6 +21,8 @@ export default function StoryBook({
   pages = DEFAULT_PAGES,
   senderName,
   recipientName,
+  storyTitle = "တို့နှစ်ယောက်ရဲ့ ပုံပြင်",
+  storyEmoji = "🏡",
 }: StoryBookProps) {
   const storyPages = pages && pages.length > 0 ? pages : DEFAULT_PAGES;
   const [pageIdx, setPageIdx] = useState(0);
@@ -77,10 +81,10 @@ export default function StoryBook({
           {/* Left Page: Sculpted Story Title & Keepsake */}
           <div className="hidden md:flex flex-col items-center justify-center p-6 border-r border-[#F0E1DD] bg-[#FFFDF9]/80 text-center">
             <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FCE3E7] to-[#F3C5CE] border-2 border-white shadow-md flex items-center justify-center text-2xl mb-3">
-              🏡
+              {storyEmoji}
             </div>
             <div className="text-xs font-bold text-[#9E334B] mb-1">
-              Pop-up ပုံပြင်စာအုပ်
+              Pop-up အမှတ်တရ စာအုပ်
             </div>
             <span className="text-xs text-[#6E5A5B]">
               {senderName} နှင့် {recipientName}
@@ -92,7 +96,7 @@ export default function StoryBook({
             <div>
               <div className="flex items-center justify-between mb-3 border-b border-[#F0E1DD] pb-2">
                 <span className="text-xs text-[#9E334B] font-bold">
-                  တို့နှစ်ယောက်ရဲ့ ပုံပြင် 📖
+                  {storyTitle} 📖
                 </span>
                 <span className="text-[11px] font-mono text-[#8E6F73]">
                   စာမျက်နှာ {pageIdx + 1} / {storyPages.length}

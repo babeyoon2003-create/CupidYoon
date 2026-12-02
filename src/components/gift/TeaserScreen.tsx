@@ -76,7 +76,61 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
   };
 
   if (isExpired) {
-    return (
+    const getSealEmoji = () => {
+    switch (gift.event_type) {
+      case "birthday":
+        return "🎂";
+      case "graduation":
+        return "🎓";
+      case "friendship":
+        return "🤝";
+      case "apology":
+        return "🕊️";
+      case "proposal":
+        return "💍";
+      default:
+        return "♥";
+    }
+  };
+
+  const getEnvelopePalette = () => {
+    switch (gift.event_type) {
+      case "birthday":
+        return {
+          bg: "linear-gradient(150deg, #FFEBD9 0%, #FFD0B8 55%, #F8B097 100%)",
+          flap: "linear-gradient(170deg, #FFF3E8 0%, #FFD6C2 65%, #F7BA9F 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #F97316 0%, #C2410C 60%, #9A3412 100%)",
+        };
+      case "graduation":
+        return {
+          bg: "linear-gradient(150deg, #F6EFE0 0%, #E7D8B6 55%, #D4BC88 100%)",
+          flap: "linear-gradient(170deg, #FFFDF7 0%, #EDE0C4 65%, #DBC696 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #334155 0%, #1E293B 60%, #0F172A 100%)",
+        };
+      case "friendship":
+        return {
+          bg: "linear-gradient(150deg, #E2F4EA 0%, #BCE3CD 55%, #96CFB0 100%)",
+          flap: "linear-gradient(170deg, #F2FBF6 0%, #CAEBD8 65%, #A6D7BC 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #34D399 0%, #059669 60%, #065F46 100%)",
+        };
+      case "apology":
+        return {
+          bg: "linear-gradient(150deg, #EFE8FA 0%, #DACBF2 55%, #C3ACE8 100%)",
+          flap: "linear-gradient(170deg, #F8F4FF 0%, #E3D6F7 65%, #CEBAED 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #A78BFA 0%, #6D4C7D 60%, #4C3359 100%)",
+        };
+      default:
+        return {
+          bg: "linear-gradient(150deg, #FCE3E7 0%, #F5C7CF 55%, #EBACB7 100%)",
+          flap: "linear-gradient(170deg, #FFEBF0 0%, #F7CDD6 65%, #EEB5C2 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #E57A93 0%, #B8425E 58%, #83223A 100%)",
+        };
+    }
+  };
+
+  const envPalette = getEnvelopePalette();
+
+  return (
       <div className="min-h-screen flex items-center justify-center p-4 diorama-silk text-[#3A2324]">
         <div className="max-w-md w-full diorama-glass p-8 rounded-[2rem] text-center">
           <Clock className="w-14 h-14 text-[#9E334B] mx-auto mb-4 animate-pulse" />
@@ -94,6 +148,60 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
       </div>
     );
   }
+
+  const getSealEmoji = () => {
+    switch (gift.event_type) {
+      case "birthday":
+        return "🎂";
+      case "graduation":
+        return "🎓";
+      case "friendship":
+        return "🤝";
+      case "apology":
+        return "🕊️";
+      case "proposal":
+        return "💍";
+      default:
+        return "♥";
+    }
+  };
+
+  const getEnvelopePalette = () => {
+    switch (gift.event_type) {
+      case "birthday":
+        return {
+          bg: "linear-gradient(150deg, #FFEBD9 0%, #FFD0B8 55%, #F8B097 100%)",
+          flap: "linear-gradient(170deg, #FFF3E8 0%, #FFD6C2 65%, #F7BA9F 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #F97316 0%, #C2410C 60%, #9A3412 100%)",
+        };
+      case "graduation":
+        return {
+          bg: "linear-gradient(150deg, #F6EFE0 0%, #E7D8B6 55%, #D4BC88 100%)",
+          flap: "linear-gradient(170deg, #FFFDF7 0%, #EDE0C4 65%, #DBC696 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #334155 0%, #1E293B 60%, #0F172A 100%)",
+        };
+      case "friendship":
+        return {
+          bg: "linear-gradient(150deg, #E2F4EA 0%, #BCE3CD 55%, #96CFB0 100%)",
+          flap: "linear-gradient(170deg, #F2FBF6 0%, #CAEBD8 65%, #A6D7BC 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #34D399 0%, #059669 60%, #065F46 100%)",
+        };
+      case "apology":
+        return {
+          bg: "linear-gradient(150deg, #EFE8FA 0%, #DACBF2 55%, #C3ACE8 100%)",
+          flap: "linear-gradient(170deg, #F8F4FF 0%, #E3D6F7 65%, #CEBAED 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #A78BFA 0%, #6D4C7D 60%, #4C3359 100%)",
+        };
+      default:
+        return {
+          bg: "linear-gradient(150deg, #FCE3E7 0%, #F5C7CF 55%, #EBACB7 100%)",
+          flap: "linear-gradient(170deg, #FFEBF0 0%, #F7CDD6 65%, #EEB5C2 100%)",
+          seal: "radial-gradient(circle at 32% 28%, #E57A93 0%, #B8425E 58%, #83223A 100%)",
+        };
+    }
+  };
+
+  const envPalette = getEnvelopePalette();
 
   return (
     <div className="min-h-[100dvh] w-full diorama-silk flex flex-col items-center justify-between p-5 relative overflow-hidden select-none">
@@ -123,7 +231,10 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
           <div className="absolute -bottom-7 inset-x-8 h-8 bg-[#8C4654]/25 rounded-full blur-xl pointer-events-none transition-transform group-hover:scale-105" />
 
           {/* Envelope Body & Sliding Frosted Card */}
-          <div className="absolute inset-0 rounded-[1.8rem] diorama-blush-3d border-2 border-white/75 overflow-hidden">
+          <div
+            className="absolute inset-0 rounded-[1.8rem] border-2 border-white/75 overflow-hidden shadow-[0_26px_50px_-12px_rgba(110,65,68,0.28)]"
+            style={{ background: envPalette.bg }}
+          >
             {/* Inner Striped Liner Visible When Flap Opens */}
             <div
               className={`absolute inset-0 envelope-liner-stripes transition-opacity duration-500 ${
@@ -149,8 +260,9 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
 
           {/* 3D Front Cushion Pocket */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[66%] diorama-blush-3d rounded-b-[1.8rem] border-x-2 border-b-2 border-white/70 z-20 flex flex-col items-center justify-end pb-5 px-6 text-center"
+            className="absolute inset-x-0 bottom-0 h-[66%] rounded-b-[1.8rem] border-x-2 border-b-2 border-white/70 z-20 flex flex-col items-center justify-end pb-5 px-6 text-center"
             style={{
+              background: envPalette.bg,
               clipPath: "polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%)",
             }}
           >
@@ -174,14 +286,14 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
             <div
               className="w-full h-full rounded-t-[1.8rem] border-t-2 border-x-2 border-white/80"
               style={{
-                background: "linear-gradient(170deg, #FFEBF0 0%, #F7CDD6 65%, #EEB5C2 100%)",
-                boxShadow: "0 10px 24px rgba(140, 65, 80, 0.22)",
+                background: envPalette.flap,
+                boxShadow: "0 10px 24px rgba(110, 65, 68, 0.22)",
                 clipPath: "polygon(0 0, 100% 0, 50% 100%)",
               }}
             />
           </div>
 
-          {/* 3D Sculpted Glossy Rose-Pink Heart Wax Seal */}
+          {/* 3D Sculpted Wax Seal */}
           <div
             className={`absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-500 ${
               isUnwrapping ? "scale-0 opacity-0" : "group-hover:scale-110 active:scale-95"
@@ -189,19 +301,12 @@ export default function TeaserScreen({ gift, onUnlock, isExpired }: TeaserScreen
           >
             <div className="w-[74px] h-[74px] rounded-full p-1 animate-pulse-glow flex items-center justify-center relative"
               style={{
-                background: "radial-gradient(circle at 32% 28%, #E57A93 0%, #B8425E 58%, #83223A 100%)",
-                boxShadow: "0 14px 28px rgba(130, 34, 58, 0.45), inset 0 3px 6px rgba(255,255,255,0.6), inset 0 -4px 8px rgba(85,15,32,0.5)",
+                background: envPalette.seal,
+                boxShadow: "0 14px 28px rgba(85, 35, 50, 0.38), inset 0 3px 6px rgba(255,255,255,0.6), inset 0 -4px 8px rgba(45,15,25,0.4)",
               }}
             >
-              {/* Inner Embossed Ring */}
-              <div className="w-12 h-12 rounded-full border-2 border-[#FFD2DC]/45 flex items-center justify-center shadow-inner">
-                <svg viewBox="0 0 32 32" className="w-7 h-7 drop-shadow">
-                  <path
-                    d="M16 27s-9.5-6.1-11.7-12C2.8 10.9 5.5 6.5 9.8 6.5c2.5 0 4.8 1.4 6.2 3.4 1.4-2 3.7-3.4 6.2-3.4 4.3 0 7 4.4 5.5 8.5C25.5 20.9 16 27 16 27z"
-                    fill="#FFE8EE"
-                    fillOpacity="0.92"
-                  />
-                </svg>
+              <div className="w-12 h-12 rounded-full border-2 border-white/45 flex items-center justify-center shadow-inner text-2xl text-white">
+                {getSealEmoji()}
               </div>
             </div>
           </div>
