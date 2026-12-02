@@ -2,7 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import { Gift, AgentUser } from "@/types/database";
-import { fetchAllGifts, deleteGiftById } from "@/lib/supabase";
+import {
+  fetchAllGiftsWithStatus,
+  deleteGiftById,
+  syncLocalGiftsToCloud,
+} from "@/lib/supabase";
 import GiftBuilder from "./GiftBuilder";
 import {
   Sparkles,
@@ -21,6 +25,8 @@ import {
   Search,
   LogOut,
   Shield,
+  Cloud,
+  RefreshCw,
 } from "lucide-react";
 
 interface AdminDashboardProps {
@@ -34,6 +40,9 @@ interface AdminDashboardProps {
 export default function AdminDashboard({ currentUser, onLogout }: AdminDashboardProps) {
   const [gifts, setGifts] = useState<Gift[]>([]);
   const [loading, setLoading] = useState(true);
+  const [cloudConnected, setCloudConnected] = useState<boolean | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncMessage, setSyncMessage] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [showBuilder, setShowBuilder] = useState(false);
   const [activeTab, setActiveTab] = useState<"gifts" | "agents">("gifts");
@@ -57,15 +66,47 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
   const [newAgentName, setNewAgentName] = useState("");
   const [newAgentQuota, setNewAgentQuota] = useState(15);
 
-  const loadData = async () => {
+  const loadData = async (autoSync = false) => {
     setLoading(true);
-    const data = await fetchAllGifts();
-    setGifts(data);
+    const res = await fetchAllGiftsWithStatus();
+    setGifts(res.gifts);
+    setCloudConnected(res.cloudConnected);
     setLoading(false);
+
+    // If cloud is connected, automatically push any local-only gifts from this browser up to Supabase
+    if (autoSync && res.cloudConnected) {
+      const synced = await syncLocalGiftsToCloud();
+      if (synced.syncedCount > 0) {
+        const refreshed = await fetchAllGiftsWithStatus();
+        setGifts(refreshed.gifts);
+        setSyncMessage(`☁️ စက်ထဲရှိ Gift ${synced.syncedCount} ခုကို Cloud သို့ အလိုအလျောက် Sync တင်ပြီးပါပြီ!`);
+        setTimeout(() => setSyncMessage(""), 5000);
+      }
+    }
+  };
+
+  const handleManualSync = async () => {
+    setSyncing(true);
+    setSyncMessage("");
+    const synced = await syncLocalGiftsToCloud();
+    const refreshed = await fetchAllGiftsWithStatus();
+    setGifts(refreshed.gifts);
+    setCloudConnected(refreshed.cloudConnected);
+    setSyncing(false);
+    if (refreshed.cloudConnected) {
+      setSyncMessage(
+        synced.syncedCount > 0
+          ? `☁️ Gift ${synced.syncedCount} ခုကို Cloud သို့ Sync တင်ပြီးပါပြီ!`
+          : "☁️ Cloud Database နှင့် အားလုံး တူညီနေပါပြီ!"
+      );
+    } else {
+      setSyncMessage(`⚠️ Cloud မချိတ်ဆက်နိုင်သေးပါ (${refreshed.cloudError || "Check Supabase"})`);
+    }
+    setTimeout(() => setSyncMessage(""), 5000);
   };
 
   useEffect(() => {
-    loadData();
+    loadData(true);
   }, []);
 
   const handleCopy = (slug: string, id: string) => {
@@ -79,9 +120,9 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
     setVisiblePasscodes((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string, slug?: string) => {
     if (confirm("ဤလက်ဆောင်လင့်ခ်ကို အမှန်တကယ် ဖျက်ပစ်လိုပါသလား?")) {
-      await deleteGiftById(id);
+      await deleteGiftById(id, slug);
       setGifts((prev) => prev.filter((g) => g.id !== id));
     }
   };
@@ -130,7 +171,31 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={handleManualSync}
+            disabled={syncing}
+            className={`hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+              cloudConnected
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+                : "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300"
+            }`}
+            title="Cloud Database နှင့် Sync ပြုလုပ်မည်"
+          >
+            {syncing ? (
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Cloud className="w-3.5 h-3.5" />
+            )}
+            <span>
+              {syncing
+                ? "Syncing..."
+                : cloudConnected
+                ? "Cloud Synced"
+                : "Cloud Sync"}
+            </span>
+          </button>
+
           <button
             onClick={() => setShowBuilder(true)}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A1E2E] hover:bg-[#5B1320] text-[#FAF7F2] font-bold text-xs shadow-lg shadow-[#7A1E2E]/25 active:scale-95 transition"
@@ -151,6 +216,11 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
 
       {/* Main Container */}
       <main className="max-w-6xl mx-auto p-4 md:p-8 space-y-6">
+        {syncMessage && (
+          <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold text-center animate-in fade-in">
+            {syncMessage}
+          </div>
+        )}
         {/* Stat Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="p-4 rounded-2xl bg-white dark:bg-[#1a1329] border border-gray-200/80 dark:border-neutral-800 shadow-sm">
@@ -343,7 +413,7 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
                             <ExternalLink className="w-4 h-4" />
                           </a>
                           <button
-                            onClick={() => handleDelete(gift.id)}
+                            onClick={() => handleDelete(gift.id, gift.slug)}
                             className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition"
                             title="Delete"
                           >

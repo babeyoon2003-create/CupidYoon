@@ -1,5 +1,5 @@
--- CupidYoon - Supabase Database Schema
--- Run this in your Supabase SQL Editor: https://supabase.com/dashboard/project/_/sql
+-- CupidYoon - Supabase Database Schema (Idempotent — Safe to run multiple times)
+-- Run this in your Supabase SQL Editor: https://supabase.com/dashboard/project/utevecamsbdgejkgtnna/sql/new
 
 -- 1. Create gifts table
 create table if not exists public.gifts (
@@ -54,7 +54,7 @@ create table if not exists public.agents (
   id uuid primary key default gen_random_uuid(),
   username text unique not null,
   password_hash text not null,
-  role text not null default 'agent', -- 'admin' or 'agent'
+  role text not null default 'agent',
   quota integer default 15,
   created_gifts_count integer default 0,
   allowed_tools jsonb default '["cake", "scratch", "letter", "memories"]'::jsonb,
@@ -62,34 +62,50 @@ create table if not exists public.agents (
   created_at timestamptz default now()
 );
 
--- 3. Storage buckets (Create in Supabase Storage UI or via SQL)
-insert into storage.buckets (id, name, public) 
+-- 3. Storage bucket for photos, music & videos
+insert into storage.buckets (id, name, public)
 values ('cupidyoon-media', 'cupidyoon-media', true)
-on conflict (id) do nothing;
+on conflict (id) do update set public = true;
 
--- 4. Enable Public Read Access for Media Bucket
-create policy "Public Access" 
-on storage.objects for select 
+-- 4. Storage Policies (Public Read + Upload + Update)
+drop policy if exists "Public Access" on storage.objects;
+create policy "Public Access"
+on storage.objects for select
+using (bucket_id = 'cupidyoon-media');
+
+drop policy if exists "Public Upload" on storage.objects;
+create policy "Public Upload"
+on storage.objects for insert
+with check (bucket_id = 'cupidyoon-media');
+
+drop policy if exists "Public Update" on storage.objects;
+create policy "Public Update"
+on storage.objects for update
 using (bucket_id = 'cupidyoon-media');
 
 -- 5. Enable Row Level Security (RLS) & Policies
 alter table public.gifts enable row level security;
 alter table public.agents enable row level security;
 
--- Public can read active non-expired gifts by slug
+drop policy if exists "Allow public read of active gifts" on public.gifts;
 create policy "Allow public read of active gifts"
 on public.gifts for select
 using (is_active = true);
 
--- Allow all actions for anon in development or authenticated users
+drop policy if exists "Allow insert gifts" on public.gifts;
 create policy "Allow insert gifts"
 on public.gifts for insert
 with check (true);
 
+drop policy if exists "Allow update gifts" on public.gifts;
 create policy "Allow update gifts"
 on public.gifts for update
 using (true);
 
+drop policy if exists "Allow delete gifts" on public.gifts;
 create policy "Allow delete gifts"
 on public.gifts for delete
 using (true);
+
+-- Notify PostgREST to reload schema cache immediately
+notify pgrst, 'reload schema';

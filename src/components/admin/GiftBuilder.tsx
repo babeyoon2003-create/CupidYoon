@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Gift, EventType, ThemePreset, ToolsConfig, GiftPlace } from "@/types/database";
-import { saveGift, uploadMediaFile } from "@/lib/supabase";
+import { saveGift, uploadMediaFile, generateUuid } from "@/lib/supabase";
 import { compressImage, compressVideo } from "@/lib/compression";
 import { OCCASION_LIST, OCCASION_TEMPLATES } from "@/lib/occasions";
 import { PRESET_MUSIC } from "@/lib/music";
@@ -308,7 +308,7 @@ export default function GiftBuilder({
         : `/${cleanSlug}`;
 
     const newGift: Gift = {
-      id: initialGift?.id || `gift-${Date.now()}`,
+      id: initialGift?.id || generateUuid(),
       slug: cleanSlug,
       title,
       recipient_name: recipientName,
@@ -344,7 +344,7 @@ export default function GiftBuilder({
     if (res.success) {
       setIsSaved(true);
       setGeneratedLink(fullUrl);
-      onSuccess?.(newGift);
+      onSuccess?.(res.gift || newGift);
     } else {
       alert("Error saving gift: " + res.error);
     }
