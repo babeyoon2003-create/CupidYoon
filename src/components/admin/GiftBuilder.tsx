@@ -5,7 +5,7 @@ import { Gift, EventType, ThemePreset, ToolsConfig, GiftPlace } from "@/types/da
 import { saveGift, uploadMediaFile } from "@/lib/supabase";
 import { compressImage, compressVideo } from "@/lib/compression";
 import { OCCASION_LIST, OCCASION_TEMPLATES } from "@/lib/occasions";
-import { PRESET_MUSIC, shortenGiftUrl } from "@/lib/music";
+import { PRESET_MUSIC } from "@/lib/music";
 import {
   Sparkles,
   Upload,
@@ -19,7 +19,6 @@ import {
   QrCode,
   Play,
   Square,
-  Link2,
 } from "lucide-react";
 
 interface GiftBuilderProps {
@@ -111,9 +110,6 @@ export default function GiftBuilder({
   const [statusMessage, setStatusMessage] = useState("");
   const [isSaved, setIsSaved] = useState(false);
   const [generatedLink, setGeneratedLink] = useState("");
-  const [originalLink, setOriginalLink] = useState("");
-  const [isShortened, setIsShortened] = useState(false);
-  const [isRetryingShorten, setIsRetryingShorten] = useState(false);
   const [copied, setCopied] = useState(false);
   const [templateNotice, setTemplateNotice] = useState("");
 
@@ -277,11 +273,11 @@ export default function GiftBuilder({
     }
   };
 
-  // Generate Gift Link + Automatic Short Link
+  // Generate Gift Link
   const handleGenerate = async () => {
     stopAudioPreview();
     setIsCompressing(true);
-    setStatusMessage("Short Link နှင့် QR ကုဒ်ကို ထုတ်ပေးနေပါသည်...");
+    setStatusMessage("စာလွှာလင့်ခ်နှင့် QR ကုဒ်ကို ထုတ်ပေးနေပါသည်...");
 
     const parsedPlaces: GiftPlace[] = placesText
       .split("\n")
@@ -311,11 +307,6 @@ export default function GiftBuilder({
         ? `${window.location.origin}/${cleanSlug}`
         : `/${cleanSlug}`;
 
-    // Automatically shorten the link so "onrender.com" is hidden
-    const shortened = fullUrl.startsWith("http")
-      ? await shortenGiftUrl(fullUrl)
-      : { shortUrl: fullUrl, isShortened: false };
-
     const newGift: Gift = {
       id: initialGift?.id || `gift-${Date.now()}`,
       slug: cleanSlug,
@@ -339,7 +330,6 @@ export default function GiftBuilder({
       theme_config: {
         preset: themePreset,
         flowerType: "roses",
-        shortUrl: shortened.isShortened ? shortened.shortUrl : undefined,
       },
       is_active: true,
       views_count: 0,
@@ -353,22 +343,11 @@ export default function GiftBuilder({
 
     if (res.success) {
       setIsSaved(true);
-      setOriginalLink(fullUrl);
-      setGeneratedLink(shortened.shortUrl);
-      setIsShortened(shortened.isShortened);
+      setGeneratedLink(fullUrl);
       onSuccess?.(newGift);
     } else {
       alert("Error saving gift: " + res.error);
     }
-  };
-
-  const handleRetryShorten = async () => {
-    if (!originalLink) return;
-    setIsRetryingShorten(true);
-    const res = await shortenGiftUrl(originalLink);
-    setGeneratedLink(res.shortUrl);
-    setIsShortened(res.isShortened);
-    setIsRetryingShorten(false);
   };
 
   const copyToClipboard = () => {
@@ -913,18 +892,11 @@ export default function GiftBuilder({
             <Check className="w-7 h-7" />
           </div>
           <h3 className="text-xl font-bold mb-1">
-            Short Link နှင့် QR ကုဒ် ထုတ်ပြီးပါပြီ! 🎉
+            လက်ဆောင်လင့်ခ်နှင့် QR ကုဒ် ထုတ်ပြီးပါပြီ! 🎉
           </h3>
-          <p className="text-xs text-[#6E5A47] mb-3">
-            ဒီ Short Link သို့မဟုတ် QR ကုဒ်ကို Customer ထံသို့ တိုက်ရိုက် ပေးပို့နိုင်ပါပြီ
+          <p className="text-xs text-[#6E5A47] mb-5">
+            ဒီလင့်ခ် သို့မဟုတ် QR ကုဒ်ကို Customer ထံသို့ ပေးပို့နိုင်ပါပြီ
           </p>
-
-          {isShortened && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-[11px] font-bold mb-4">
-              <Link2 className="w-3.5 h-3.5" />
-              <span>Short Link အလိုအလျောက် ပြောင်းပြီး (onrender မပါပါ) ✨</span>
-            </div>
-          )}
 
           {/* QR Code Card */}
           <div className="block mb-5">
@@ -943,7 +915,7 @@ export default function GiftBuilder({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF7F2] border border-[#D8C9B8] max-w-md mx-auto mb-3">
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-[#FAF7F2] border border-[#D8C9B8] max-w-md mx-auto mb-4">
             <input
               type="text"
               readOnly
@@ -958,19 +930,6 @@ export default function GiftBuilder({
               <span>{copied ? "ကူးပြီး" : "Copy"}</span>
             </button>
           </div>
-
-          {!isShortened && originalLink && !originalLink.includes("localhost") && (
-            <div className="mb-3">
-              <button
-                type="button"
-                onClick={handleRetryShorten}
-                disabled={isRetryingShorten}
-                className="text-[11px] font-semibold text-[#7A1E2E] underline underline-offset-2 cursor-pointer"
-              >
-                {isRetryingShorten ? "Short Link ထုတ်နေသည်..." : "Short Link ထပ်မံထုတ်ကြည့်မည်"}
-              </button>
-            </div>
-          )}
 
           <a
             href={generatedLink}

@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Gift, AgentUser } from "@/types/database";
-import { fetchAllGifts, deleteGiftById, saveGift } from "@/lib/supabase";
-import { shortenGiftUrl } from "@/lib/music";
+import { fetchAllGifts, deleteGiftById } from "@/lib/supabase";
 import GiftBuilder from "./GiftBuilder";
 import {
   Sparkles,
@@ -22,7 +21,6 @@ import {
   Search,
   LogOut,
   Shield,
-  Link2,
 } from "lucide-react";
 
 interface AdminDashboardProps {
@@ -42,7 +40,6 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
 
   // Copy tracking & visible passcodes
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [shorteningId, setShorteningId] = useState<string | null>(null);
   const [visiblePasscodes, setVisiblePasscodes] = useState<Record<string, boolean>>({});
 
   // Sub-agents state (Local storage based for demonstration & setup)
@@ -71,34 +68,10 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
     loadData();
   }, []);
 
-  const handleCopy = async (gift: Gift) => {
-    const existingShort = gift.theme_config?.shortUrl;
-    if (existingShort) {
-      navigator.clipboard.writeText(existingShort);
-      setCopiedId(gift.id);
-      setTimeout(() => setCopiedId(null), 2000);
-      return;
-    }
-
-    const fullUrl = `${window.location.origin}/${gift.slug}`;
-    setShorteningId(gift.id);
-    const res = await shortenGiftUrl(fullUrl);
-    setShorteningId(null);
-
-    if (res.isShortened) {
-      const updatedGift: Gift = {
-        ...gift,
-        theme_config: {
-          ...gift.theme_config,
-          shortUrl: res.shortUrl,
-        },
-      };
-      setGifts((prev) => prev.map((g) => (g.id === gift.id ? updatedGift : g)));
-      saveGift(updatedGift).catch(() => {});
-    }
-
-    navigator.clipboard.writeText(res.shortUrl);
-    setCopiedId(gift.id);
+  const handleCopy = (slug: string, id: string) => {
+    const url = `${window.location.origin}/${slug}`;
+    navigator.clipboard.writeText(url);
+    setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
 
@@ -338,32 +311,23 @@ export default function AdminDashboard({ currentUser, onLogout }: AdminDashboard
                             </button>
                           </div>
                         </div>
-                        {gift.theme_config?.shortUrl && (
-                          <div className="mb-3 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 truncate">
-                            <Link2 className="w-3 h-3 shrink-0" />
-                            <span className="truncate">{gift.theme_config.shortUrl}</span>
-                          </div>
-                        )}
                       </div>
 
                       {/* Actions */}
                       <div className="flex items-center justify-between border-t border-gray-100 dark:border-neutral-800 pt-3">
                         <button
-                          onClick={() => handleCopy(gift)}
-                          disabled={shorteningId === gift.id}
+                          onClick={() => handleCopy(gift.slug, gift.id)}
                           className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-rose-500 cursor-pointer"
                         >
-                          {shorteningId === gift.id ? (
-                            <span className="text-rose-500">Short Link ထုတ်နေ...</span>
-                          ) : copiedId === gift.id ? (
+                          {copiedId === gift.id ? (
                             <>
                               <Check className="w-3.5 h-3.5 text-emerald-500" />
-                              <span className="text-emerald-500">Short Link ကူးပြီး!</span>
+                              <span className="text-emerald-500">Copied!</span>
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5" />
-                              <span>Short Link ကူးမည်</span>
+                              <span>Copy Link</span>
                             </>
                           )}
                         </button>

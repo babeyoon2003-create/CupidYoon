@@ -51,27 +51,3 @@ export function normalizeMusicUrl(url?: string): string {
   }
   return url;
 }
-
-export async function shortenGiftUrl(longUrl: string): Promise<{
-  shortUrl: string;
-  isShortened: boolean;
-}> {
-  try {
-    const res = await fetch("/api/shorten", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: longUrl }),
-    });
-    if (!res.ok) {
-      return { shortUrl: longUrl, isShortened: false };
-    }
-    const data = await res.json();
-    const shortUrl = typeof data?.shortUrl === "string" ? data.shortUrl : longUrl;
-    return {
-      shortUrl,
-      isShortened: shortUrl !== longUrl && !data?.fallback && !data?.isLocal,
-    };
-  } catch {
-    return { shortUrl: longUrl, isShortened: false };
-  }
-}
